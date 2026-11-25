@@ -13,9 +13,9 @@ El scraper se ejecuta **2 veces al día** y recoge **todas las noticias de todos
 los periódicos disponibles**.
 
 | Ejecución | Hora  |
-| --------- | ----- |
+| ---------- | ----- |
 | Mañana    | 10:00 |
-| Tarde     | 17:00 |
+| Tarde      | 17:00 |
 
 ### 2. Flujo de resolución de una consulta
 
@@ -67,4 +67,4 @@ Se genera un **informe diario** que incluye:
 
 - Las **noticias del día**.
 - Una sección **"burrada del día"**, construida con información extraída de
-  **redes sociales de cuentas relevantes** (Vito Quiles u otras).
+  **redes sociales de cuentas relevantes** (otras).
