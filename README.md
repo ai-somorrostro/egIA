@@ -68,3 +68,36 @@ Se genera un **informe diario** que incluye:
 - Las **noticias del día**.
 - Una sección **"burrada del día"**, construida con información extraída de
   **redes sociales de cuentas relevantes** (otras).
+
+## Cómo levantar Firecrawl
+
+El servicio de scraping (**Firecrawl**) está configurado con Docker Compose en [`docker-compose.yml`](docker-compose.yml) usando las imágenes oficiales, así que no hace falta clonar su repositorio aparte.
+
+### 1. Crear el archivo `.env`
+
+```bash
+cp .env.example .env
+```
+
+*(Con los valores por defecto ya funciona; edita `.env` solo si necesitas cambiar el puerto o añadir claves opcionales.)*
+
+### 2. Arrancar los contenedores
+
+```bash
+docker compose up -d
+```
+
+### 3. Comprobar que responde
+
+```bash
+docker compose ps
+curl -s http://localhost:3002/v2/scrape \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com","formats":["markdown"]}'
+```
+
+### 4. Parar los contenedores
+
+```bash
+docker compose down
+```
