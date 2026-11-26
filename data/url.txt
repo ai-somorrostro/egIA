@@ -29,3 +29,16 @@ https://www.g24.gal/sociedade/sucesos
 https://www.g24.gal/sociedade/igualdade
 https://www.g24.gal/sociedade/medio-ambiente
 https://www.g24.gal/ciencia-e-tecnolox%C3%ADa
+https://www.telecinco.es/#utm_source=logo_isotipo&utm_medium=Telecinco
+https://www.telecinco.es/informativos/espana/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Espa%C3%B1a
+https://www.telecinco.es/informativos/sociedad/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Sociedad
+https://www.telecinco.es/informativos/ciencia-y-tecnologia/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Ciencia_y_Tecnolog%C3%ADa
+https://www.telecinco.es/informativos/economia/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Econom%C3%ADa
+https://www.telecinco.es/informativos/euskadi/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Pa%C3%ADs_Vasco
+https://www.telecinco.es/informativos/catalunya/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Catalu%C3%B1a
+https://www.telecinco.es/informativos/madrid/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Madrid
+https://www.telecinco.es/informativos/galicia/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Galicia
+https://www.telecinco.es/informativos/andalucia/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Andaluc%C3%ADa
+https://www.telecinco.es/informativos/501000/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Lo_%C3%BAltimo
+https://www.rtve.es/noticias/
+https://www.mediasetinfinity.es/informativos/noticias-cuatro/noticias
