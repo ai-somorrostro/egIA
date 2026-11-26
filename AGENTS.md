@@ -44,6 +44,32 @@ explicit, unambiguous instruction in the current conversation. "Clean up",
 3. Never `git add -A`, never stage `.env`, `*.key`, `apikeys.txt`.
 4. Report the exact commit hash. Do not push.
 
+### Commit message convention
+
+Conventional Commits: `<type>(<scope>): <subject>`.
+Scope is optional; subject is imperative, lowercase after the colon, no
+trailing period, 72 characters max.
+
+| Type         | Use for                                                          |
+| ------------ | ---------------------------------------------------------------- |
+| `feat:`      | new capability: code, endpoint, spec behaviour, dataset added   |
+| `fix:`       | corrects wrong behaviour, broken content or a wrong fact        |
+| `docs:`      | prose only: `README.md`, `docs/`, `AGENTS.md`, OpenSpec text    |
+| `chore:`     | housekeeping: `.gitkeep`, ignore rules, config, tooling         |
+| `refactor:`  | restructures code without changing behaviour                    |
+| `test:`      | tests only                                                       |
+| `build:`     | dependencies, packaging, environment files                      |
+| `ci:`        | pipelines and automation                                         |
+| `style:`     | formatting and whitespace only                                  |
+| `perf:`      | performance only                                                |
+
+- `feat:` only when something new works end to end. A placeholder, an empty
+  folder, or scaffolding is `chore:`, not `feat:`.
+- One type per commit. If a change mixes types, split it or ask me which one.
+- **If the change fits no type in the table, or you cannot tell the type with
+  certainty, stop and ask me before committing.** Never invent a type.
+- Breaking change: append `!` after the type/scope and explain in the body.
+
 ## Untracked files are mine
 
 Untracked and modified files may be work in progress:
