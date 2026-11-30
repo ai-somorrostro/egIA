@@ -1,0 +1,3070 @@
+{
+  "article_count": 103,
+  "articles": [
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
+      "sha256": "0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
+      "source_paths": [
+        "eitb/Desalojan la acampada por la vivienda de la plaza de Catalunya de Barcelona.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-07-27",
+          "original": "2026-07-27",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-07-27",
+          "original": "2026-07-27",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:06f4423757d6ea0b12164ed23dc24a0376f745e770ff4b07ecef3689fd13a1f6",
+      "sha256": "06f4423757d6ea0b12164ed23dc24a0376f745e770ff4b07ecef3689fd13a1f6",
+      "source_paths": [
+        "antena3/Las imágenes grabadas por los bomberos desde dentro de los incendios_ _Si se para el camión aquí, lo flipamos_.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-11T23:03",
+          "original": "11/11/2026 23:03",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-11T20:57",
+          "original": "11/11/2026 20:57",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-11T23:03",
+          "original": "11/11/2026 23:03",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:074079890dba0ba32fb609f7d34714a49bcd533bea5236c80bbe043e96739f14",
+      "sha256": "074079890dba0ba32fb609f7d34714a49bcd533bea5236c80bbe043e96739f14",
+      "source_paths": [
+        "g24/Manifestacións en varios puntos de Galicia para pechar unha folga con seguimento desigual.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-04",
+          "original": "2026-11-04",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-04",
+          "original": "2026-11-04",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:09d12531e81404ef8db444027e8f5423386036cefd4ccb0bbfbcaaf8225c02fc",
+      "sha256": "09d12531e81404ef8db444027e8f5423386036cefd4ccb0bbfbcaaf8225c02fc",
+      "source_paths": [
+        "20minutos/Los 38 días hasta desalojar Sol_ de amparar una acampada _temporal_ a la intervención policial al _acabar su reivindicación inicial_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-03T23:11",
+          "original": "03/11/2026 23:11",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-03T23:11",
+          "original": "03/11/2026 23:11",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
+      "sha256": "0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
+      "source_paths": [
+        "g24/O Goberno portugués inicia un diálogo cos partidos para buscar solucións á crise da vivenda.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:12b676faa5e675b1ce5b3187ff7623b01e1cd4bfaf88177c71a58b98158ad38a",
+      "sha256": "12b676faa5e675b1ce5b3187ff7623b01e1cd4bfaf88177c71a58b98158ad38a",
+      "source_paths": [
+        "20minutos/Garamendi carga contra el Gobierno por aprobar 30.000 millones de euros en gasto a las puertas de las elecciones.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-20",
+          "original": "2026-11-20",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-20",
+          "original": "2026-11-20",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
+      "sha256": "1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
+      "source_paths": [
+        "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-14T18:45",
+          "original": "14/11/2026 18:45",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-14T18:45",
+          "original": "14/11/2026 18:45",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:194ddfadb5bcd49d87c23493cb3340b5d1ee42ebaf2714eae5877fc4d810cc2b",
+      "sha256": "194ddfadb5bcd49d87c23493cb3340b5d1ee42ebaf2714eae5877fc4d810cc2b",
+      "source_paths": [
+        "g24/A acampada do Obradorio erixe un monumento con palés mentres retira as tendas.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-10-05T21:33",
+          "original": "05/10/2026 21:33",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-05T21:23",
+          "original": "05/10/2026 21:23",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-10-05T21:33",
+          "original": "05/10/2026 21:33",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:1e97f6e91c8c61cfdcc69f692828c9c755dc0bce92c67e962f55144a2e6eb37e",
+      "sha256": "1e97f6e91c8c61cfdcc69f692828c9c755dc0bce92c67e962f55144a2e6eb37e",
+      "source_paths": [
+        "g24/O temporal tropical no Mediterráneo volve activar as alertas en Barcelona.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-17",
+          "original": "2026-11-17",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-17",
+          "original": "2026-11-17",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:1f6963e5c0301a55e45cb6e74af317ffb77c5fc125327a98520ded4d6a23d1ac",
+      "sha256": "1f6963e5c0301a55e45cb6e74af317ffb77c5fc125327a98520ded4d6a23d1ac",
+      "source_paths": [
+        "20minutos/La temporada de incendios de 2025 dejó más de un millón de hectáreas quemadas en Europa_ la Península registró un récord.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-21",
+          "original": "2026-10-21",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-21",
+          "original": "2026-10-21",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
+      "sha256": "217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
+      "source_paths": [
+        "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2024-12-29",
+          "original": "2024-12-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2024-12-29",
+          "original": "2024-12-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:22ef3646c5043965586a64377ba752bb38318c27c353f612371ea8a7464eadcc",
+      "sha256": "22ef3646c5043965586a64377ba752bb38318c27c353f612371ea8a7464eadcc",
+      "source_paths": [
+        "antena3/Cronología de la DANA_ pasados dos meses la sensación de abandono se multiplica.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-25",
+          "original": "2026-10-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-25",
+          "original": "2026-10-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:2678988aadff25aebea93057c85ee80fcbced2c8df8580b17d335322e9562bb0",
+      "sha256": "2678988aadff25aebea93057c85ee80fcbced2c8df8580b17d335322e9562bb0",
+      "source_paths": [
+        "eitb/Comienzan los preparativos para levantar la acampada de la Puerta del Sol en Madrid.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-24T23:32",
+          "original": "24/11/2026 23:32",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-24",
+          "original": "2026-11-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-24T23:32",
+          "original": "24/11/2026 23:32",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:26b3738a3c2908bd9df713f1c9a446f00a08883f522f1b68811f2a3e50112bb9",
+      "sha256": "26b3738a3c2908bd9df713f1c9a446f00a08883f522f1b68811f2a3e50112bb9",
+      "source_paths": [
+        "diario_publico/Así te hemos contado la última hora de la campaña electoral del 29N, en directo.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-26",
+          "original": "2026-10-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-26",
+          "original": "2026-10-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+      "sha256": "2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+      "source_paths": [
+        "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-29",
+          "original": "2026-10-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-29",
+          "original": "2026-10-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:2d203fc93a40ffcd724e2cf03f407857648db026102a47c8cf4a7d4f736aa719",
+      "sha256": "2d203fc93a40ffcd724e2cf03f407857648db026102a47c8cf4a7d4f736aa719",
+      "source_paths": [
+        "20minutos/Detenido el creador de los canales 'Blocus Vlc' en los que animaba a saquear comercios de Valencia y provocar incendios.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-03",
+          "original": "2026-11-03",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-03",
+          "original": "2026-11-03",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:2e94e9ed7ccc5ccc5e66f29e4e67988fec4623194685366e7d3724c9f749cb59",
+      "sha256": "2e94e9ed7ccc5ccc5e66f29e4e67988fec4623194685366e7d3724c9f749cb59",
+      "source_paths": [
+        "antena3/La Policía desaloja la acampada de Sol tras 38 días de reivindicaciones por la crisis de la vivienda.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-03",
+          "original": "2026-11-03",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-03",
+          "original": "2026-11-03",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:31585529fcb37cdda21be2160bae1031acd92c3690031b38ce898ad1a352c5e4",
+      "sha256": "31585529fcb37cdda21be2160bae1031acd92c3690031b38ce898ad1a352c5e4",
+      "source_paths": [
+        "antena3/Los 38 días de la acampada de Sol_ de la conmoción por la muerte de Maricarmen a crear su propia ciudad.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:3dbab285175085ebd1b81112781de24e9f0dbfb2e4d260bd87db8cd30b1fb883",
+      "sha256": "3dbab285175085ebd1b81112781de24e9f0dbfb2e4d260bd87db8cd30b1fb883",
+      "source_paths": [
+        "antena3/¿Quién puede votar en las elecciones generales_ Analizamos la situación de los extranjeros residentes en España.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-08-14",
+          "original": "2026-08-14",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-08-14",
+          "original": "2026-08-14",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": null,
+          "original": "19:40",
+          "precision": "time",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:411c3e35d7b52d21d9bab6127248fa1492c153cb92a50c8120dba090520850ce",
+      "sha256": "411c3e35d7b52d21d9bab6127248fa1492c153cb92a50c8120dba090520850ce",
+      "source_paths": [
+        "antena3/Los incendios forestales en España acumulan más de 225.000 hectáreas quemadas con especial preocupación en Huelva y Huesca.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
+      "sha256": "41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
+      "source_paths": [
+        "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-19",
+          "original": "2026-11-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-19",
+          "original": "2026-11-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:42a5fe495d537baa1f80fe5d63d1d4ad2788860db06116895fe9bbd81880e844",
+      "sha256": "42a5fe495d537baa1f80fe5d63d1d4ad2788860db06116895fe9bbd81880e844",
+      "source_paths": [
+        "20minutos/El cambio climático adelantará hasta dos meses la temporada de peligro de incendios en la península ibérica, según los expertos.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-16",
+          "original": "2026-10-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-16",
+          "original": "2026-10-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:43797227f3efbc2af3a5e36882d71d4039540eef2c5b46307e584313f74bf443",
+      "sha256": "43797227f3efbc2af3a5e36882d71d4039540eef2c5b46307e584313f74bf443",
+      "source_paths": [
+        "eitb/Ayuso cierra la entrada al metro de la plaza del Sol.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-13",
+          "original": "2026-11-13",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-13",
+          "original": "2026-11-13",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
+      "sha256": "43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
+      "source_paths": [
+        "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:43d76ad39d195ba2be7cf3593e1b384354736f75370cf3051e1b69a0a33d9a24",
+      "sha256": "43d76ad39d195ba2be7cf3593e1b384354736f75370cf3051e1b69a0a33d9a24",
+      "source_paths": [
+        "antena3/Las _urnas de cartón_ encienden las alarmas en el PP sobre el sistema del voto, a cuatro días de las elecciones.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2024-12-19",
+          "original": "2024-12-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2024-12-19",
+          "original": "2024-12-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:47415aa1e9eda33f604fb2706113df6a5b22dee893236e93c0e5020a5c226f58",
+      "sha256": "47415aa1e9eda33f604fb2706113df6a5b22dee893236e93c0e5020a5c226f58",
+      "source_paths": [
+        "antena3/Roberto Brasero_ 'Dana', la palabra... y la tragedia del año.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-16T12:25",
+          "original": "16/10/2026 12:25",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-16T12:25",
+          "original": "16/10/2026 12:25",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:4907036615b6d9552825a3d013ab4cb55d867ea3a09192f5e3ce3cbba48f9601",
+      "sha256": "4907036615b6d9552825a3d013ab4cb55d867ea3a09192f5e3ce3cbba48f9601",
+      "source_paths": [
+        "g24/Lanzan petardos e ameazan cun pau os acampados pola vivenda en Vigo.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16T16:28",
+          "original": "16/11/2026 16:28",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16T16:28",
+          "original": "16/11/2026 16:28",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:4fd86e8965bbc302672e06447175786e6d0abf8e44700f5b281fbf487f540add",
+      "sha256": "4fd86e8965bbc302672e06447175786e6d0abf8e44700f5b281fbf487f540add",
+      "source_paths": [
+        "g24/Os acampados pola vivenda teñen ata o martes para recoller as súas pertenzas.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-26T09:06",
+          "original": "26/11/2026 09:06",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25T12:35",
+          "original": "25/11/2026 12:35",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-26T09:06",
+          "original": "26/11/2026 09:06",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:524b34fbbfd1849ed1a95bc94fc22b5ba99c972a46dd00083dace9f89b44cfab",
+      "sha256": "524b34fbbfd1849ed1a95bc94fc22b5ba99c972a46dd00083dace9f89b44cfab",
+      "source_paths": [
+        "g24/O prazo para votar por correo remata ás 14 horas.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:529453db424772a0cff900eace1918022463c6f315d372a2481f2ebddd8a494d",
+      "sha256": "529453db424772a0cff900eace1918022463c6f315d372a2481f2ebddd8a494d",
+      "source_paths": [
+        "20minutos/El curioso origen de seis términos relacionados con las elecciones.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-20",
+          "original": "2026-11-20",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-20",
+          "original": "2026-11-20",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:52a5ae27023c322982674c181c797fbd242f8bc3b359713a3559c91a2933b079",
+      "sha256": "52a5ae27023c322982674c181c797fbd242f8bc3b359713a3559c91a2933b079",
+      "source_paths": [
+        "diario_publico/'La vida por encima del beneficio'_ las protestas se extienden por Europa impulsadas por el Sindicato de Inquilinas (1).md",
+        "diario_publico/'La vida por encima del beneficio'_ las protestas se extienden por Europa impulsadas por el Sindicato de Inquilinas.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-26T12:09",
+          "original": "26/11/2026 12:09",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-26T12:09",
+          "original": "26/11/2026 12:09",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:52fbf0fa101013fdc30100da04f372929d5af26b8b226158ee376a72e967a3ef",
+      "sha256": "52fbf0fa101013fdc30100da04f372929d5af26b8b226158ee376a72e967a3ef",
+      "source_paths": [
+        "diario_publico/Elecciones generales 29N, en directo _ Feijóo insiste en alimentar el bulo del fraude en el voto por correo.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-26T11:58",
+          "original": "26/11/2026 11:58",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-26T11:58",
+          "original": "26/11/2026 11:58",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:543503bfa509edb70e9917a2f3b2937d32d52bf437edf7a7bd59c7eab1b166c0",
+      "sha256": "543503bfa509edb70e9917a2f3b2937d32d52bf437edf7a7bd59c7eab1b166c0",
+      "source_paths": [
+        "diario_publico/Feijóo culpa a Ester Muñoz de su lapsus del _Anotop At_ en su entrevista con Plex... y nadie se lo cree_ _No puede parar de mentir_.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:553334e2d611544450a1b30858a457a7d33ae582ebe2941c90149f865dec47ea",
+      "sha256": "553334e2d611544450a1b30858a457a7d33ae582ebe2941c90149f865dec47ea",
+      "source_paths": [
+        "eitb/En espera de los indecisos.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-14T10:51",
+          "original": "14/11/2026 10:51",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-13",
+          "original": "2026-11-13",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-14T10:51",
+          "original": "14/11/2026 10:51",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:57431f9fef99228945d422d5d184181d7ba851e482e28e4c887e901590f99f97",
+      "sha256": "57431f9fef99228945d422d5d184181d7ba851e482e28e4c887e901590f99f97",
+      "source_paths": [
+        "diario_publico/La lucha por la vivienda no baja el telón_ la cultura se cita en Vistalegre en una gran fiesta reivindicativa.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "sha256": "5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "source_paths": [
+        "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-10",
+          "original": "2026-11-10",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-10",
+          "original": "2026-11-10",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:5d9a3477b09531400ca5bf8b598da9af6c6b060a1f64403d7416c81fe2b028eb",
+      "sha256": "5d9a3477b09531400ca5bf8b598da9af6c6b060a1f64403d7416c81fe2b028eb",
+      "source_paths": [
+        "20minutos/El miedo vuelve a Piedralaves tras los incendios_ _Suenan las alarmas por la mañana y son todo recuerdos del fuego_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2024-09-19",
+          "original": "2024-09-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2024-09-19",
+          "original": "2024-09-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:5fde3eb2eaacb8bd7eadb2e27de7d0b385c6792268253fb8609be9aee9ceea73",
+      "sha256": "5fde3eb2eaacb8bd7eadb2e27de7d0b385c6792268253fb8609be9aee9ceea73",
+      "source_paths": [
+        "antena3/¿Qué es la borrasca o DANA retrógrada que azota España_.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:630c99989b90a08f8a8e4c750b6c9eef1c98fa61baba959b107c6f6e6676c84d",
+      "sha256": "630c99989b90a08f8a8e4c750b6c9eef1c98fa61baba959b107c6f6e6676c84d",
+      "source_paths": [
+        "20minutos/Albiol acusa al PSC de no desalojar antes la acampada de Barcelona por _interés electoral_ y afirma que Vox _no da miedo_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-18T12:31",
+          "original": "18/11/2026 12:31",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-18T12:31",
+          "original": "18/11/2026 12:31",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:66634d23c3a82a65cdb67536fb27a56cf04c3996ace46abfdf1a5684dae7cae0",
+      "sha256": "66634d23c3a82a65cdb67536fb27a56cf04c3996ace46abfdf1a5684dae7cae0",
+      "source_paths": [
+        "g24/Investigado un veciño da Caniza por un delito continuado de incendio forestal.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-29",
+          "original": "2026-10-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-29",
+          "original": "2026-10-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:670bdb9bb2c4fce58493ceeaeced730760304365c216211ffd92f46a4f1f9288",
+      "sha256": "670bdb9bb2c4fce58493ceeaeced730760304365c216211ffd92f46a4f1f9288",
+      "source_paths": [
+        "antena3/Dos años de la DANA de Valencia_ _No olvidamos, las secuelas psicológicas están ahí y todavía hay dos personas desaparecidas_.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:67f25e7e3d3651f42341f9916a5d8a4c89416f5342ce9076bf955d556f457e5c",
+      "sha256": "67f25e7e3d3651f42341f9916a5d8a4c89416f5342ce9076bf955d556f457e5c",
+      "source_paths": [
+        "20minutos/Casi la mitad de los afectados por la DANA tenía malestar psicológico un año y medio después de la catástrofe.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-09T12:18",
+          "original": "09/11/2026 12:18",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-09T12:18",
+          "original": "09/11/2026 12:18",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:6ecebe64b0331ec2fa9db2c9b578cac7fe04ba31cfbd75b1698b56610e67be0d",
+      "sha256": "6ecebe64b0331ec2fa9db2c9b578cac7fe04ba31cfbd75b1698b56610e67be0d",
+      "source_paths": [
+        "g24/Aceptan entre un e dous anos de cárcere os tres acusados de causar varios incendios en Trives entre 2021 e 2022.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-26T11:24",
+          "original": "26/11/2026 11:24",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26T08:01",
+          "original": "26/11/2026 08:01",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-26T11:24",
+          "original": "26/11/2026 11:24",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "sha256": "738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "source_paths": [
+        "g24/O Congreso valida a subida salarial do 4,5 % aos empregados públicos para 2027.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:740e2709f30dbdda08ec8f5facbc13a93f710d9c3cef1a5ed8ed9f20939a4a84",
+      "sha256": "740e2709f30dbdda08ec8f5facbc13a93f710d9c3cef1a5ed8ed9f20939a4a84",
+      "source_paths": [
+        "eitb/Será noticia_ últimos días de campaña electoral, OPA sobre Azkoyen y ESE26.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-17T19:56",
+          "original": "17/11/2026 19:56",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-17T19:19",
+          "original": "17/11/2026 19:19",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-17T19:56",
+          "original": "17/11/2026 19:56",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+      "sha256": "75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+      "source_paths": [
+        "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-09T14:22",
+          "original": "09/11/2026 14:22",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-09T14:22",
+          "original": "09/11/2026 14:22",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
+      "sha256": "76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
+      "source_paths": [
+        "g24/A Xunta remite ao Parlamento a nova lei contra os incendios forestais.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-21",
+          "original": "2026-10-21",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-21",
+          "original": "2026-10-21",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:783a13b58c398cf73b22bedb8871e7c38d00715c61b5c6a41fcb045d7e44a1ab",
+      "sha256": "783a13b58c398cf73b22bedb8871e7c38d00715c61b5c6a41fcb045d7e44a1ab",
+      "source_paths": [
+        "antena3/JUPOL tacha la acampada de Sol de _protesta de atrezo_ y denuncia el uso de personas sin hogar por las noches.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-06",
+          "original": "2026-11-06",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-06",
+          "original": "2026-11-06",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:794696b4669760caf64742d4f356c63e1242d4510a2d3d44b650bbe994489fd8",
+      "sha256": "794696b4669760caf64742d4f356c63e1242d4510a2d3d44b650bbe994489fd8",
+      "source_paths": [
+        "20minutos/Los comerciantes exigen que se levante la acampada de plaza Catalunya para poner las luces de Navidad.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:7d236774d9e64d67a06228a4ad3e7275a92d498424aa8a0aae938a723674863c",
+      "sha256": "7d236774d9e64d67a06228a4ad3e7275a92d498424aa8a0aae938a723674863c",
+      "source_paths": [
+        "20minutos/Esta es la única gran ciudad de España que siempre ha votado al partido ganador en las elecciones generales desde 1977.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-19",
+          "original": "2026-10-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-19",
+          "original": "2026-10-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:7dfa2cab1ecb009de921eb6bf57c80fb42572d3c712bda24d83ec0f360ace02c",
+      "sha256": "7dfa2cab1ecb009de921eb6bf57c80fb42572d3c712bda24d83ec0f360ace02c",
+      "source_paths": [
+        "antena3/La Dana Adam ha dejado lluvias extraordinarias y graves consecuencias en el litoral mediterráneo.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-16",
+          "original": "2026-10-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-16",
+          "original": "2026-10-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:7e231d6f6e0e9c99e91f32c8d4b7f537ce45d8d0d91e34c7c19a814dc77fa64d",
+      "sha256": "7e231d6f6e0e9c99e91f32c8d4b7f537ce45d8d0d91e34c7c19a814dc77fa64d",
+      "source_paths": [
+        "antena3/La gran acampada de Sol cumple 20 noches y sigue sumando, mientras se empieza a dibujar la 'desacampada' gradual.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:7ee343787ed3a213bcbf1a7972219e779f975c4f7d4ad1b09b828cfc67ba2a6f",
+      "sha256": "7ee343787ed3a213bcbf1a7972219e779f975c4f7d4ad1b09b828cfc67ba2a6f",
+      "source_paths": [
+        "20minutos/El Black Friday y las elecciones.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:7f0765ed2a42ec05e6ad312f5401f4b9640f521d6cf11280d824f3116733d06f",
+      "sha256": "7f0765ed2a42ec05e6ad312f5401f4b9640f521d6cf11280d824f3116733d06f",
+      "source_paths": [
+        "diario_publico/Todo sobre el debate a cuatro entre Sánchez, Feijóo, Abascal y Colau_ a qué hora es, dónde verlo y cómo será.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:801dc65d8a94d8011369afb191f0ad5fae6be4e21059aedd88b60269fe00721e",
+      "sha256": "801dc65d8a94d8011369afb191f0ad5fae6be4e21059aedd88b60269fe00721e",
+      "source_paths": [
+        "20minutos/De la polémica de Laura Escanes y María Pombo sobre las elecciones a Javi Hoyos_ 'Campos & Rosa' repasan las revistas.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:842d4e5af825f31540280ca261a32c2b2cf442a89c28beea9493feb30888b791",
+      "sha256": "842d4e5af825f31540280ca261a32c2b2cf442a89c28beea9493feb30888b791",
+      "source_paths": [
+        "eitb/1 820 645 ciudadanos tienen derecho a votar en Euskadi el 29N, un 1,76 % más que en 2023.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:84c75b7fd352991795d43c174ef555731439ae4c143a584915d1229dd35aa153",
+      "sha256": "84c75b7fd352991795d43c174ef555731439ae4c143a584915d1229dd35aa153",
+      "source_paths": [
+        "20minutos/Jubilación activa, revalorización, coeficientes reductores... ¿Qué propone cada partido sobre pensiones de cara a las elecciones del 29N_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:8a21ba449be794edeccd262788b69940e34afbd2cacc9153f2f27020a2c70f1c",
+      "sha256": "8a21ba449be794edeccd262788b69940e34afbd2cacc9153f2f27020a2c70f1c",
+      "source_paths": [
+        "antena3/El CIS sitúa al PSOE como vencedor de las elecciones generales casi 10 puntos por encima del PP.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-26T10:06",
+          "original": "26/11/2026 10:06",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-26T10:06",
+          "original": "26/11/2026 10:06",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:8c3336752ce9adfa724f3118299d0376eafa8ea1ff56a788693ff636376b34dc",
+      "sha256": "8c3336752ce9adfa724f3118299d0376eafa8ea1ff56a788693ff636376b34dc",
+      "source_paths": [
+        "diario_publico/Silvia Intxaurrondo rompe los audímetros en pleno conflicto con la Junta Electoral Central.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-24",
+          "original": "2026-11-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-24",
+          "original": "2026-11-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:8f84559eb8a57fa0297ec668bea10f33b4cc20076f4b31b76a1c0e60ee8d809d",
+      "sha256": "8f84559eb8a57fa0297ec668bea10f33b4cc20076f4b31b76a1c0e60ee8d809d",
+      "source_paths": [
+        "20minutos/La localidad valenciana de Oliva pide a Sánchez más ayudas para los afectados de la DANA Adam y _agilizar_ las indemnizaciones.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-16T08:08",
+          "original": "16/11/2026 08:08",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-16T08:08",
+          "original": "16/11/2026 08:08",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:90b52e7bf1970fda4e2f006dd3500ff1cf24348bcff86954a151011f1dc3cce2",
+      "sha256": "90b52e7bf1970fda4e2f006dd3500ff1cf24348bcff86954a151011f1dc3cce2",
+      "source_paths": [
+        "diario_publico/Los Mossos d'Esquadra y la Guardia Urbana desalojan la acampada por la vivienda de Barcelona.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-14",
+          "original": "2026-11-14",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-14",
+          "original": "2026-11-14",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:940bdc08f5bf0b2283b8232d5c761ffe83472d3378b2df9607843e472583bae0",
+      "sha256": "940bdc08f5bf0b2283b8232d5c761ffe83472d3378b2df9607843e472583bae0",
+      "source_paths": [
+        "20minutos/Provocar incendios contra el cáncer_ cómo virus y bacterias ayudaron a descubrir nuevas formas de luchar contra los tumores.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-04",
+          "original": "2026-11-04",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-04",
+          "original": "2026-11-04",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:9840d8a9cc6f1f93d8e9dc1e119d4d73541f174ea35b5fcc4709b74a20f89eec",
+      "sha256": "9840d8a9cc6f1f93d8e9dc1e119d4d73541f174ea35b5fcc4709b74a20f89eec",
+      "source_paths": [
+        "20minutos/Los comerciantes de Sol, _aliviados_ por el fin de la acampada, pero temen altercados ante la huelga y elecciones_ _No cantamos victoria_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-18",
+          "original": "2026-11-18",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-18",
+          "original": "2026-11-18",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:9a7fcfb3ba52c534a5e0b273ed4b0894254872f28828a3650bdaeda7cd438744",
+      "sha256": "9a7fcfb3ba52c534a5e0b273ed4b0894254872f28828a3650bdaeda7cd438744",
+      "source_paths": [
+        "diario_publico/I de incendios.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2023-07-19",
+          "original": "2023-07-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2023-07-19",
+          "original": "2023-07-19",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a00a6d65bf760de6b58b2f7c4df3d69494bd51e20efcfb57adabaaa79e126003",
+      "sha256": "a00a6d65bf760de6b58b2f7c4df3d69494bd51e20efcfb57adabaaa79e126003",
+      "source_paths": [
+        "20minutos/Qué hacer si no tienes la tarjeta censal para las elecciones generales_ así puedes consultar tu colegio y mesa electoral.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-25T22:57",
+          "original": "25/11/2026 22:57",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-25T22:57",
+          "original": "25/11/2026 22:57",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:a1ad5dded392fd434a617f4367d2545d888532376fc77399de95366bd64c609d",
+      "sha256": "a1ad5dded392fd434a617f4367d2545d888532376fc77399de95366bd64c609d",
+      "source_paths": [
+        "diario_publico/Feijóo justifica su alianza con Vox porque _no ha pasado nada grave_ en sus Gobiernos autonómicos de coalición.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": null,
+          "original": "12:30",
+          "precision": "time",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:a24bfb28d9ceb8385f53f95c3efe379c4ee24d023594721cd4cc774696dc3410",
+      "sha256": "a24bfb28d9ceb8385f53f95c3efe379c4ee24d023594721cd4cc774696dc3410",
+      "source_paths": [
+        "antena3/Última hora de las elecciones generales 2026 en directo_ Sánchez apuesta por el tono contenido, Feijóo dispuesto a ganar _el derbi de izquierdas_, Abascal y Colau buscarán perfil propio.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a2b7f3d0f4d71998fca0fd794ab40f9c3aae46f85ab95010317db6c3385357ef",
+      "sha256": "a2b7f3d0f4d71998fca0fd794ab40f9c3aae46f85ab95010317db6c3385357ef",
+      "source_paths": [
+        "20minutos/Así es el perfil del votante de Vox en las elecciones generales del 29N, según el CIS.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2023-07-24",
+          "original": "2023-07-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2023-07-24",
+          "original": "2023-07-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a31b2ca42e386f278a58cd089dadb0e80123433521acc3b2fc2239234d342d78",
+      "sha256": "a31b2ca42e386f278a58cd089dadb0e80123433521acc3b2fc2239234d342d78",
+      "source_paths": [
+        "20minutos/Resultados de las elecciones generales de 2023 calle por calle_ consulta a quién votó tu vecino el 23-J.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-15",
+          "original": "2026-11-15",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-15",
+          "original": "2026-11-15",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a3ec7f1e9911dd5dd0bd829bd16c55718bb7eb5260090c415b43b1000315dabe",
+      "sha256": "a3ec7f1e9911dd5dd0bd829bd16c55718bb7eb5260090c415b43b1000315dabe",
+      "source_paths": [
+        "20minutos/Las cabañuelas de Jorge Rey adelantan lo que viene después de Charles_ una DANA, un repunte de temperaturas y más....md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a4fd3cd8e9c7ca0603d1fc2ff0a3875dab99671435a62bbd2584db4dc4a501aa",
+      "sha256": "a4fd3cd8e9c7ca0603d1fc2ff0a3875dab99671435a62bbd2584db4dc4a501aa",
+      "source_paths": [
+        "20minutos/Christian Costaganna, CEO de Nissan España, ante las elecciones del 29N_ _Es necesario un sistema de incentivos que sea estable y sencillo_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-10",
+          "original": "2026-11-10",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-10",
+          "original": "2026-11-10",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:a931d551f71dc6168c83b0ad09cfcaaa5bbe3d91d8d603f87d7e320e7a01846c",
+      "sha256": "a931d551f71dc6168c83b0ad09cfcaaa5bbe3d91d8d603f87d7e320e7a01846c",
+      "source_paths": [
+        "20minutos/La Acampada de Valencia exige otra mesa de negociación el jueves y recalca que desescalar _no significa poner fin a la lucha_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-08-22",
+          "original": "2026-08-22",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-08-22",
+          "original": "2026-08-22",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
+      "sha256": "aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
+      "source_paths": [
+        "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-24",
+          "original": "2026-11-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-24",
+          "original": "2026-11-24",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "sha256": "aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "source_paths": [
+        "20minutos/Un ex alto cargo del Consell dice que Pradas ordenó obtener el audio de Aemet de la DANA que fue manipulado, pero la exconsejera lo niega.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-02",
+          "original": "2026-11-02",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-02",
+          "original": "2026-11-02",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:aaeacc83e116bddd3293ade079a161a5f6ef37394e1e32e0e0afcd4a232c215d",
+      "sha256": "aaeacc83e116bddd3293ade079a161a5f6ef37394e1e32e0e0afcd4a232c215d",
+      "source_paths": [
+        "antena3/Los acampados en Sol reavivan la protesta tras comenzar a desmontar sus tiendas.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-16",
+          "original": "2026-11-16",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:af19ad14e61759cffd476c27e51f2747e175c0dee78202b75123fefea3d425e0",
+      "sha256": "af19ad14e61759cffd476c27e51f2747e175c0dee78202b75123fefea3d425e0",
+      "source_paths": [
+        "antena3/La Guardia Urbana desaloja por sorpresa la acampada por el derecho a la vivienda en Barcelona.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:b05c0d26f47823fbd72d1e2be0e0c7c8981ebcb9ac5b3a530a60996aa80c63b7",
+      "sha256": "b05c0d26f47823fbd72d1e2be0e0c7c8981ebcb9ac5b3a530a60996aa80c63b7",
+      "source_paths": [
+        "antena3/Elecciones generales 2026_ Comparativa y diferencias de los principales programas electorales del 29N.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-31",
+          "original": "2026-10-31",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-31",
+          "original": "2026-10-31",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:b27d7d48248451c4198c51fe645b9b2f7c86492c98eea3a6584810d1756279dd",
+      "sha256": "b27d7d48248451c4198c51fe645b9b2f7c86492c98eea3a6584810d1756279dd",
+      "source_paths": [
+        "eitb/La mayoría de los acampados de Sol comienza a abandonar la plaza para trasladar el movimiento _a los barrios_.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-22T14:43",
+          "original": "22/10/2026 14:43",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-22T14:43",
+          "original": "22/10/2026 14:43",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:b48e18230b69f855be074779a320186f211012b780f9703e307450ba19c46111",
+      "sha256": "b48e18230b69f855be074779a320186f211012b780f9703e307450ba19c46111",
+      "source_paths": [
+        "g24/Conta atrás para a segunda volta das eleccions xerais no Brasil.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:b96327d6a7441a89d346b38931940f00b0fde3fb3336b5b29b4ad7bbe13a1867",
+      "sha256": "b96327d6a7441a89d346b38931940f00b0fde3fb3336b5b29b4ad7bbe13a1867",
+      "source_paths": [
+        "20minutos/La jueza de la DANA estudia si incluye una nueva víctima mortal en la causa.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-12",
+          "original": "2026-11-12",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:bb8ecde85a89defe70a545d05a452a7e0ea8e5d4acc946a0db16a58439d964a1",
+      "sha256": "bb8ecde85a89defe70a545d05a452a7e0ea8e5d4acc946a0db16a58439d964a1",
+      "source_paths": [
+        "20minutos/Levantan la acampada por la vivienda de Valencia tras 40 días para evitar un _desalojo forzoso_ de la Policía.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "sha256": "c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "source_paths": [
+        "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-07-29",
+          "original": "2026-07-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-07-29",
+          "original": "2026-07-29",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:c51dbf5813dab75e19d8c95fb2cee015e7f679eaa0ee2078a60c90032bc20a74",
+      "sha256": "c51dbf5813dab75e19d8c95fb2cee015e7f679eaa0ee2078a60c90032bc20a74",
+      "source_paths": [
+        "antena3/Así es como China ha conseguido reducir sus incendios un 72% en tan solo dos décadas.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-12T11:14",
+          "original": "12/11/2026 11:14",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-10",
+          "original": "2026-11-10",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-12T11:14",
+          "original": "12/11/2026 11:14",
+          "precision": "minute",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:c93560a322226e9ce80684a6fee806c8b3020005679f02888f57c555c1572d6b",
+      "sha256": "c93560a322226e9ce80684a6fee806c8b3020005679f02888f57c555c1572d6b",
+      "source_paths": [
+        "diario_publico/Siete personas que secundan la huelga general cuentan a 'Público' qué les ha llevado a parar este 11N.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-10-26",
+          "original": "2026-10-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-26",
+          "original": "2026-10-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
+      "sha256": "ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
+      "source_paths": [
+        "antena3/Los incendios y explosiones en viviendas dejan 165 muertos en España en un año y vivir solo multiplica el riesgo por cinco.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-13",
+          "original": "2026-11-13",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-13",
+          "original": "2026-11-13",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:caf3defedc9ae4e755ddd665a725bd84598b0aa22e57ebb275dbacbfbec051ed",
+      "sha256": "caf3defedc9ae4e755ddd665a725bd84598b0aa22e57ebb275dbacbfbec051ed",
+      "source_paths": [
+        "20minutos/La reina Letizia planta un olivo en Valencia por las víctimas de la DANA.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:cbe13ea6ae6215a2ff00b89424f96fbc772187f01de337470f680deae2c8fa09",
+      "sha256": "cbe13ea6ae6215a2ff00b89424f96fbc772187f01de337470f680deae2c8fa09",
+      "source_paths": [
+        "eitb/Últimas horas para depositar el voto por correo.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:d1fa147e8b1ac2324c1eb2c4b0fd6d5686f4b8fa2e40a01a7151860ead3c041f",
+      "sha256": "d1fa147e8b1ac2324c1eb2c4b0fd6d5686f4b8fa2e40a01a7151860ead3c041f",
+      "source_paths": [
+        "20minutos/La jefa de la Policía Autonómica declara a la jueza de la DANA que en el Cecopi había _incertidumbre_ y no clarificaban medidas.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:d2c8edc6af948aa940ebf1c8fd62caa8bb1e5faa3ef27a9069d83e141882b278",
+      "sha256": "d2c8edc6af948aa940ebf1c8fd62caa8bb1e5faa3ef27a9069d83e141882b278",
+      "source_paths": [
+        "diario_publico/Las catástrofes naturales de 2025 causaron 64 muertes y más de 4.000 millones de gasto en España.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2024-10-30",
+          "original": "2024-10-30",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2024-10-30",
+          "original": "2024-10-30",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:d562ab97948616e251cfd32151c9b04d1945275305ac1f91c2cd7d187f6555c8",
+      "sha256": "d562ab97948616e251cfd32151c9b04d1945275305ac1f91c2cd7d187f6555c8",
+      "source_paths": [
+        "antena3/¿Qué es una DANA_ El vídeo de la Aemet que muestra cómo se formó la peor gota fría del siglo.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25T11:01",
+          "original": "25/11/2026 - 11:01",
+          "precision": "minute",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25T11:01",
+          "original": "25/11/2026 - 11:01",
+          "precision": "minute",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:d9c8a3251187d045af2e6512c7bf079a5ec2eef4d405bda2e1547751d75b35ad",
+      "sha256": "d9c8a3251187d045af2e6512c7bf079a5ec2eef4d405bda2e1547751d75b35ad",
+      "source_paths": [
+        "eitb/Miércoles de campaña en Euskadi_ los partidos adelantan los actos de la tarde, por las manifiestaciones del 25N.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:e67ce3162858764520e9ffe95203ec807d25552e13ec3f41db9de7bcb93ab78e",
+      "sha256": "e67ce3162858764520e9ffe95203ec807d25552e13ec3f41db9de7bcb93ab78e",
+      "source_paths": [
+        "antena3/Caos en los consulados por el voto por correo_ _Como yo, muchos otros no hemos recibido nada_.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:e77f0b5477d7d36253ca3dfb1d55113caa1f01071a809db9373c6e91b83f6474",
+      "sha256": "e77f0b5477d7d36253ca3dfb1d55113caa1f01071a809db9373c6e91b83f6474",
+      "source_paths": [
+        "diario_publico/¿Hasta qué hora puedo entregar mi voto por correo_.md"
+      ],
+      "sources": [
+        "diario_publico"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-09T14:46",
+          "original": "09/11/2026 14:46",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-09T14:46",
+          "original": "09/11/2026 14:46",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:ebd2e2dce15e33eb5504f390606b85ff7e6ad15d51ce914c0136aedb62dab8c9",
+      "sha256": "ebd2e2dce15e33eb5504f390606b85ff7e6ad15d51ce914c0136aedb62dab8c9",
+      "source_paths": [
+        "g24/Ancora con cravos a tenda de campaña ás columnas do Pazo de Raxoi.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-07-17",
+          "original": "2026-07-17",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-07-17",
+          "original": "2026-07-17",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": null,
+          "original": "21:42",
+          "precision": "time",
+          "provenance": "body:actualizado",
+          "timezone": null
+        }
+      },
+      "id": "sha256:ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
+      "sha256": "ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
+      "source_paths": [
+        "antena3/Los incendios en España dejan 12.600 hectáreas calcinadas en Orés, Zaragoza, y evacúan 11 municipios en Guadalajara.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-05-18T08:28",
+          "original": "18/05/2026 08:28",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-05-17T19:50",
+          "original": "17/05/2026 19:50",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-05-18T08:28",
+          "original": "18/05/2026 08:28",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:efdc568a371a0872b893e8b720b3994e0c2a28adf91e65c08f7177b700969441",
+      "sha256": "efdc568a371a0872b893e8b720b3994e0c2a28adf91e65c08f7177b700969441",
+      "source_paths": [
+        "g24/O PP gaña sen maioría absoluta e o PSOE obtén o seu mínimo histórico en Andalucía.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-01",
+          "original": "2026-11-01",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-01",
+          "original": "2026-11-01",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:f159c81f1b7f2248febc13a25332f33f303df3cc34ab916dafac152a4ed8c9a9",
+      "sha256": "f159c81f1b7f2248febc13a25332f33f303df3cc34ab916dafac152a4ed8c9a9",
+      "source_paths": [
+        "eitb/Un centenar de heridos y trece detenidos en el nuevo desalojo de las acampadas de vivienda en Portugal.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:f4c27705fd2b0cfee1af9dd19a5cc1fea36d638516427909f4f93f2ac7ba73db",
+      "sha256": "f4c27705fd2b0cfee1af9dd19a5cc1fea36d638516427909f4f93f2ac7ba73db",
+      "source_paths": [
+        "20minutos/La petición de los jóvenes que votarán por primera vez en las elecciones del 29N_ _Que nos den confianza y no jueguen con la gente_.md"
+      ],
+      "sources": [
+        "20minutos"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-11-10T14:28",
+          "original": "10/11/2026 14:28",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-10T07:13",
+          "original": "10/11/2026 07:13",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-11-10T14:28",
+          "original": "10/11/2026 14:28",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "sha256": "f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "source_paths": [
+        "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-09-30",
+          "original": "2026-09-30",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-09-30",
+          "original": "2026-09-30",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:f8161e02275dccb64dad3acf4b512a084f59f5f6b73e54de5401b69c2977574e",
+      "sha256": "f8161e02275dccb64dad3acf4b512a084f59f5f6b73e54de5401b69c2977574e",
+      "source_paths": [
+        "antena3/Joaquim Bosch, sobre la acampada en Sol_ _Se están ejerciendo derechos fundamentales muy importantes en una democracia_.md"
+      ],
+      "sources": [
+        "antena3"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-23",
+          "original": "2026-11-23",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
+      "sha256": "f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
+      "source_paths": [
+        "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25T13:57",
+          "original": "25/11/2026 13:57",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25T13:57",
+          "original": "25/11/2026 13:57",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "sha256": "fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "source_paths": [
+        "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "updated",
+          "normalized": "2026-10-31T20:16",
+          "original": "31/10/2026 20:16",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-10-31T19:41",
+          "original": "31/10/2026 19:41",
+          "precision": "minute",
+          "provenance": "body:g24_byline",
+          "timezone": null
+        },
+        "updated": {
+          "normalized": "2026-10-31T20:16",
+          "original": "31/10/2026 20:16",
+          "precision": "minute",
+          "provenance": "body:ultima_actualizacion",
+          "timezone": null
+        }
+      },
+      "id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "sha256": "fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "source_paths": [
+        "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md"
+      ],
+      "sources": [
+        "g24"
+      ]
+    }
+  ],
+  "excluded_articles": [
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-25",
+          "original": "2026-11-25",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "reason": "Recorte de vídeo sin contenido periodístico textual.",
+      "sha256": "9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "source_paths": [
+        "eitb/En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    },
+    {
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      },
+      "id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "reason": "Recorte de vídeo sin contenido periodístico textual.",
+      "sha256": "f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "source_missing": true,
+      "source_paths": [
+        "eitb/El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On.md"
+      ],
+      "sources": [
+        "eitb"
+      ]
+    }
+  ],
+  "original_snapshot_id": "sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab",
+  "schema_version": 1,
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "source_corpus_file_count": 105,
+  "source_file_count": 104
+}

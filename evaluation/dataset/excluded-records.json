@@ -1,0 +1,162 @@
+{
+  "original_snapshot_id": "sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab",
+  "eligible_snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "proposals": [
+    {
+      "query_id": "final-copa-del-rey-2026",
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "proposed_relevance": 0,
+      "proposed_approaches": [],
+      "evidence": [
+        {
+          "source_path": "eitb/En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres.md",
+          "excerpt": "En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres",
+          "rationale": "Screening proposal only: the article title does not establish the winner or score of the specified final; review the full article. This is not evidence that the corpus has no answer."
+        }
+      ],
+      "human_review": null,
+      "ai_review": {
+        "decision": "accept",
+        "reviewer": "Copilot SDK in VS Code",
+        "relevance": 0,
+        "approaches": [],
+        "evidence": [
+          {
+            "source_path": "eitb/En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres.md",
+            "excerpt": "En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres."
+          }
+        ],
+        "rationale": "La nota resume discursos electorales del 25N sobre violencia contra las mujeres, no el resultado de la Copa del Rey."
+      }
+    },
+    {
+      "query_id": "final-copa-del-rey-2026",
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "proposed_relevance": 0,
+      "proposed_approaches": [],
+      "evidence": [
+        {
+          "source_path": "eitb/El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On.md",
+          "excerpt": "El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On",
+          "rationale": "Screening proposal only: the article title does not establish the winner or score of the specified final; review the full article. This is not evidence that the corpus has no answer."
+        }
+      ],
+      "human_review": null,
+      "ai_review": null
+    },
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "proposed_relevance": 0,
+      "proposed_approaches": [],
+      "evidence": [
+        {
+          "source_path": "eitb/En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres.md",
+          "excerpt": "En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres",
+          "rationale": "Screening proposal only: the inspected title/excerpt does not directly answer the cross-language query; review the full article."
+        }
+      ],
+      "human_review": null,
+      "ai_review": {
+        "decision": "accept",
+        "reviewer": "Copilot SDK in VS Code",
+        "relevance": 0,
+        "approaches": [],
+        "evidence": [
+          {
+            "source_path": "eitb/En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres.md",
+            "excerpt": "En los actos del 25 de noviembre, representantes de todos los partidos se han referido a la violencia contra las mujeres."
+          }
+        ],
+        "rationale": "O texto trata das declaracións políticas polo 25N e non menciona a Acampada 26-S nin o traslado aos barrios."
+      }
+    },
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "proposed_relevance": 0,
+      "proposed_approaches": [],
+      "evidence": [
+        {
+          "source_path": "eitb/El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On.md",
+          "excerpt": "El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On",
+          "rationale": "Screening proposal only: the inspected title/excerpt does not directly answer the cross-language query; review the full article."
+        }
+      ],
+      "human_review": null,
+      "ai_review": null
+    }
+  ],
+  "judgments": [
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "relevance": 0,
+      "approaches": [],
+      "review_status": "ai_reviewed",
+      "review_provenance": {
+        "assistant": "Copilot SDK in VS Code",
+        "model_version": "not exposed in session metadata",
+        "prompt_version": "corpus-fulltext-review-v1",
+        "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+        "snapshot_id": "sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab"
+      }
+    },
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "relevance": null,
+      "approaches": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "approaches": [],
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "query_id": "desalojo-acampada-plaza-catalunya",
+      "relevance": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "approaches": [],
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "query_id": "desalojo-acampada-plaza-catalunya",
+      "relevance": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "query_id": "final-copa-del-rey-2026",
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "relevance": 0,
+      "approaches": [],
+      "review_status": "ai_reviewed",
+      "review_provenance": {
+        "assistant": "Copilot SDK in VS Code",
+        "model_version": "not exposed in session metadata",
+        "prompt_version": "corpus-fulltext-review-v1",
+        "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+        "snapshot_id": "sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab"
+      }
+    },
+    {
+      "query_id": "final-copa-del-rey-2026",
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "relevance": null,
+      "approaches": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "approaches": [],
+      "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+      "query_id": "perfil-votante-vox-cis-29n",
+      "relevance": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "approaches": [],
+      "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "query_id": "perfil-votante-vox-cis-29n",
+      "relevance": null,
+      "review_status": "unreviewed"
+    }
+  ]
+}

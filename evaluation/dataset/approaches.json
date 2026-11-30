@@ -1,0 +1,14 @@
+[
+  {
+    "approach_id": "perfil-sociodemografico-votante",
+    "label": "perfil sociodemográfico del votante"
+  },
+  {
+    "approach_id": "desalojo-y-planificacion-espacio-publico",
+    "label": "desalojo y planificación del espacio público"
+  },
+  {
+    "approach_id": "mudanza-acampada-26s-y-huelga-11n",
+    "label": "traslado de la Acampada 26-S y preparación de la huelga del 11N"
+  }
+]

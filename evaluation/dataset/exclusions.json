@@ -1,0 +1,34 @@
+[
+  {
+    "article_id": "sha256:9a06d3509115e01bc846eb0e109fde72d54933bb111b6f83185c720e65a414d4",
+    "reason": "Recorte de vídeo sin contenido periodístico textual."
+  },
+  {
+    "article_id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+    "reason": "Recorte de vídeo sin contenido periodístico textual.",
+    "historical_article": {
+      "id": "sha256:f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "sha256": "f31b4a949d5046cf397a9b71299de70e32b9676955086b09e564795e5ebc9f7a",
+      "sources": ["eitb"],
+      "source_paths": ["eitb/El candidato del PSE-EE José Ignacio Asensio, entrevistado en Egun On.md"],
+      "dates": {
+        "editorial": {
+          "basis": "published",
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "published": {
+          "normalized": "2026-11-26",
+          "original": "2026-11-26",
+          "precision": "day",
+          "provenance": "front_matter:published",
+          "timezone": null
+        },
+        "updated": null
+      }
+    }
+  }
+]
