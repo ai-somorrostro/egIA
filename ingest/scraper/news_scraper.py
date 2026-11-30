@@ -49,7 +49,7 @@ DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "ingest" / "files"
 DEFAULT_LOGS_DIR = PROJECT_ROOT / "ingest" / "logs"
 SEEN_URLS_FILENAME = "seen_urls.json"
 STATE_FILENAME = "scraper_state.json"
-_IGNORED_OUTPUT_DIRS = frozenset({"runs", "cleaned"})
+_IGNORED_OUTPUT_DIRS = frozenset({"runs", "cleaned", "processed"})
 
 
 def setup_logging(logs_dir: Path, verbose: bool = False) -> logging.Logger:
@@ -627,6 +627,7 @@ def run_once(
         "scrape_errors": scrape_errors,
     }
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    summary["written_md_files"] = written_md_files
 
     log.info(
         "Run finished in %.2fs: saved %d/%d articles (offtopic=%d, old_date=%d, dup=%d, errors=%d) -> %s",

@@ -27,7 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT_DIR = PROJECT_ROOT / "ingest" / "files"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "ingest" / "files" / "cleaned"
 
-_IGNORED_SUBDIRS = frozenset({"runs", "cleaned"})
+_IGNORED_SUBDIRS = frozenset({"runs", "cleaned", "processed"})
 
 # Balanced 1-level parentheses inside URLs (handles e.g. Wikipedia links)
 _URL_CHAR = r"(?:\([^)\s]*\)|[^()\s])"

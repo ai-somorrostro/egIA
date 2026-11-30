@@ -101,3 +101,16 @@ curl -s http://localhost:3002/v2/scrape \
 ```bash
 docker compose down
 ```
+
+## Pipeline automático (Kafka + Prefect + limpieza RAG)
+
+El servicio de orquestación y streaming se levanta con el mismo `docker compose up -d`:
+
+- **Prefect Server / UI**: `http://localhost:4200` (despliegue `egia-daily-10-17-madrid` programado a las **10:00** y **17:00** `Europe/Madrid`).
+- **Kafka (KRaft)**: `localhost:9092` con los topics `raw.articles` y `cleaned.articles`.
+- **Consumer (`pipeline-consumer`)**: escucha `raw.articles`, ejecuta [`pipeline/processing/clean_markdown.py`](pipeline/processing/clean_markdown.py), guarda los `.md` limpios en `ingest/files/cleaned/` y publica eventos en `cleaned.articles`.
+- **Ejecución manual inmediata del flujo**:
+
+```bash
+docker compose exec pipeline-scheduler python -m pipeline.flows.ingest_and_clean_flow --run-now --limit-per-media 2
+```
