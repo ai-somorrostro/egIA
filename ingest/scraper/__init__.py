@@ -1,0 +1,1 @@
+"""Automated news scraper package."""
