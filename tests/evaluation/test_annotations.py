@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -12,6 +13,62 @@ from evaluation.dataset.annotations import (
 
 
 class AnnotationValidationTests(unittest.TestCase):
+    def test_additional_reviews_have_evidence_and_match_judgments(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        dataset = root / "evaluation" / "dataset"
+        snapshot = json.loads((dataset / "corpus-snapshot.json").read_text())
+        batch = json.loads((dataset / "additional-reviews.json").read_text())
+        judgments = json.loads((dataset / "judgments.json").read_text())
+        articles = {article["id"]: article for article in snapshot["articles"]}
+        by_pair = {(j["query_id"], j["article_id"]): j for j in judgments}
+        seen = set()
+        for review in batch["reviews"]:
+            pair = (review["query_id"], review["article_id"])
+            with self.subTest(pair=pair):
+                self.assertNotIn(pair, seen)
+                seen.add(pair)
+                judgment = by_pair[pair]
+                ai_review = review["ai_review"]
+                provenance = ai_review.get("review_provenance", batch["review_provenance"])
+                self.assertEqual(provenance["snapshot_id"], snapshot["snapshot_id"])
+                self.assertEqual(
+                    provenance["prompt_sha256"],
+                    hashlib.sha256(provenance["prompt_text"].encode("utf-8")).hexdigest(),
+                )
+                self.assertEqual(judgment["review_status"], "ai_reviewed")
+                self.assertEqual(judgment["relevance"], ai_review["relevance"])
+                self.assertEqual(judgment["approaches"], ai_review["approaches"])
+                self.assertEqual(ai_review["reviewer"], provenance["assistant"])
+                self.assertEqual(
+                    judgment["review_provenance"],
+                    {key: value for key, value in provenance.items() if key != "prompt_text"},
+                )
+                self.assertTrue(ai_review["rationale"].strip())
+                self.assertTrue(ai_review["evidence"])
+                for evidence in ai_review["evidence"]:
+                    self.assertIn(evidence["source_path"], articles[pair[1]]["source_paths"])
+                    source = (root / "data" / evidence["source_path"]).read_text(
+                        encoding="utf-8"
+                    )
+                    self.assertTrue(evidence["excerpt"].strip())
+                    self.assertIn(evidence["excerpt"], source)
+        proposals = json.loads((dataset / "proposals.json").read_text())
+        proposal_pairs = {
+            (proposal["query_id"], proposal["article_id"])
+            for proposal in proposals["proposals"]
+            if proposal.get("ai_review") is not None
+            and proposal.get("human_review") is None
+        }
+        self.assertFalse(seen & proposal_pairs)
+        self.assertEqual(
+            seen | proposal_pairs,
+            {
+                (judgment["query_id"], judgment["article_id"])
+                for judgment in judgments
+                if judgment["review_status"] == "ai_reviewed"
+            },
+        )
+
     def test_dataset_ai_evidence_is_verbatim_and_belongs_to_article(self) -> None:
         root = Path(__file__).resolve().parents[2]
         dataset = root / "evaluation" / "dataset"

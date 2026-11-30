@@ -122,6 +122,11 @@ revisiones completadas y conserva si cada juicio es `human_reviewed` o
 `ai_reviewed`, incluida la procedencia automática. Los resultados automáticos
 deben presentarse como tales, no como etiquetas gold humanas.
 
+Las revisiones adicionales de parejas que no tenían propuesta se guardan en
+`additional-reviews.json`, con relevancia, enfoques, evidencia, razonamiento y
+procedencia del lote o de la revisión. No se inventa una propuesta previa; el
+juicio correspondiente conserva esa procedencia y estado `ai_reviewed`.
+
 Una consulta candidata solo se identifica como «sin respuesta según la
 revisión automática» cuando todas sus parejas con artículos elegibles tienen
 estado `ai_reviewed` y relevancia no relevante, con evidencia validada. Esta

@@ -1464,106 +1464,211 @@
     "approaches": [],
     "article_id": "sha256:06f4423757d6ea0b12164ed23dc24a0376f745e770ff4b07ecef3689fd13a1f6",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:074079890dba0ba32fb609f7d34714a49bcd533bea5236c80bbe043e96739f14",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:09d12531e81404ef8db444027e8f5423386036cefd4ccb0bbfbcaaf8225c02fc",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:12b676faa5e675b1ce5b3187ff7623b01e1cd4bfaf88177c71a58b98158ad38a",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:194ddfadb5bcd49d87c23493cb3340b5d1ee42ebaf2714eae5877fc4d810cc2b",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1e97f6e91c8c61cfdcc69f692828c9c755dc0bce92c67e962f55144a2e6eb37e",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1f6963e5c0301a55e45cb6e74af317ffb77c5fc125327a98520ded4d6a23d1ac",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:22ef3646c5043965586a64377ba752bb38318c27c353f612371ea8a7464eadcc",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2678988aadff25aebea93057c85ee80fcbced2c8df8580b17d335322e9562bb0",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:26b3738a3c2908bd9df713f1c9a446f00a08883f522f1b68811f2a3e50112bb9",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2d203fc93a40ffcd724e2cf03f407857648db026102a47c8cf4a7d4f736aa719",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -1576,127 +1681,253 @@
     "approaches": [],
     "article_id": "sha256:31585529fcb37cdda21be2160bae1031acd92c3690031b38ce898ad1a352c5e4",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:3dbab285175085ebd1b81112781de24e9f0dbfb2e4d260bd87db8cd30b1fb883",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:411c3e35d7b52d21d9bab6127248fa1492c153cb92a50c8120dba090520850ce",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:42a5fe495d537baa1f80fe5d63d1d4ad2788860db06116895fe9bbd81880e844",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43797227f3efbc2af3a5e36882d71d4039540eef2c5b46307e584313f74bf443",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43d76ad39d195ba2be7cf3593e1b384354736f75370cf3051e1b69a0a33d9a24",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:47415aa1e9eda33f604fb2706113df6a5b22dee893236e93c0e5020a5c226f58",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:4907036615b6d9552825a3d013ab4cb55d867ea3a09192f5e3ce3cbba48f9601",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:4fd86e8965bbc302672e06447175786e6d0abf8e44700f5b281fbf487f540add",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:524b34fbbfd1849ed1a95bc94fc22b5ba99c972a46dd00083dace9f89b44cfab",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:529453db424772a0cff900eace1918022463c6f315d372a2481f2ebddd8a494d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:52a5ae27023c322982674c181c797fbd242f8bc3b359713a3559c91a2933b079",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:52fbf0fa101013fdc30100da04f372929d5af26b8b226158ee376a72e967a3ef",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:543503bfa509edb70e9917a2f3b2937d32d52bf437edf7a7bd59c7eab1b166c0",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:553334e2d611544450a1b30858a457a7d33ae582ebe2941c90149f865dec47ea",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:57431f9fef99228945d422d5d184181d7ba851e482e28e4c887e901590f99f97",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [
@@ -1711,15 +1942,29 @@
     "approaches": [],
     "article_id": "sha256:5d9a3477b09531400ca5bf8b598da9af6c6b060a1f64403d7416c81fe2b028eb",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:5fde3eb2eaacb8bd7eadb2e27de7d0b385c6792268253fb8609be9aee9ceea73",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -1732,148 +1977,297 @@
     "approaches": [],
     "article_id": "sha256:66634d23c3a82a65cdb67536fb27a56cf04c3996ace46abfdf1a5684dae7cae0",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:670bdb9bb2c4fce58493ceeaeced730760304365c216211ffd92f46a4f1f9288",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:67f25e7e3d3651f42341f9916a5d8a4c89416f5342ce9076bf955d556f457e5c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:6ecebe64b0331ec2fa9db2c9b578cac7fe04ba31cfbd75b1698b56610e67be0d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:740e2709f30dbdda08ec8f5facbc13a93f710d9c3cef1a5ed8ed9f20939a4a84",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:783a13b58c398cf73b22bedb8871e7c38d00715c61b5c6a41fcb045d7e44a1ab",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
-    "approaches": [],
+    "approaches": [
+      "desalojo-y-planificacion-espacio-publico"
+    ],
     "article_id": "sha256:794696b4669760caf64742d4f356c63e1242d4510a2d3d44b650bbe994489fd8",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 1,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7d236774d9e64d67a06228a4ad3e7275a92d498424aa8a0aae938a723674863c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7dfa2cab1ecb009de921eb6bf57c80fb42572d3c712bda24d83ec0f360ace02c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7e231d6f6e0e9c99e91f32c8d4b7f537ce45d8d0d91e34c7c19a814dc77fa64d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7ee343787ed3a213bcbf1a7972219e779f975c4f7d4ad1b09b828cfc67ba2a6f",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7f0765ed2a42ec05e6ad312f5401f4b9640f521d6cf11280d824f3116733d06f",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:801dc65d8a94d8011369afb191f0ad5fae6be4e21059aedd88b60269fe00721e",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:842d4e5af825f31540280ca261a32c2b2cf442a89c28beea9493feb30888b791",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:84c75b7fd352991795d43c174ef555731439ae4c143a584915d1229dd35aa153",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:8a21ba449be794edeccd262788b69940e34afbd2cacc9153f2f27020a2c70f1c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:8c3336752ce9adfa724f3118299d0376eafa8ea1ff56a788693ff636376b34dc",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:8f84559eb8a57fa0297ec668bea10f33b4cc20076f4b31b76a1c0e60ee8d809d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -1886,99 +2280,197 @@
     "approaches": [],
     "article_id": "sha256:940bdc08f5bf0b2283b8232d5c761ffe83472d3378b2df9607843e472583bae0",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:9840d8a9cc6f1f93d8e9dc1e119d4d73541f174ea35b5fcc4709b74a20f89eec",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:9a7fcfb3ba52c534a5e0b273ed4b0894254872f28828a3650bdaeda7cd438744",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a00a6d65bf760de6b58b2f7c4df3d69494bd51e20efcfb57adabaaa79e126003",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a1ad5dded392fd434a617f4367d2545d888532376fc77399de95366bd64c609d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a24bfb28d9ceb8385f53f95c3efe379c4ee24d023594721cd4cc774696dc3410",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a2b7f3d0f4d71998fca0fd794ab40f9c3aae46f85ab95010317db6c3385357ef",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a31b2ca42e386f278a58cd089dadb0e80123433521acc3b2fc2239234d342d78",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a3ec7f1e9911dd5dd0bd829bd16c55718bb7eb5260090c415b43b1000315dabe",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a4fd3cd8e9c7ca0603d1fc2ff0a3875dab99671435a62bbd2584db4dc4a501aa",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a931d551f71dc6168c83b0ad09cfcaaa5bbe3d91d8d603f87d7e320e7a01846c",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aaeacc83e116bddd3293ade079a161a5f6ef37394e1e32e0e0afcd4a232c215d",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -1991,190 +2483,379 @@
     "approaches": [],
     "article_id": "sha256:b05c0d26f47823fbd72d1e2be0e0c7c8981ebcb9ac5b3a530a60996aa80c63b7",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b27d7d48248451c4198c51fe645b9b2f7c86492c98eea3a6584810d1756279dd",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b48e18230b69f855be074779a320186f211012b780f9703e307450ba19c46111",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b96327d6a7441a89d346b38931940f00b0fde3fb3336b5b29b4ad7bbe13a1867",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:bb8ecde85a89defe70a545d05a452a7e0ea8e5d4acc946a0db16a58439d964a1",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c51dbf5813dab75e19d8c95fb2cee015e7f679eaa0ee2078a60c90032bc20a74",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c93560a322226e9ce80684a6fee806c8b3020005679f02888f57c555c1572d6b",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:caf3defedc9ae4e755ddd665a725bd84598b0aa22e57ebb275dbacbfbec051ed",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:cbe13ea6ae6215a2ff00b89424f96fbc772187f01de337470f680deae2c8fa09",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d1fa147e8b1ac2324c1eb2c4b0fd6d5686f4b8fa2e40a01a7151860ead3c041f",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d2c8edc6af948aa940ebf1c8fd62caa8bb1e5faa3ef27a9069d83e141882b278",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d562ab97948616e251cfd32151c9b04d1945275305ac1f91c2cd7d187f6555c8",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d9c8a3251187d045af2e6512c7bf079a5ec2eef4d405bda2e1547751d75b35ad",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:e67ce3162858764520e9ffe95203ec807d25552e13ec3f41db9de7bcb93ab78e",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:e77f0b5477d7d36253ca3dfb1d55113caa1f01071a809db9373c6e91b83f6474",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ebd2e2dce15e33eb5504f390606b85ff7e6ad15d51ce914c0136aedb62dab8c9",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:efdc568a371a0872b893e8b720b3994e0c2a28adf91e65c08f7177b700969441",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f159c81f1b7f2248febc13a25332f33f303df3cc34ab916dafac152a4ed8c9a9",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f4c27705fd2b0cfee1af9dd19a5cc1fea36d638516427909f4f93f2ac7ba73db",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f8161e02275dccb64dad3acf4b512a084f59f5f6b73e54de5401b69c2977574e",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
     "query_id": "desalojo-acampada-plaza-catalunya",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "query_id": "final-copa-del-rey-2026",
@@ -3622,204 +4303,407 @@
     "approaches": [],
     "article_id": "sha256:0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:06f4423757d6ea0b12164ed23dc24a0376f745e770ff4b07ecef3689fd13a1f6",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:074079890dba0ba32fb609f7d34714a49bcd533bea5236c80bbe043e96739f14",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:09d12531e81404ef8db444027e8f5423386036cefd4ccb0bbfbcaaf8225c02fc",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:12b676faa5e675b1ce5b3187ff7623b01e1cd4bfaf88177c71a58b98158ad38a",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:194ddfadb5bcd49d87c23493cb3340b5d1ee42ebaf2714eae5877fc4d810cc2b",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1e97f6e91c8c61cfdcc69f692828c9c755dc0bce92c67e962f55144a2e6eb37e",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:1f6963e5c0301a55e45cb6e74af317ffb77c5fc125327a98520ded4d6a23d1ac",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:22ef3646c5043965586a64377ba752bb38318c27c353f612371ea8a7464eadcc",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2678988aadff25aebea93057c85ee80fcbced2c8df8580b17d335322e9562bb0",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:26b3738a3c2908bd9df713f1c9a446f00a08883f522f1b68811f2a3e50112bb9",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2d203fc93a40ffcd724e2cf03f407857648db026102a47c8cf4a7d4f736aa719",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:2e94e9ed7ccc5ccc5e66f29e4e67988fec4623194685366e7d3724c9f749cb59",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:31585529fcb37cdda21be2160bae1031acd92c3690031b38ce898ad1a352c5e4",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:3dbab285175085ebd1b81112781de24e9f0dbfb2e4d260bd87db8cd30b1fb883",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "corpus-fulltext-review-v1",
+      "prompt_sha256": "28ad4cff99acbe7ed0fd71fa70456941e0dc8b98323f04a46f8848f950c5c65f",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:411c3e35d7b52d21d9bab6127248fa1492c153cb92a50c8120dba090520850ce",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:42a5fe495d537baa1f80fe5d63d1d4ad2788860db06116895fe9bbd81880e844",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43797227f3efbc2af3a5e36882d71d4039540eef2c5b46307e584313f74bf443",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:43d76ad39d195ba2be7cf3593e1b384354736f75370cf3051e1b69a0a33d9a24",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:47415aa1e9eda33f604fb2706113df6a5b22dee893236e93c0e5020a5c226f58",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:4907036615b6d9552825a3d013ab4cb55d867ea3a09192f5e3ce3cbba48f9601",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:4fd86e8965bbc302672e06447175786e6d0abf8e44700f5b281fbf487f540add",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:524b34fbbfd1849ed1a95bc94fc22b5ba99c972a46dd00083dace9f89b44cfab",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -3832,134 +4716,267 @@
     "approaches": [],
     "article_id": "sha256:52a5ae27023c322982674c181c797fbd242f8bc3b359713a3559c91a2933b079",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:52fbf0fa101013fdc30100da04f372929d5af26b8b226158ee376a72e967a3ef",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:543503bfa509edb70e9917a2f3b2937d32d52bf437edf7a7bd59c7eab1b166c0",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:553334e2d611544450a1b30858a457a7d33ae582ebe2941c90149f865dec47ea",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:57431f9fef99228945d422d5d184181d7ba851e482e28e4c887e901590f99f97",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:5d9a3477b09531400ca5bf8b598da9af6c6b060a1f64403d7416c81fe2b028eb",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:5fde3eb2eaacb8bd7eadb2e27de7d0b385c6792268253fb8609be9aee9ceea73",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:630c99989b90a08f8a8e4c750b6c9eef1c98fa61baba959b107c6f6e6676c84d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:66634d23c3a82a65cdb67536fb27a56cf04c3996ace46abfdf1a5684dae7cae0",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 19-39)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "c91549561764f2d13bc79ff82d6cfc2ad1c8c5ff0e5c0665814790baab140321",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:670bdb9bb2c4fce58493ceeaeced730760304365c216211ffd92f46a4f1f9288",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:67f25e7e3d3651f42341f9916a5d8a4c89416f5342ce9076bf955d556f457e5c",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:6ecebe64b0331ec2fa9db2c9b578cac7fe04ba31cfbd75b1698b56610e67be0d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:740e2709f30dbdda08ec8f5facbc13a93f710d9c3cef1a5ed8ed9f20939a4a84",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:783a13b58c398cf73b22bedb8871e7c38d00715c61b5c6a41fcb045d7e44a1ab",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:794696b4669760caf64742d4f356c63e1242d4510a2d3d44b650bbe994489fd8",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -3972,50 +4989,99 @@
     "approaches": [],
     "article_id": "sha256:7dfa2cab1ecb009de921eb6bf57c80fb42572d3c712bda24d83ec0f360ace02c",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7e231d6f6e0e9c99e91f32c8d4b7f537ce45d8d0d91e34c7c19a814dc77fa64d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7ee343787ed3a213bcbf1a7972219e779f975c4f7d4ad1b09b828cfc67ba2a6f",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:7f0765ed2a42ec05e6ad312f5401f4b9640f521d6cf11280d824f3116733d06f",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:801dc65d8a94d8011369afb191f0ad5fae6be4e21059aedd88b60269fe00721e",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:842d4e5af825f31540280ca261a32c2b2cf442a89c28beea9493feb30888b791",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:84c75b7fd352991795d43c174ef555731439ae4c143a584915d1229dd35aa153",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
@@ -4028,64 +5094,127 @@
     "approaches": [],
     "article_id": "sha256:8c3336752ce9adfa724f3118299d0376eafa8ea1ff56a788693ff636376b34dc",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:8f84559eb8a57fa0297ec668bea10f33b4cc20076f4b31b76a1c0e60ee8d809d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:90b52e7bf1970fda4e2f006dd3500ff1cf24348bcff86954a151011f1dc3cce2",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 40-60)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1-r1",
+      "prompt_sha256": "4bddcef9b091f44d49b1bc26fa1cccb888ab03a9a878c741c798fb561afa9386",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:940bdc08f5bf0b2283b8232d5c761ffe83472d3378b2df9607843e472583bae0",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:9840d8a9cc6f1f93d8e9dc1e119d4d73541f174ea35b5fcc4709b74a20f89eec",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:9a7fcfb3ba52c534a5e0b273ed4b0894254872f28828a3650bdaeda7cd438744",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a00a6d65bf760de6b58b2f7c4df3d69494bd51e20efcfb57adabaaa79e126003",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a1ad5dded392fd434a617f4367d2545d888532376fc77399de95366bd64c609d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a24bfb28d9ceb8385f53f95c3efe379c4ee24d023594721cd4cc774696dc3410",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [
@@ -4100,245 +5229,490 @@
     "approaches": [],
     "article_id": "sha256:a31b2ca42e386f278a58cd089dadb0e80123433521acc3b2fc2239234d342d78",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a3ec7f1e9911dd5dd0bd829bd16c55718bb7eb5260090c415b43b1000315dabe",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a4fd3cd8e9c7ca0603d1fc2ff0a3875dab99671435a62bbd2584db4dc4a501aa",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:a931d551f71dc6168c83b0ad09cfcaaa5bbe3d91d8d603f87d7e320e7a01846c",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:aaeacc83e116bddd3293ade079a161a5f6ef37394e1e32e0e0afcd4a232c215d",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:af19ad14e61759cffd476c27e51f2747e175c0dee78202b75123fefea3d425e0",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b05c0d26f47823fbd72d1e2be0e0c7c8981ebcb9ac5b3a530a60996aa80c63b7",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b27d7d48248451c4198c51fe645b9b2f7c86492c98eea3a6584810d1756279dd",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b48e18230b69f855be074779a320186f211012b780f9703e307450ba19c46111",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:b96327d6a7441a89d346b38931940f00b0fde3fb3336b5b29b4ad7bbe13a1867",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:bb8ecde85a89defe70a545d05a452a7e0ea8e5d4acc946a0db16a58439d964a1",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 61-81)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "7b04d5c2f17de7a3fd9e3142a0f2a32b9548405e0cefc3167da9f172d8e702ad",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c51dbf5813dab75e19d8c95fb2cee015e7f679eaa0ee2078a60c90032bc20a74",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:c93560a322226e9ce80684a6fee806c8b3020005679f02888f57c555c1572d6b",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:caf3defedc9ae4e755ddd665a725bd84598b0aa22e57ebb275dbacbfbec051ed",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:cbe13ea6ae6215a2ff00b89424f96fbc772187f01de337470f680deae2c8fa09",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d1fa147e8b1ac2324c1eb2c4b0fd6d5686f4b8fa2e40a01a7151860ead3c041f",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d2c8edc6af948aa940ebf1c8fd62caa8bb1e5faa3ef27a9069d83e141882b278",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d562ab97948616e251cfd32151c9b04d1945275305ac1f91c2cd7d187f6555c8",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:d9c8a3251187d045af2e6512c7bf079a5ec2eef4d405bda2e1547751d75b35ad",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:e67ce3162858764520e9ffe95203ec807d25552e13ec3f41db9de7bcb93ab78e",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:e77f0b5477d7d36253ca3dfb1d55113caa1f01071a809db9373c6e91b83f6474",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ebd2e2dce15e33eb5504f390606b85ff7e6ad15d51ce914c0136aedb62dab8c9",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:efdc568a371a0872b893e8b720b3994e0c2a28adf91e65c08f7177b700969441",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f159c81f1b7f2248febc13a25332f33f303df3cc34ab916dafac152a4ed8c9a9",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f4c27705fd2b0cfee1af9dd19a5cc1fea36d638516427909f4f93f2ac7ba73db",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f8161e02275dccb64dad3acf4b512a084f59f5f6b73e54de5401b69c2977574e",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   },
   {
     "approaches": [],
     "article_id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
     "query_id": "perfil-votante-vox-cis-29n",
-    "relevance": null,
-    "review_status": "unreviewed"
+    "relevance": 0,
+    "review_status": "ai_reviewed",
+    "review_provenance": {
+      "assistant": "Copilot SDK in VS Code (asistente delegado 82-102)",
+      "model_version": "not exposed in session metadata",
+      "prompt_version": "delegated-fulltext-review-v1",
+      "prompt_sha256": "855d867302be2bf07439230efabcd90bf8699ffd89f4147f31b0855a2a2ff076",
+      "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+    }
   }
 ]

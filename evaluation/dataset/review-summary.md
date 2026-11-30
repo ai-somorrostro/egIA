@@ -8,14 +8,13 @@ Las revisiones anteriores conservan la procedencia de la instantánea original
 `sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab`.
 El conjunto contiene 103 artículos elegibles únicos, cuatro acontecimientos,
 cuatro consultas y tres enfoques. La matriz explícita contiene 412 pares
-consulta-artículo: 10 revisados por una persona, 206 marcados como revisados
-por IA y 196 sin revisar. Los pares sin revisar tienen `relevance: null`; no se cuentan
-como no relevantes.
+consulta-artículo: 10 revisados por una persona y 402 revisados por IA; no quedan
+pares sin revisar. Los juicios de IA no equivalen a etiquetas gold humanas.
 
 | Consulta | Relevantes humanos | No relevantes humanos | Relevantes por IA | No relevantes por IA | Sin revisar |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `perfil-votante-vox-cis-29n` | 1 | 3 | 0 | 0 | 99 |
-| `desalojo-acampada-plaza-catalunya` | 2 | 4 | 0 | 0 | 97 |
+| `perfil-votante-vox-cis-29n` | 1 | 3 | 0 | 99 | 0 |
+| `desalojo-acampada-plaza-catalunya` | 2 | 4 | 1 | 96 | 0 |
 | `final-copa-del-rey-2026` | 0 | 0 | 0 | 103 | 0 |
 | `acampada-26s-barrios-es-gl` | 0 | 0 | 5 | 98 | 0 |
 
@@ -28,6 +27,14 @@ procedencia. Se excluyeron dos recortes de EITB que solo contienen vídeo;
 `excluded-records.json` conserva las cuatro propuestas y los ocho juicios
 anteriores correspondientes, incluidas dos revisiones de IA que no se cuentan
 entre los elegibles. La exclusión no modificó los originales.
+
+`additional-reviews.json` conserva 196 revisiones adicionales de parejas sin
+propuesta previa, realizadas sobre los 103 artículos para las dos consultas
+anteriores; sus juicios y procedencia se registran como `ai_reviewed`. La
+revisión de IA identificó como parcialmente relevante un artículo previo al
+desalojo que recoge la petición de los comerciantes de preparar la plaza para
+Navidad; no indica cuántas personas o tiendas fueron desalojadas ni acredita un
+plan municipal aprobado.
 
 La consulta de la Copa tiene 103 artículos marcados como no relevantes por IA;
 la consulta de la Acampada 26-S tiene cinco marcados como relevantes y 98 como
@@ -44,8 +51,8 @@ La Copa queda identificada como «sin respuesta según la revisión automática�
 no como ausencia confirmada por una persona.
 
 La procedencia de las revisiones indica que la versión del modelo no estaba
-expuesta en los metadatos de la sesión. Las parejas no revisadas deben
-permanecer fuera de las métricas de juicios revisados.
+expuesta en los metadatos de la sesión. Las instrucciones y el identificador de
+la instantánea de cada lote se conservan junto a las revisiones.
 
 ## Particiones por acontecimiento
 
@@ -70,8 +77,7 @@ de acontecimientos de calibración y evaluación son disjuntos.
 ## Limitaciones
 
 Solo 10 de los 412 pares tienen juicios humanos. Los juicios de IA se informan
-por separado y no deben presentarse como gold humano. La matriz no permite
-calcular métricas completas: los 196 pares sin juzgar deben permanecer fuera
-de los negativos y los denominadores deben reflejar la cobertura disponible.
-No se debe presentar como completo un benchmark de referencia hasta revisar
-las parejas necesarias para las métricas pretendidas.
+por separado y no deben presentarse como gold humano. La cobertura completa de
+pares no garantiza que las etiquetas sean correctas ni que cuatro consultas
+representen el uso real. Las métricas deben indicar su cobertura y procedencia;
+el benchmark todavía no se ha implementado ni ejecutado.
