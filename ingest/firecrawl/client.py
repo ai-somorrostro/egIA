@@ -57,6 +57,8 @@ class FirecrawlClient:
         formats: list[str] | None = None,
         only_main_content: bool = True,
         remove_base64_images: bool = True,
+        include_tags: list[str] | None = None,
+        exclude_tags: list[str] | None = None,
         wait_for: int | None = None,
     ) -> dict[str, Any]:
         """Call ``POST /v2/scrape`` and return the ``data`` dictionary."""
@@ -66,6 +68,10 @@ class FirecrawlClient:
             "onlyMainContent": only_main_content,
             "removeBase64Images": remove_base64_images,
         }
+        if include_tags:
+            payload["includeTags"] = include_tags
+        if exclude_tags:
+            payload["excludeTags"] = exclude_tags
         if wait_for is not None:
             payload["waitFor"] = wait_for
 
@@ -95,20 +101,27 @@ class FirecrawlClient:
         sitemap: str = "skip",
         formats: list[str] | None = None,
         only_main_content: bool = True,
+        include_tags: list[str] | None = None,
+        exclude_tags: list[str] | None = None,
         poll_interval: float = 2.0,
         max_wait_seconds: int = 180,
     ) -> dict[str, Any]:
         """Start a ``POST /v2/crawl`` job and poll until completion."""
+        scrape_options: dict[str, Any] = {
+            "formats": formats or ["markdown", "links"],
+            "onlyMainContent": only_main_content,
+        }
+        if include_tags:
+            scrape_options["includeTags"] = include_tags
+        if exclude_tags:
+            scrape_options["excludeTags"] = exclude_tags
         payload: dict[str, Any] = {
             "url": url,
             "limit": limit,
             "maxDiscoveryDepth": max_discovery_depth,
             "ignoreRobotsTxt": ignore_robots_txt,
             "sitemap": sitemap,
-            "scrapeOptions": {
-                "formats": formats or ["markdown", "links"],
-                "onlyMainContent": only_main_content,
-            },
+            "scrapeOptions": scrape_options,
         }
         resp = self._session.post(
             f"{self.base_url}/crawl",

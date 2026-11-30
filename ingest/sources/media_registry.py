@@ -1,7 +1,7 @@
 """Per-media URL filtering, topic classification, and Markdown+metadata normalization.
 
 Every pattern here was derived from inspecting live Firecrawl ``/v2/crawl``
-and ``/v2/scrape`` outputs across all 44 global URLs in ``data/url.txt``.
+and ``/v2/scrape`` outputs across all 50 global URLs in ``data/url.txt``.
 """
 
 from __future__ import annotations
@@ -38,46 +38,96 @@ DEFAULT_EXCLUDED_SECTIONS: frozenset[str] = frozenset(
         "ahorro-inteligente",
         "animaleros",
         "area-usuario",
+        "athletic",
         "bc",
+        "bebes",
         "branded",
         "branded-content",
         "carretera-y-manta",
+        "casa-real",
+        "ciclismo",
+        "cine",
         "cinemania",
         "comunidad",
+        "cool",
         "cp",
         "cultura",
         "culturas",
         "cupones",
+        "curiosidades",
         "curioso",
         "deportes",
+        "diariomadridista",
         "eguraldia",
         "el-tiempo",
         "en-ruta",
         "estilo-de-vida",
+        "famosos",
+        "formula1",
+        "futbol",
         "gastronomia",
         "gente",
         "gonzoo",
+        "happyfm",
+        "historia",
         "horoscopo",
+        "howto",
         "juegos",
         "la-buena-vida",
+        "la-lectura",
+        "lifestyle",
+        "literatura",
+        "loc",
+        "loteria",
         "loterias",
         "mascotas",
+        "metropoli",
         "mira",
+        "moda",
+        "motociclismo",
         "motor",
+        "mundial",
+        "musica",
+        "naturaleza",
         "ofertas-descuentos",
+        "okclub",
+        "okgreen",
+        "okplanes",
+        "okshopping",
+        "papel",
         "pasatiempos",
+        "podcasts",
+        "programacion-tv",
         "psicologia-y-mente",
         "public",  # Catalan mirror edition on publico.es
         "recetas",
+        "religion",
         "restaurantes",
+        "santoral",
+        "series",
+        "startinnova",
+        "teatro",
         "television",
+        "tenis",
         "theluxonomist",
+        "toros",
+        "trailer",
         "uwu",
+        "vertele",
         "viajes",
         "videojuegos",
         "virales",
         "yo-animal",
+        "yodona",
     }
+)
+
+# Exact cookie-wall / consent modal selectors safe to strip at DOM level in Firecrawl
+DEFAULT_EXCLUDE_TAGS: tuple[str, ...] = (
+    "#didomi-host",
+    "#didomi-popup",
+    ".didomi-popup-container",
+    "#pmConsentWall",
 )
 
 # Canonical topic taxonomy for cross-outlet RAG comparison
@@ -100,6 +150,7 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "ciencia-y-tecnologia",
             "ciencia-e-tecnolox",
+            "tecnologia-consumo",
             "tecnologia",
             "tecnología",
             "ciencia",
@@ -124,6 +175,8 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "salud",
             "sanidad",
             "capaces",
+            "consumoclaro",
+            "desalambre",
         ),
     ),
     ("internacional", ("internacional", "mundo")),
@@ -136,6 +189,7 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "espana",
             "españa",
             "memoria-publica",
+            "investigacion",
             "partidos",
             "gobierno",
             "tribunales",
@@ -148,15 +202,21 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "galicia",
             "euskadi",
             "pais-vasco",
+            "bizkaia",
+            "alava",
+            "gipuzkoa",
             "valencia",
             "comunidad-valenciana",
+            "comunitat-valenciana",
             "aragon",
             "asturias",
             "baleares",
             "canarias",
             "cantabria",
             "castilla-la-mancha",
+            "castilla-mancha",
             "castilla-y-leon",
+            "castilla-leon",
             "ceuta",
             "extremadura",
             "larioja",
@@ -171,7 +231,7 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 @dataclass(frozen=True)
 class MediaConfig:
-    """Configuration defining how to detect and normalize articles for one outlet."""
+    """Configuration defining how to detect, scrape, and normalize articles for one outlet."""
 
     key: str
     domain: str
@@ -179,6 +239,24 @@ class MediaConfig:
     excluded_sections: frozenset[str] = DEFAULT_EXCLUDED_SECTIONS
     title_suffix_regex: re.Pattern[str] | None = None
     default_language: str = "es"
+    only_main_content: bool = True
+    include_tags: tuple[str, ...] = ()
+    exclude_tags: tuple[str, ...] = DEFAULT_EXCLUDE_TAGS
+    wait_for: int | None = None
+
+
+_ELPAIS_CONFIG = MediaConfig(
+    key="elpais",
+    domain="elpais.com",
+    article_regex=re.compile(
+        r"^https?://(?:www\.)?elpais\.com/"
+        r"(?!autor/|hemeroteca/|noticias/|especiales/|videos/|fotos/|suscripciones/|info/)"
+        r".+/\d{4}-\d{2}-\d{2}/[^/]+\.html$"
+    ),
+    title_suffix_regex=re.compile(r"(?:\s*\|\s*[^|]+)*\s*\|\s*EL PA[ÍI]S\s*$", re.I),
+    include_tags=("article",),
+    wait_for=1500,
+)
 
 
 MEDIA_CONFIGS: dict[str, MediaConfig] = {
@@ -245,6 +323,65 @@ MEDIA_CONFIGS: dict[str, MediaConfig] = {
         ),
         title_suffix_regex=re.compile(r"\s*\|\s*Mediaset Infinity\s*$", re.I),
     ),
+    "www.elcorreo.com": MediaConfig(
+        key="elcorreo",
+        domain="www.elcorreo.com",
+        article_regex=re.compile(
+            r"^https?://www\.elcorreo\.com/"
+            r"(?!temas/|estaticos/|fotos/|videos/|autor/|servicios/)"
+            r".+-\d{14}-nt(?:vo|rc)?\.html$"
+        ),
+        title_suffix_regex=re.compile(r"\s*\|\s*El Correo\s*$", re.I),
+    ),
+    "elpais.com": _ELPAIS_CONFIG,
+    "www.elpais.com": _ELPAIS_CONFIG,
+    "www.elmundo.es": MediaConfig(
+        key="elmundo",
+        domain="www.elmundo.es",
+        article_regex=re.compile(
+            r"^https?://www\.elmundo\.es/"
+            r"(?!suscripciones/|loterias/|television/programacion-tv/|autor/|temas/)"
+            r".+/\d{4}/\d{2}/\d{2}/[0-9a-f]+(?:-directo)?\.html$"
+        ),
+        title_suffix_regex=re.compile(
+            r"(?:\s*\|\s*[^|]+)?\s*\|\s*(?:EL MUNDO|Editorial|Elecciones generales \d{4})\s*$",
+            re.I,
+        ),
+    ),
+    "www.larazon.es": MediaConfig(
+        key="larazon",
+        domain="www.larazon.es",
+        article_regex=re.compile(
+            r"^https?://www\.larazon\.es/"
+            r"(?!tags/|autores/|estaticos/|buscador/|login/)"
+            r".+_[0-9]{8}[0-9a-f]+\.html$"
+        ),
+        title_suffix_regex=re.compile(r"\s*\|\s*LA RAZ[ÓO]N\s*$", re.I),
+    ),
+    "www.eldiario.es": MediaConfig(
+        key="eldiario",
+        domain="www.eldiario.es",
+        article_regex=re.compile(
+            r"^https?://www\.eldiario\.es/"
+            r"(?!juegos/|redaccion/|autores/|temas/|especiales/)"
+            r".+_\d+_\d+\.html$"
+        ),
+        title_suffix_regex=re.compile(r"\s*\|\s*elDiario\.es\s*$", re.I),
+        include_tags=("main", "article"),
+    ),
+    "okdiario.com": MediaConfig(
+        key="okdiario",
+        domain="okdiario.com",
+        article_regex=re.compile(
+            r"^https?://okdiario\.com/"
+            r"(?!noticias/|tags/|autor/|autores/|archivos/|wp-|diariomadridista/|sitemaps/)"
+            r".+-\d{6,}$"
+        ),
+        title_suffix_regex=re.compile(r"\s*\|\s*OKDIARIO\s*$", re.I),
+        only_main_content=False,
+        include_tags=("article",),
+        exclude_tags=DEFAULT_EXCLUDE_TAGS + ("aside", "#comments", ".comments"),
+    ),
 }
 
 
@@ -297,6 +434,22 @@ def _first_str(value: Any) -> str | None:
     return None
 
 
+_MARKDOWN_AUTHOR_PATTERNS: dict[str, re.Pattern[str]] = {
+    "telecinco": re.compile(r"\[([^\]]+)\]\(https://www\.telecinco\.es/autores/[^)]+\)"),
+    "larazon": re.compile(r"\[([^\]]+)\]\(https://www\.larazon\.es/autores/[^)]+\)"),
+    "okdiario": re.compile(r"\[([^\]]+)\]\(https://okdiario\.com/autor/[^)]+\)"),
+    "elmundo": re.compile(r"\[([^\]]+)\]\(https://www\.elmundo\.es/autor/[^)]+\)"),
+}
+
+_DEFAULT_OUTLET_AUTHORS: dict[str, str] = {
+    "lacuatro": "Noticias Cuatro",
+    "g24": "G24.gal",
+    "okdiario": "OKDIARIO",
+}
+
+_LOREM_PLACEHOLDER = frozenset({"lorem", "ipsum", "dolor", "sit", "amett", "amet", "consectetuer", "adipiscing", "elit", "sed"})
+
+
 def _extract_authors(meta: dict[str, Any], media_key: str, markdown: str) -> list[str]:
     """Normalize author names across heterogeneous outlet metadata conventions."""
     raw_candidates: list[str] = []
@@ -309,19 +462,22 @@ def _extract_authors(meta: dict[str, Any], media_key: str, markdown: str) -> lis
 
     authors: list[str] = []
     for cand in raw_candidates:
+        if cand.strip().lower().startswith(("http://", "https://")):
+            continue
         for part in re.split(r"[,;/|]+", cand):
             cleaned = _clean_text(part)
             if cleaned and cleaned not in authors:
                 authors.append(cleaned)
 
-    if not authors and media_key == "telecinco":
-        m = re.search(r"\[([^\]]+)\]\(https://www\.telecinco\.es/autores/[^)]+\)", markdown)
-        if m:
-            authors.append(_clean_text(m.group(1)))
-    if not authors and media_key == "lacuatro":
-        authors.append("Noticias Cuatro")
-    if not authors and media_key == "g24":
-        authors.append("G24.gal")
+    if not authors and media_key in _MARKDOWN_AUTHOR_PATTERNS:
+        header_slice = markdown.split("Más Noticias", 1)[0][:2500]
+        for match in _MARKDOWN_AUTHOR_PATTERNS[media_key].finditer(header_slice):
+            name = _clean_text(match.group(1))
+            if name and name not in authors:
+                authors.append(name)
+
+    if not authors and media_key in _DEFAULT_OUTLET_AUTHORS:
+        authors.append(_DEFAULT_OUTLET_AUTHORS[media_key])
 
     return authors
 
@@ -332,9 +488,17 @@ def _extract_tags(meta: dict[str, Any]) -> list[str]:
     for key in ("article:tag", "RTVE.tags_libres", "keywords"):
         val = meta.get(key)
         if isinstance(val, list):
-            raw.extend(str(v) for v in val if v)
+            items = [str(v) for v in val if v]
         elif isinstance(val, str) and val.strip():
-            raw.extend(val.split(","))
+            items = val.split(",")
+        else:
+            continue
+
+        if key == "keywords":
+            lowered = {_clean_text(i).lower() for i in items if i}
+            if {"lorem", "ipsum"}.issubset(lowered) and lowered.issubset(_LOREM_PLACEHOLDER):
+                continue
+        raw.extend(items)
 
     tags: list[str] = []
     seen_lower: set[str] = set()
@@ -373,14 +537,23 @@ def _extract_section(
     return None
 
 
+def _match_topic(haystack: str) -> str | None:
+    for topic, needles in _TOPIC_KEYWORDS:
+        if any(needle in haystack for needle in needles):
+            return topic
+    return None
+
+
 def infer_topic(
     section: str | None, url: str, source_global_urls: list[str], tags: list[str]
 ) -> str:
     """Map outlet-specific sections into a unified RAG topic taxonomy."""
-    candidates: list[str] = []
     if section:
-        candidates.append(section.lower())
-    candidates.append(urlparse(url).path.lower())
+        matched = _match_topic(section.lower())
+        if matched:
+            return matched
+
+    candidates: list[str] = [urlparse(url).path.lower()]
 
     # Prefer specific section URLs over homepage URLs when inferring from discovery
     for g_url in sorted(source_global_urls, key=len, reverse=True):
@@ -389,12 +562,7 @@ def infer_topic(
             candidates.append(path)
 
     candidates.extend(t.lower() for t in tags[:6])
-    haystack = " ".join(candidates)
-
-    for topic, needles in _TOPIC_KEYWORDS:
-        if any(needle in haystack for needle in needles):
-            return topic
-    return "actualidad"
+    return _match_topic(" ".join(candidates)) or "actualidad"
 
 
 def _extract_dates(
@@ -457,21 +625,81 @@ def _extract_dates(
     return published, modified
 
 
+_COOKIE_WALL_PATTERNS: tuple[str, ...] = (
+    r"^En Atresmedia, nos preocupamos por tu privacidad.*?Aceptar y continuar\s*",
+    r"^CONECTA5 TELECINCO S\.A\.U: Información sobre el uso de Cookies.*?Aceptar y Continuar\s*",
+    r"^!\[Logo\]\(https://www\.publico\.es/bundles/appcms/images/logo/logo\.png\).*?Acepta y navega gratis\s*",
+    r"^Configura tu navegación.*?Aceptar y continuar\s*",
+    r"^!\[Logo\]\(https://e\d+-elmundo\.uecdn\.es/em/didomi/[^)]+\).*?ConfigurationAccept\s*",
+    r"^With your agreement, we and \[our \d+ partners\].*?Learn More →Disagree and closeAgree and close\s*",
+    r"^#{1,6}\s*Choose how to navigate on elDiario\.es.*?Learn More →Accept cookies\s*",
+    r"^!\[EL PAÍS\]\([^)]+\)\s*It offers the following browsing modes.*?(?:Accept and continue|Aceptar y continuar|Reject and subscribe)\s*",
+)
+
+_FOOTER_CUTOFF_PATTERNS: dict[str, re.Pattern[str]] = {
+    "elcorreo": re.compile(
+        r"\n(?:\*\s+Temas\b|\d+\s+comentarios\b|Reportar un error\b|"
+        r"Esta funcionalidad es exclusiva para usuarios registrados|¿Ya tienes una suscripción\?)"
+    ),
+    "elmundo": re.compile(
+        r"\n(?:###\s*\*\*\d+\*\*\s*Comentarios\b|Iniciar sesión para participar\b|"
+        r"\[(?:Volver a la noticia|Comentarios:)[^\]]*\]\([^)]+\))"
+    ),
+    "larazon": re.compile(
+        r"\n(?:\d+\s+Ver comentarios\b|\[Accede a tu cuenta para comentar\]\(|\[Noticias destacadas\]\()"
+    ),
+    "eldiario": re.compile(
+        r"\n(?:Etiquetas\s*\n|He visto un error\b|Únete a la conversación\b)"
+    ),
+    "okdiario": re.compile(
+        r"\n(?:\*\s+###\s+Temas:|###\s+Lo último en\b|###\s+Últimas noticias\b)"
+    ),
+}
+
+
 def clean_markdown_noise(markdown: str, media_key: str) -> str:
-    """Remove repetitive cookie consent walls and tracking pixels from markdown."""
+    """Remove cookie consent walls, tracking pixels, skip-links, and trailing boilerplate."""
     text = markdown.strip()
 
-    cookie_markers = (
-        r"^En Atresmedia, nos preocupamos por tu privacidad.*?Aceptar y continuar\s*",
-        r"^CONECTA5 TELECINCO S\.A\.U: Información sobre el uso de Cookies.*?Aceptar y Continuar\s*",
-        r"^!\[Logo\]\(https://www\.publico\.es/bundles/appcms/images/logo/logo\.png\).*?Acepta y navega gratis\s*",
-    )
-    for pat in cookie_markers:
+    for pat in _COOKIE_WALL_PATTERNS:
         text = re.sub(pat, "", text, flags=re.S)
 
+    # Remove skip-to-content links and tracking pixels
+    text = re.sub(
+        r"^\[(?:Saltar al contenido|Saltar al contenido principal|Ir al contenido)\]\([^)]+\)\s*",
+        "",
+        text,
+    )
     text = re.sub(r"!\[\]\(<Base64-Image-Removed>\)\s*", "", text)
+    text = re.sub(r"!\[\]\(https://pixelcounter\.elmundo\.es/[^)]+\)\s*", "", text)
+    text = re.sub(r"!\[stats\]\(https://eldiario\.st\.bitban\.com/[^)]+\)\s*", "", text)
     if media_key == "diario_publico":
         text = re.sub(r"!\[\]\(https://www\.publico\.es/track/pageviews/[^)]+\)\s*", "", text)
+
+    if media_key == "elcorreo":
+        text = re.sub(r"^Accede sin límites\s*\[Suscríbete\]\([^)]+\)\s*", "", text)
+        text = re.sub(r"\[!\[App móvil\]\([^)]+\)[^\]]*\]\(intent://[^)]+\)\s*", "", text)
+    elif media_key == "eldiario":
+        text = re.sub(
+            r"Prioriza elDiario\.es en Google\s*Añade elDiario\.es como fuente preferida[^\n]*\s*",
+            "",
+            text,
+        )
+    elif media_key == "okdiario":
+        text = re.sub(
+            r"\[\]\(https://(?:www\.facebook\.com/sharer|twitter\.com/intent/tweet|"
+            r"api\.whatsapp\.com|telegram\.me/share|okdiario\.com/[^)]+#)[^)]*\)\s*",
+            "",
+            text,
+        )
+    elif media_key == "elpais":
+        text = re.sub(r'\[\]\(https://elpais\.com/[^)]+#\s*"Cerrar"\)\s*', "", text)
+
+    cutoff = _FOOTER_CUTOFF_PATTERNS.get(media_key)
+    if cutoff:
+        m = cutoff.search(text)
+        if m:
+            text = text[: m.start()]
 
     return text.strip()
 
@@ -498,6 +726,8 @@ def normalize_article(
         title = cfg.title_suffix_regex.sub("", title).strip()
 
     description = _first_str(meta.get("ogDescription")) or _first_str(meta.get("description"))
+    if description and media_key == "okdiario":
+        description = re.sub(r"(?:…|\.\.\.)\s*Continuar leyendo.*$", "", description).strip()
     published_at, modified_at = _extract_dates(meta, canonical, media_key, raw_markdown)
     authors = _extract_authors(meta, media_key, raw_markdown)
     tags = _extract_tags(meta)
