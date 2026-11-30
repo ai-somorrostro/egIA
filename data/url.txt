@@ -42,3 +42,9 @@ https://www.telecinco.es/informativos/andalucia/#utm_source=menu&utm_medium=cont
 https://www.telecinco.es/informativos/501000/#utm_source=menu&utm_medium=contextual&utm_niveles=Informativos|Lo_%C3%BAltimo
 https://www.rtve.es/noticias/
 https://www.mediasetinfinity.es/informativos/noticias-cuatro/noticias
+https://www.elcorreo.com/
+https://elpais.com/
+https://www.elmundo.es/
+https://www.larazon.es/
+https://www.eldiario.es/
+https://okdiario.com/
