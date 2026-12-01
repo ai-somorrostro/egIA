@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import unquote, urlparse, urlunparse
 
 import yaml
 
@@ -39,15 +39,19 @@ DEFAULT_EXCLUDED_SECTIONS: frozenset[str] = frozenset(
         "animaleros",
         "area-usuario",
         "athletic",
+        "bazar",
         "bc",
         "bebes",
+        "black-friday",
         "branded",
         "branded-content",
         "carretera-y-manta",
         "casa-real",
+        "chollos",
         "ciclismo",
         "cine",
         "cinemania",
+        "compras",
         "comunidad",
         "cool",
         "cp",
@@ -56,12 +60,16 @@ DEFAULT_EXCLUDED_SECTIONS: frozenset[str] = frozenset(
         "cupones",
         "curiosidades",
         "curioso",
+        "de-tiendas",
         "deportes",
+        "descuentos",
         "diariomadridista",
         "eguraldia",
         "el-tiempo",
         "en-ruta",
+        "escaparate",
         "estilo-de-vida",
+        "eventos",
         "famosos",
         "formula1",
         "futbol",
@@ -90,12 +98,14 @@ DEFAULT_EXCLUDED_SECTIONS: frozenset[str] = frozenset(
         "musica",
         "naturaleza",
         "ofertas-descuentos",
+        "ofertas-regalos",
         "okclub",
         "okgreen",
         "okplanes",
         "okshopping",
         "papel",
         "pasatiempos",
+        "podcast",
         "podcasts",
         "programacion-tv",
         "psicologia-y-mente",
@@ -112,6 +122,7 @@ DEFAULT_EXCLUDED_SECTIONS: frozenset[str] = frozenset(
         "theluxonomist",
         "toros",
         "trailer",
+        "uestudio",
         "uwu",
         "vertele",
         "viajes",
@@ -132,6 +143,7 @@ DEFAULT_EXCLUDE_TAGS: tuple[str, ...] = (
 
 # Canonical topic taxonomy for cross-outlet RAG comparison
 _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("opinion", ("opinion", "opinión", "blogs_opinion", "tremending")),
     (
         "economia",
         (
@@ -143,19 +155,29 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "finanzas",
             "trabajo",
             "laboral",
+            "vivienda",
+            "inflacion",
+            "inflación",
+            "hipoteca",
+            "pensiones",
+            "empleo",
+            "consumo",
         ),
     ),
     (
         "ciencia_tecnologia",
         (
             "ciencia-y-tecnologia",
-            "ciencia-e-tecnolox",
+            "ciencia-e-tecnoloxía",
+            "ciencia-e-tecnoloxia",
             "tecnologia-consumo",
             "tecnologia",
             "tecnología",
             "ciencia",
             "ciencias",
             "ikusmiran",
+            "inteligencia artificial",
+            "ciberseguridad",
         ),
     ),
     (
@@ -177,6 +199,11 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "capaces",
             "consumoclaro",
             "desalambre",
+            "natalidad",
+            "dependencia",
+            "violencia machista",
+            "transporte",
+            "clima",
         ),
     ),
     ("internacional", ("internacional", "mundo")),
@@ -185,47 +212,52 @@ _TOPIC_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "politica",
             "política",
-            "nacional",
-            "espana",
-            "españa",
             "memoria-publica",
             "investigacion",
             "partidos",
             "gobierno",
             "tribunales",
             "congreso",
+            "senado",
             "elecciones",
-            "madrid",
-            "cataluna",
-            "catalunya",
-            "andalucia",
-            "galicia",
-            "euskadi",
-            "pais-vasco",
-            "bizkaia",
-            "alava",
-            "gipuzkoa",
-            "valencia",
-            "comunidad-valenciana",
-            "comunitat-valenciana",
-            "aragon",
-            "asturias",
-            "baleares",
-            "canarias",
-            "cantabria",
-            "castilla-la-mancha",
-            "castilla-mancha",
-            "castilla-y-leon",
-            "castilla-leon",
-            "ceuta",
-            "extremadura",
-            "larioja",
-            "melilla",
-            "murcia",
-            "navarra",
         ),
     ),
-    ("opinion", ("opinion", "opinión", "blogs_opinion", "tremending")),
+)
+
+# Broad geographic desks only become politica_nacional when no specific topic matches tags/URL
+_GEOGRAPHIC_POLITICAL_DESKS: tuple[str, ...] = (
+    "nacional",
+    "espana",
+    "españa",
+    "madrid",
+    "cataluna",
+    "catalunya",
+    "andalucia",
+    "galicia",
+    "euskadi",
+    "pais-vasco",
+    "bizkaia",
+    "alava",
+    "gipuzkoa",
+    "valencia",
+    "comunidad-valenciana",
+    "comunitat-valenciana",
+    "aragon",
+    "asturias",
+    "baleares",
+    "canarias",
+    "cantabria",
+    "castilla-la-mancha",
+    "castilla-mancha",
+    "castilla-y-leon",
+    "castilla-leon",
+    "ceuta",
+    "extremadura",
+    "larioja",
+    "melilla",
+    "murcia",
+    "navarra",
+    "barcelona",
 )
 
 
@@ -243,6 +275,8 @@ class MediaConfig:
     include_tags: tuple[str, ...] = ()
     exclude_tags: tuple[str, ...] = DEFAULT_EXCLUDE_TAGS
     wait_for: int | None = None
+    min_delay_seconds: float = 0.5
+    headers: tuple[tuple[str, str], ...] = ()
 
 
 _ELPAIS_CONFIG = MediaConfig(
@@ -255,7 +289,9 @@ _ELPAIS_CONFIG = MediaConfig(
     ),
     title_suffix_regex=re.compile(r"(?:\s*\|\s*[^|]+)*\s*\|\s*EL PA[ÍI]S\s*$", re.I),
     include_tags=("article",),
-    wait_for=1500,
+    wait_for=2000,
+    min_delay_seconds=2.5,
+    headers=(("Accept-Language", "es-ES,es;q=0.9,en;q=0.8"),),
 )
 
 
@@ -364,6 +400,7 @@ MEDIA_CONFIGS: dict[str, MediaConfig] = {
         article_regex=re.compile(
             r"^https?://www\.eldiario\.es/"
             r"(?!juegos/|redaccion/|autores/|temas/|especiales/)"
+            r"(?!.+_131_\d+\.html$)"
             r".+_\d+_\d+\.html$"
         ),
         title_suffix_regex=re.compile(r"\s*\|\s*elDiario\.es\s*$", re.I),
@@ -391,10 +428,22 @@ def get_media_config(url: str) -> MediaConfig | None:
     return MEDIA_CONFIGS.get(netloc)
 
 
+_NON_EDITORIAL_URL_SLUG_RE = re.compile(
+    r"(?:^|/)(?:aviso-legal|politica-(?:de-)?privacidad|politica-(?:de-)?cookies|"
+    r"condiciones-generales|terminos-y-condiciones|proteccion-de-datos|mapa-web|"
+    r"quienes-somos|contacto|las-mejores-vinetas|vineta-[a-z0-9-]+|"
+    r"los-\d+-chollos|ultimo-dia-de-black-friday)(?:[_/-]|$)",
+    re.I,
+)
+
+
 def canonicalize_url(url: str) -> str:
     """Strip fragments and tracking query parameters from a URL."""
     parsed = urlparse(url.strip())
-    return urlunparse((parsed.scheme, parsed.netloc.lower(), parsed.path, "", "", ""))
+    netloc = parsed.netloc.lower()
+    if netloc == "www.elpais.com":
+        netloc = "elpais.com"
+    return urlunparse((parsed.scheme, netloc, parsed.path, "", "", ""))
 
 
 def is_article_url(url: str, *, include_all_sections: bool = False) -> tuple[bool, str | None]:
@@ -407,11 +456,15 @@ def is_article_url(url: str, *, include_all_sections: bool = False) -> tuple[boo
     if not cfg.article_regex.match(clean):
         return False, None
 
-    if not include_all_sections and cfg.excluded_sections:
-        parts = [p.lower() for p in urlparse(clean).path.split("/") if p]
-        for seg in parts[:3]:
-            if seg in cfg.excluded_sections:
-                return False, None
+    if not include_all_sections:
+        path = urlparse(clean).path
+        if _NON_EDITORIAL_URL_SLUG_RE.search(path):
+            return False, None
+        if cfg.excluded_sections:
+            parts = [p.lower() for p in path.split("/") if p]
+            for seg in parts[:3]:
+                if seg in cfg.excluded_sections:
+                    return False, None
 
     return True, cfg.key
 
@@ -436,7 +489,7 @@ def _first_str(value: Any) -> str | None:
 
 _MARKDOWN_AUTHOR_PATTERNS: dict[str, re.Pattern[str]] = {
     "telecinco": re.compile(r"\[([^\]]+)\]\(https://www\.telecinco\.es/autores/[^)]+\)"),
-    "larazon": re.compile(r"\[([^\]]+)\]\(https://www\.larazon\.es/autores/[^)]+\)"),
+    "larazon": re.compile(r"\[([^\]]+)\]\(https://www\.larazon\.es/autor(?:es)?/[^)]+\)"),
     "okdiario": re.compile(r"\[([^\]]+)\]\(https://okdiario\.com/autor/[^)]+\)"),
     "elmundo": re.compile(r"\[([^\]]+)\]\(https://www\.elmundo\.es/autor/[^)]+\)"),
 }
@@ -476,6 +529,20 @@ def _extract_authors(meta: dict[str, Any], media_key: str, markdown: str) -> lis
             if name and name not in authors:
                 authors.append(name)
 
+    if not authors and media_key == "g24":
+        m_g24 = re.search(
+            r"(?m)^([^\n]{1,80}?)\s+\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}"
+            r"(?:\s+Última actualización|\s*$)",
+            markdown[:6000],
+        )
+        if m_g24:
+            cand = _clean_text(m_g24.group(1))
+            if cand and cand.lower() not in ("g24.gal", "última actualización"):
+                for part in re.split(r"[,;/|]+", cand):
+                    cleaned = _clean_text(part)
+                    if cleaned and cleaned not in authors:
+                        authors.append(cleaned)
+
     if not authors and media_key in _DEFAULT_OUTLET_AUTHORS:
         authors.append(_DEFAULT_OUTLET_AUTHORS[media_key])
 
@@ -511,13 +578,21 @@ def _extract_tags(meta: dict[str, Any]) -> list[str]:
 
 
 def _extract_section(
-    meta: dict[str, Any], url: str, media_key: str, source_global_urls: list[str]
+    meta: dict[str, Any],
+    url: str,
+    media_key: str,
+    source_global_urls: list[str],
+    markdown: str = "",
 ) -> str | None:
     """Extract editorial section from metadata, article URL path, or discovery URL."""
     for key in ("article:section", "category", "content:section"):
         val = _first_str(meta.get(key))
         if val:
             return val
+
+    if media_key == "g24" and markdown:
+        if re.search(r"(?m)^#{2,4}\s*OPINI[ÓO]N\s*$", markdown[:4000]):
+            return "Opinión"
 
     parts = [p for p in urlparse(url).path.split("/") if p]
     if media_key == "eitb" and len(parts) >= 2:
@@ -537,32 +612,53 @@ def _extract_section(
     return None
 
 
+def _has_keyword(haystack: str, needle: str) -> bool:
+    return bool(
+        re.search(rf"(?<![a-z0-9áéíóúüñ]){re.escape(needle)}(?![a-z0-9áéíóúüñ])", haystack)
+    )
+
+
 def _match_topic(haystack: str) -> str | None:
     for topic, needles in _TOPIC_KEYWORDS:
-        if any(needle in haystack for needle in needles):
+        if any(_has_keyword(haystack, needle) for needle in needles):
             return topic
     return None
+
+
+def _is_geographic_desk(haystack: str) -> bool:
+    return any(_has_keyword(haystack, desk) for desk in _GEOGRAPHIC_POLITICAL_DESKS)
 
 
 def infer_topic(
     section: str | None, url: str, source_global_urls: list[str], tags: list[str]
 ) -> str:
-    """Map outlet-specific sections into a unified RAG topic taxonomy."""
-    if section:
-        matched = _match_topic(section.lower())
-        if matched:
-            return matched
+    """Map outlet-specific sections and tags into a unified RAG topic taxonomy."""
+    section_lower = section.lower() if section else ""
+    if section_lower:
+        matched_section = _match_topic(section_lower)
+        # Specific editorial desks (opinion, economia, sociedad, internacional, ciencia, politica)
+        # take precedence over tags; broad geographic desks (Nacional, España, Madrid, Euskadi...)
+        # let specific tags/URL sub-paths override when present.
+        if matched_section:
+            return matched_section
 
-    candidates: list[str] = [urlparse(url).path.lower()]
+    candidates: list[str] = [unquote(urlparse(url).path).lower()]
 
     # Prefer specific section URLs over homepage URLs when inferring from discovery
     for g_url in sorted(source_global_urls, key=len, reverse=True):
-        path = urlparse(g_url).path.strip("/").lower()
+        path = unquote(urlparse(g_url).path).strip("/").lower()
         if path and path not in ("noticias", "es", "informativos/noticias-cuatro/noticias"):
             candidates.append(path)
 
-    candidates.extend(t.lower() for t in tags[:6])
-    return _match_topic(" ".join(candidates)) or "actualidad"
+    candidates.extend(t.lower() for t in tags[:8])
+    combined = " ".join(candidates)
+    matched_combined = _match_topic(combined)
+    if matched_combined:
+        return matched_combined
+
+    if (section_lower and _is_geographic_desk(section_lower)) or _is_geographic_desk(combined):
+        return "politica_nacional"
+    return "actualidad"
 
 
 def _extract_dates(
@@ -597,13 +693,18 @@ def _extract_dates(
             published = f"{y}-{mo}-{d}T{m_time.group(1)}:{m_time.group(2)}:00" if m_time else f"{y}-{mo}-{d}"
 
     if not published and media_key == "g24":
-        m_pub = re.search(r"G24\.gal\s+(\d{2})/(\d{2})/(\d{4})\s+(\d{2}):(\d{2})", markdown[:4000])
+        header_slice = markdown[:6000]
+        m_pub = re.search(
+            r"(?m)^(?:[^\n]{1,100}?\s+)?(\d{2})/(\d{2})/(\d{4})\s+(\d{2}):(\d{2})"
+            r"(?:\s+Última actualización|\s*$)",
+            header_slice,
+        )
         if m_pub:
             d, mo, y, hh, mm = m_pub.groups()
             published = f"{y}-{mo}-{d}T{hh}:{mm}:00"
         m_mod = re.search(
             r"Última actualización\s+(\d{2})/(\d{2})/(\d{4})\s+(\d{2}):(\d{2})",
-            markdown[:4000],
+            header_slice,
         )
         if m_mod and not modified:
             d, mo, y, hh, mm = m_mod.groups()
@@ -704,6 +805,16 @@ def clean_markdown_noise(markdown: str, media_key: str) -> str:
     return text.strip()
 
 
+def _normalize_language(lang_raw: str | None, default_language: str) -> str:
+    """Normalize a raw language tag to a Postgres-safe 2-letter ISO code."""
+    if not lang_raw:
+        return default_language
+    primary = lang_raw.strip().replace("_", "-").split("-")[0].lower()
+    if re.fullmatch(r"[a-z]{2}", primary):
+        return primary
+    return default_language
+
+
 def normalize_article(
     scrape_data: dict[str, Any],
     *,
@@ -721,9 +832,17 @@ def normalize_article(
         _first_str(meta.get("ogUrl")) or _first_str(meta.get("url")) or requested_url
     )
 
+    cleaned_md = clean_markdown_noise(raw_markdown, media_key)
+
     title = _first_str(meta.get("ogTitle")) or _first_str(meta.get("title")) or ""
     if cfg and cfg.title_suffix_regex:
         title = cfg.title_suffix_regex.sub("", title).strip()
+    if not title and cleaned_md:
+        m_h1 = re.search(r"^#\s+(.+?)\s*$", cleaned_md, re.M)
+        if m_h1:
+            title = _clean_text(m_h1.group(1))
+            if cfg and cfg.title_suffix_regex:
+                title = cfg.title_suffix_regex.sub("", title).strip()
 
     description = _first_str(meta.get("ogDescription")) or _first_str(meta.get("description"))
     if description and media_key == "okdiario":
@@ -731,15 +850,16 @@ def normalize_article(
     published_at, modified_at = _extract_dates(meta, canonical, media_key, raw_markdown)
     authors = _extract_authors(meta, media_key, raw_markdown)
     tags = _extract_tags(meta)
-    section = _extract_section(meta, canonical, media_key, source_global_urls)
+    section = _extract_section(
+        meta, canonical, media_key, source_global_urls, markdown=raw_markdown
+    )
+    if section and len(section) > 128:
+        section = section[:128].rstrip()
     topic = infer_topic(section, canonical, source_global_urls, tags)
 
     lang_raw = _first_str(meta.get("language")) or _first_str(meta.get("lang"))
-    language = (lang_raw.split("-")[0].lower() if lang_raw else None) or (
-        cfg.default_language if cfg else "es"
-    )
+    language = _normalize_language(lang_raw, cfg.default_language if cfg else "es")
 
-    cleaned_md = clean_markdown_noise(raw_markdown, media_key)
     sources_sorted = sorted(set(source_global_urls))
 
     return {

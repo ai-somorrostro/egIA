@@ -290,12 +290,21 @@ _NON_PROSE_URL_HINT_RE = re.compile(
 
 # Non-editorial titles/URLs that should not enter the RAG corpus
 _NON_EDITORIAL_TITLE_RE = re.compile(
-    r"^(?:404\s+not\s+found|aviso\s+legal|pol[íi]tica\s+de\s+(?:privacidad|cookies)|ciudadano20\b)",
+    r"^(?:404\s+not\s+found|aviso\s+legal|pol[íi]tica\s+de\s+(?:privacidad|cookies)|"
+    r"ciudadano20\b|las\s+mejores\s+viñetas\b|la\s+viñeta\s+de\b|"
+    r"los\s+\d+\s+chollos\b|el\s+gran\s+chollo\s+de\s+black\s+friday\b|"
+    r"último\s+día\s+de\s+black\s+friday\s+en\s+amazon\b|"
+    r"raphael\s+inphinito\b|raphael:\s*mi\s+gran\s+lista\b)",
     re.I,
 )
 _NON_EDITORIAL_URL_RE = re.compile(
-    r"(?:aviso-legal|politica-de-privacidad|politica-de-cookies|condiciones-generales)",
+    r"(?:aviso-legal|politica-(?:de-)?privacidad|politica-(?:de-)?cookies|condiciones-generales|"
+    r"/(?:ofertas-regalos|de-tiendas|podcast|uestudio|eventos)/|"
+    r"las-mejores-vinetas|vineta-[a-z0-9-]+|los-\d+-chollos|ultimo-dia-de-black-friday)",
     re.I,
+)
+_NON_EDITORIAL_TAGS: frozenset[str] = frozenset(
+    {"cine", "cultura", "deportes", "fútbol", "futbol", "música", "musica", "televisión", "television", "viñetas", "vinetas"}
 )
 
 
@@ -534,12 +543,32 @@ def clean_markdown_body(body: str, *, media: str = "", title: str = "") -> str:
     return result + "\n"
 
 
-def is_non_editorial(meta: dict[str, Any], word_count: int, min_words: int) -> str | None:
-    """Return a skip reason if the document is a 404, legal page, or too short for RAG."""
+def is_non_editorial(
+    meta: dict[str, Any], word_count: int, min_words: int, *, body: str = ""
+) -> str | None:
+    """Return a skip reason if the document is a 404, legal/promo/webcam page, or too short."""
     title = str(meta.get("title") or "").strip()
     url = str(meta.get("url") or "").strip()
+    image_url = str(meta.get("image_url") or "").strip()
     if _NON_EDITORIAL_TITLE_RE.search(title) or _NON_EDITORIAL_URL_RE.search(url):
         return "non_editorial_legal_or_404"
+    if "/CAMARAS_WEB/" in image_url or (
+        meta.get("media") == "g24"
+        and body
+        and re.search(r"Cámara\s+(?:web\s+)?(?:móbil\s+|fixa\s+)?situada\b", body[:500], re.I)
+    ):
+        return "non_editorial_webcam"
+    if re.match(
+        r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .-]{2,35}\s+\d+\s*-\s*\d+\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .-]{2,35}$",
+        title,
+    ) and word_count < 60:
+        return "non_editorial_sports_score"
+    sec_lower = str(meta.get("section") or "").strip().lower()
+    topic_lower = str(meta.get("topic") or "").strip().lower()
+    if sec_lower in ("", "noticias", "actualidad") and topic_lower == "actualidad":
+        tags_lower = {str(t).strip().lower() for t in (meta.get("tags") or []) if t}
+        if tags_lower & _NON_EDITORIAL_TAGS:
+            return "non_editorial_entertainment"
     if min_words > 0 and word_count < min_words:
         return f"below_min_words({word_count}<{min_words})"
     return None
@@ -1008,7 +1037,7 @@ def clean_article_file(
     word_count = len(re.findall(r"\b\w+\b", cleaned_body))
     input_bytes = len(raw_text.encode("utf-8"))
 
-    skip_reason = is_non_editorial(meta, word_count, min_words)
+    skip_reason = is_non_editorial(meta, word_count, min_words, body=cleaned_body)
     if skip_reason:
         if not dry_run and output_path.exists():
             output_path.unlink()
