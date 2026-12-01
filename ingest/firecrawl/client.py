@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import threading
 import time
 from typing import Any
 
@@ -28,24 +29,35 @@ class FirecrawlClient:
         resolved = base_url or os.getenv("FIRECRAWL_BASE_URL") or f"http://localhost:{port}/v2"
         self.base_url = resolved.rstrip("/")
         self.timeout = timeout
+        self.max_retries = max_retries
+        self._local = threading.local()
 
-        self._session = requests.Session()
-        retry = Retry(
-            total=max_retries,
-            backoff_factor=1.0,
-            status_forcelist=(429, 500, 502, 503, 504),
-            allowed_methods=frozenset({"GET", "POST"}),
-            raise_on_status=False,
-        )
-        adapter = HTTPAdapter(max_retries=retry, pool_connections=16, pool_maxsize=16)
-        self._session.mount("http://", adapter)
-        self._session.mount("https://", adapter)
+    def _get_session(self) -> requests.Session:
+        """Return a thread-local ``requests.Session`` with retry configuration."""
+        session = getattr(self._local, "session", None)
+        if session is None:
+            session = requests.Session()
+            retry = Retry(
+                total=self.max_retries,
+                read=self.max_retries,
+                connect=self.max_retries,
+                backoff_factor=1.0,
+                status_forcelist=(429, 500, 502, 503, 504),
+                allowed_methods=frozenset({"GET", "POST"}),
+                respect_retry_after_header=True,
+                raise_on_status=False,
+            )
+            adapter = HTTPAdapter(max_retries=retry, pool_connections=8, pool_maxsize=8)
+            session.mount("http://", adapter)
+            session.mount("https://", adapter)
+            self._local.session = session
+        return session
 
     def healthcheck(self) -> bool:
         """Return True if the Firecrawl API responds on ``/scrape`` or root."""
         root = self.base_url.removesuffix("/v2")
         try:
-            resp = self._session.get(root, timeout=5)
+            resp = self._get_session().get(root, timeout=5)
             return resp.status_code < 500
         except requests.RequestException:
             return False
@@ -60,6 +72,8 @@ class FirecrawlClient:
         include_tags: list[str] | None = None,
         exclude_tags: list[str] | None = None,
         wait_for: int | None = None,
+        headers: dict[str, str] | None = None,
+        mobile: bool | None = None,
     ) -> dict[str, Any]:
         """Call ``POST /v2/scrape`` and return the ``data`` dictionary."""
         payload: dict[str, Any] = {
@@ -74,22 +88,32 @@ class FirecrawlClient:
             payload["excludeTags"] = exclude_tags
         if wait_for is not None:
             payload["waitFor"] = wait_for
+        if headers:
+            payload["headers"] = headers
+        if mobile is not None:
+            payload["mobile"] = mobile
 
-        resp = self._session.post(
-            f"{self.base_url}/scrape",
-            json=payload,
-            timeout=self.timeout,
-        )
+        try:
+            resp = self._get_session().post(
+                f"{self.base_url}/scrape",
+                json=payload,
+                timeout=self.timeout,
+            )
+        except requests.RequestException as exc:
+            raise FirecrawlError(f"Request error scraping {url}: {exc}") from exc
+
         try:
             body = resp.json()
         except ValueError as exc:
             raise FirecrawlError(f"Non-JSON response ({resp.status_code}) for {url}") from exc
 
-        if resp.status_code >= 400 or not body.get("success"):
-            msg = body.get("error") or resp.text[:300]
+        if not isinstance(body, dict) or resp.status_code >= 400 or not body.get("success"):
+            msg = body.get("error") if isinstance(body, dict) else None
+            msg = msg or resp.text[:300]
             raise FirecrawlError(f"Scrape failed ({resp.status_code}) for {url}: {msg}")
 
-        return body.get("data", {})
+        data = body.get("data")
+        return data if isinstance(data, dict) else {}
 
     def crawl(
         self,
@@ -123,19 +147,35 @@ class FirecrawlClient:
             "sitemap": sitemap,
             "scrapeOptions": scrape_options,
         }
-        resp = self._session.post(
-            f"{self.base_url}/crawl",
-            json=payload,
-            timeout=self.timeout,
-        )
-        body = resp.json()
-        if resp.status_code >= 400 or not body.get("success"):
+        session = self._get_session()
+        try:
+            resp = session.post(
+                f"{self.base_url}/crawl",
+                json=payload,
+                timeout=self.timeout,
+            )
+        except requests.RequestException as exc:
+            raise FirecrawlError(f"Crawl start request error for {url}: {exc}") from exc
+
+        try:
+            body = resp.json()
+        except ValueError as exc:
+            raise FirecrawlError(f"Crawl start non-JSON ({resp.status_code}) for {url}") from exc
+
+        if not isinstance(body, dict) or resp.status_code >= 400 or not body.get("success") or not body.get("id"):
             raise FirecrawlError(f"Crawl start failed ({resp.status_code}) for {url}: {body}")
 
         crawl_id = body["id"]
         deadline = time.monotonic() + max_wait_seconds
         while time.monotonic() < deadline:
-            poll = self._session.get(f"{self.base_url}/crawl/{crawl_id}", timeout=self.timeout).json()
+            try:
+                poll_resp = session.get(f"{self.base_url}/crawl/{crawl_id}", timeout=self.timeout)
+                poll = poll_resp.json()
+            except (requests.RequestException, ValueError) as exc:
+                raise FirecrawlError(f"Crawl poll failed for {crawl_id}: {exc}") from exc
+
+            if not isinstance(poll, dict) or poll_resp.status_code >= 400:
+                raise FirecrawlError(f"Crawl poll error ({poll_resp.status_code}) for {crawl_id}: {poll}")
             status = poll.get("status")
             if status in ("completed", "failed", "cancelled"):
                 return poll
