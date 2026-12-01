@@ -30,14 +30,18 @@ from ingest.scraper.news_scraper import (
 from pipeline.processing.clean_markdown import (
     DEFAULT_OUTPUT_DIR as DEFAULT_CLEANED_DIR,
     discover_markdown_files,
+    is_cleaned_output_present,
     run_cleaning,
 )
 from pipeline.processing.polars_pipeline import (
+    DEFAULT_PARQUET_FILENAME,
     DEFAULT_PROCESSED_DIR,
     DEFAULT_SEED_DATA_DIR,
+    DEFAULT_SUMMARY_FILENAME,
     run_polars_pipeline,
 )
 from pipeline.streaming.producers.raw_article_producer import publish_raw_articles
+from storage.postgres.db import sync_parquet_to_postgres
 
 
 @task(name="scrape-news", retries=2, retry_delay_seconds=30)
@@ -97,7 +101,7 @@ def publish_raw_articles_task(
     if include_uncleaned:
         for p in discover_markdown_files(input_dir):
             rel = p.relative_to(input_dir)
-            if not (cleaned_dir / rel).exists():
+            if not is_cleaned_output_present(cleaned_dir, rel):
                 paths_by_str.setdefault(str(p.resolve()), p)
 
     targets = list(paths_by_str.values())
@@ -172,6 +176,30 @@ def transform_articles_polars_task(
     return summary
 
 
+@task(name="persist-articles-postgres", retries=2, retry_delay_seconds=15)
+def persist_articles_postgres_task(
+    *,
+    parquet_path: Path = DEFAULT_PROCESSED_DIR / DEFAULT_PARQUET_FILENAME,
+    summary_path: Path | None = DEFAULT_PROCESSED_DIR / DEFAULT_SUMMARY_FILENAME,
+    init_schema: bool = True,
+) -> dict[str, Any]:
+    """Persist the Polars-validated Parquet dataset into structured PostgreSQL tables."""
+    logger = get_run_logger()
+    pg_summary = sync_parquet_to_postgres(
+        parquet_path=parquet_path,
+        summary_path=summary_path,
+        init_schema=init_schema,
+    )
+    logger.info(
+        "PostgreSQL persistence complete: upserted=%s authors_linked=%s tags_linked=%s (%sms)",
+        pg_summary["upserted_articles"],
+        pg_summary["authors_linked"],
+        pg_summary["tags_linked"],
+        pg_summary["duration_ms"],
+    )
+    return pg_summary
+
+
 @flow(name="egia-daily-news-pipeline")
 def daily_news_ingest_and_clean_flow(
     selected_media: list[str] | None = None,
@@ -181,8 +209,9 @@ def daily_news_ingest_and_clean_flow(
     overwrite_cleaned: bool = False,
     include_seed_data: bool = True,
     min_words: int = 25,
+    persist_to_postgres: bool = True,
 ) -> dict[str, Any]:
-    """End-to-end Prefect flow: scrape -> Kafka -> clean Markdown -> Polars Parquet."""
+    """End-to-end Prefect flow: scrape -> Kafka -> clean Markdown -> Polars Parquet -> PostgreSQL."""
     firecrawl_url = os.getenv("FIRECRAWL_BASE_URL")
     bootstrap_servers = os.getenv("KAFKA_BOOTSTRAP_SERVERS")
     media_filter = set(selected_media) if selected_media else None
@@ -212,6 +241,16 @@ def daily_news_ingest_and_clean_flow(
         min_words=min_words,
     )
 
+    postgres_summary: dict[str, Any]
+    if persist_to_postgres:
+        postgres_summary = persist_articles_postgres_task(
+            parquet_path=Path(polars_summary["output_parquet"]),
+            summary_path=Path(polars_summary["output_summary"]),
+            init_schema=True,
+        )
+    else:
+        postgres_summary = {"skipped": True}
+
     return {
         "scrape": {
             "initial_run": scrape_summary["initial_run"],
@@ -238,6 +277,7 @@ def daily_news_ingest_and_clean_flow(
             "avg_word_count": polars_summary["avg_word_count"],
             "output_parquet": polars_summary["output_parquet"],
         },
+        "postgres": postgres_summary,
     }
 
 
@@ -267,6 +307,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--overwrite-cleaned", action="store_true")
     parser.add_argument("--no-seed", action="store_true", help="Exclude data/<media>/ seed files from Polars.")
+    parser.add_argument(
+        "--skip-postgres",
+        action="store_true",
+        help="Skip PostgreSQL persistence after Polars Parquet export.",
+    )
     args = parser.parse_args(argv)
 
     if args.serve:
@@ -279,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
         workers=args.workers,
         overwrite_cleaned=args.overwrite_cleaned,
         include_seed_data=not args.no_seed,
+        persist_to_postgres=not args.skip_postgres,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

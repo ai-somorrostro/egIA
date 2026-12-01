@@ -121,30 +121,33 @@ def consume_and_clean(
                     logger.info("Skipped [%s] %s (%s)", res["media"], src_path.name, res["skipped_reason"])
                     skipped += 1
                 else:
-                    cleaned_ok += 1
-                    cleaned_event = {
-                        "event_type": "article_cleaned",
-                        "cleaned_at": datetime.now(timezone.utc).isoformat(),
-                        "article_id": event.get("article_id") or "",
-                        "media": res["media"],
-                        "topic": event.get("topic") or "",
-                        "title": event.get("title") or "",
-                        "url": event.get("url") or "",
-                        "published_at": event.get("published_at"),
-                        "word_count": res["word_count"],
-                        "relative_path": str(dst_path.relative_to(output_dir)),
-                        "cleaned_path": str(dst_path),
-                    }
-                    producer.produce(
-                        cleaned_topic,
-                        key=str(cleaned_event["article_id"] or dst_path.name).encode("utf-8"),
-                        value=json.dumps(cleaned_event, ensure_ascii=False).encode("utf-8"),
-                    )
+                    out_paths = [Path(p) for p in (res.get("output_paths") or [res["output_path"]])]
+                    for out_p in out_paths:
+                        cleaned_ok += 1
+                        cleaned_event = {
+                            "event_type": "article_cleaned",
+                            "cleaned_at": datetime.now(timezone.utc).isoformat(),
+                            "article_id": event.get("article_id") or "",
+                            "media": res["media"],
+                            "topic": event.get("topic") or "",
+                            "title": event.get("title") or "",
+                            "url": event.get("url") or "",
+                            "published_at": event.get("published_at"),
+                            "word_count": res["word_count"],
+                            "relative_path": str(out_p.relative_to(output_dir)),
+                            "cleaned_path": str(out_p),
+                        }
+                        producer.produce(
+                            cleaned_topic,
+                            key=str(cleaned_event["article_id"] or out_p.name).encode("utf-8"),
+                            value=json.dumps(cleaned_event, ensure_ascii=False).encode("utf-8"),
+                        )
                     producer.poll(0)
                     logger.info(
-                        "Cleaned [%s] %s (%d words) -> %s",
+                        "Cleaned [%s] %s (%d file(s), %d words) -> %s",
                         res["media"],
                         dst_path.name,
+                        len(out_paths),
                         res["word_count"],
                         cleaned_topic,
                     )

@@ -17,9 +17,10 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -193,6 +194,27 @@ _NOISE_LINES_EXACT: frozenset[str] = frozenset(
         "facebook x email",
         "0 seconds of 0 seconds",
         "00:00",
+        "bideoa hasi",
+        "to view this video please enable javascript, and consider upgrading to a web browser that supports html5 videose abre en una pestaña nueva",
+        "ir al inicio",
+        "actualizar narración",
+        "fijado",
+        "publicaciones nuevas",
+        "press shift question mark to access a list of keyboard shortcuts",
+        "keyboard shortcuts",
+        "keyboard shortcutsenableddisabled",
+        "shortcuts open/close/ or ?",
+        "play/pausespace",
+        "increase volume↑",
+        "decrease volume↓",
+        "seek forward→",
+        "seek backward←",
+        "captions on/offc",
+        "fullscreen/exit fullscreenf",
+        "mute/unmutem",
+        "decrease caption size-",
+        "increase caption size+ or =",
+        "seek %0-9",
     }
 )
 
@@ -212,6 +234,7 @@ _NOISE_LINE_PREFIXES: tuple[str, ...] = (
     "comentarios:",
     "linkhttps://",
     "copiar enlace",
+    "auto720p",
 )
 
 # Trailing section cutoffs
@@ -237,7 +260,7 @@ _TRAILING_CUTOFF_RE = re.compile(
     r"\*\s+###\s+Temas:|"
     r"###\s+Lo último en\b|"
     r"###\s+Últimas noticias\b|"
-    r"Cargar más\s*\n"
+    r"Cargar más\s*\n+(?=\s*(?:\[Home\]|Publicidad|$))"
     r")",
     re.I,
 )
@@ -420,6 +443,13 @@ def clean_markdown_body(body: str, *, media: str = "", title: str = "") -> str:
         text = pat.sub("", text)
 
     # Remove inline "Más Noticias" blocks and standalone card links
+    # Flatten Setext-underlined standalone links before dropping card links
+    text = re.sub(
+        rf'^[ \t]*\[([^\[\]\n]+)\]\(({_HTTP_URL_PATTERN})(?:\s+"[^"]*")?\)[ \t]*\n([=-]{{3,}})',
+        r"\1\n\3",
+        text,
+        flags=re.M,
+    )
     text = _strip_inline_related_blocks(text)
     text = _STANDALONE_LINK_LINE_RE.sub("", text)
 
@@ -457,11 +487,12 @@ def clean_markdown_body(body: str, *, media: str = "", title: str = "") -> str:
             continue
 
         if i + 1 < len(raw_lines) and re.match(r"^[=-]{3,}$", raw_lines[i + 1].strip()):
-            if not stripped or (norm_title and _normalize_for_compare(stripped) == norm_title):
+            heading_text = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", stripped).strip()
+            if not heading_text or (norm_title and _normalize_for_compare(heading_text) == norm_title):
                 i += 2
                 continue
             level = "#" if raw_lines[i + 1].strip().startswith("=") else "##"
-            cleaned_lines.append(f"{level} {stripped}")
+            cleaned_lines.append(f"{level} {heading_text}")
             i += 2
             continue
 
@@ -477,6 +508,7 @@ def clean_markdown_body(body: str, *, media: str = "", title: str = "") -> str:
             or any(lowered.startswith(pref) for pref in _NOISE_LINE_PREFIXES)
             or re.fullmatch(r"\d+\s+seconds?\s+of\s+.*", lowered)
             or re.fullmatch(r"\d{1,2}:\d{2}(?::\d{2})?", stripped)
+            or re.fullmatch(r"\d{1,2}:\d{2}\s*\\?-\s*\d{1,2}:\d{2}", stripped)
             or re.fullmatch(r"\d{1,4}\s+ir a los comentarios", lowered)
             or _is_bare_ui_counter(raw_lines, i)
             or re.fullmatch(r"https?://\S+", stripped)
@@ -488,6 +520,7 @@ def clean_markdown_body(body: str, *, media: str = "", title: str = "") -> str:
             i += 1
             continue
 
+        line = re.sub(r"^(#{1,6})\s+(?:[-*+]\s+)+", r"\1 ", line)
         line = re.sub(r"^\*\s+\*\s+", "* ", line)
         cleaned_lines.append(re.sub(r" {2,}", " ", line))
         i += 1
@@ -533,48 +566,397 @@ def discover_markdown_files(
     return files
 
 
-def clean_article_file(
-    input_path: Path,
-    output_path: Path,
+_MADRID_TZ = ZoneInfo("Europe/Madrid")
+_LIVE_SIGNAL_RE = re.compile(
+    r"\b(?:en directo|directo|última hora|ultima hora|minuto a minuto)\b",
+    re.I,
+)
+_LIVE_TITLE_PREFIX_RE = re.compile(
+    r"^(?:última hora[^:]{0,100},?\s*en directo|en directo|última hora)\s*[:|]\s*",
+    re.I,
+)
+_LIVE_HEADING_IGNORE: frozenset[str] = frozenset(
+    {
+        "elecciones 29n",
+        "últimas noticias españa",
+        "reparto de escaños en el congreso",
+        "minuto a minuto",
+        "la lucha por el último escaño",
+        "listado de los diputados electos por euskadi y navarra",
+    }
+)
+_TIMESTAMP_LINE_RE = re.compile(
+    r"^(?:"
+    r"(?P<h>\d{1,2})[.:](?P<m>\d{2})(?:\s*(?P<d>\d{2}/\d{2}/\d{4}))?(?:\s*(?:h|comparte))?|"
+    r"(?:lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\s+"
+    r"(?P<dom>\d{1,2}),\s*(?P<eh>\d{1,2})[.:](?P<em>\d{2})h?"
+    r")$",
+    re.I,
+)
+_ELPAIS_PUB_RE = re.compile(
+    r"^Publicado a las:\s*(?P<h>\d{1,2}):(?P<m>\d{2})\s+(?:CET|CEST)\s+(?P<d>\d{2}/\d{2}/\d{4})"
+    r"(?:\s+y\s+modificado.*)?$",
+    re.I,
+)
+
+
+def _base_madrid_date(meta: dict[str, Any]) -> date:
+    """Resolve the fallback local Europe/Madrid date from article metadata."""
+    for key in ("modified_at", "published_at", "scraped_at"):
+        raw = meta.get(key)
+        if not raw:
+            continue
+        if isinstance(raw, datetime):
+            dt = raw if raw.tzinfo else raw.replace(tzinfo=_MADRID_TZ)
+            return dt.astimezone(_MADRID_TZ).date()
+        if isinstance(raw, date):
+            return raw
+        text = str(raw).strip().replace("Z", "+00:00")
+        try:
+            dt = datetime.fromisoformat(text)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=_MADRID_TZ)
+            return dt.astimezone(_MADRID_TZ).date()
+        except ValueError:
+            continue
+    return datetime.now(_MADRID_TZ).date()
+
+
+def _parse_live_timestamp(line: str, base_date: date) -> str | None:
+    """Parse a live-blog timestamp line into an ISO-8601 string in Europe/Madrid."""
+    m = _TIMESTAMP_LINE_RE.match(line.strip())
+    if not m:
+        return None
+    if m.group("h") is not None:
+        hour, minute = int(m.group("h")), int(m.group("m"))
+        date_str = m.group("d")
+        if date_str:
+            day, month, year = (int(x) for x in date_str.split("/"))
+            entry_date = date(year, month, day)
+        else:
+            entry_date = base_date
+    else:
+        hour, minute = int(m.group("eh")), int(m.group("em"))
+        day_of_month = int(m.group("dom"))
+        try:
+            entry_date = base_date.replace(day=day_of_month)
+        except ValueError:
+            entry_date = base_date
+
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return None
+    return datetime(
+        entry_date.year, entry_date.month, entry_date.day, hour, minute, tzinfo=_MADRID_TZ
+    ).isoformat()
+
+
+def _clean_entry_title(raw_title: str) -> str:
+    """Normalize a live-blog entry heading into a clean standalone headline."""
+    t = re.sub(r"^#{1,6}\s*", "", raw_title).strip()
+    t = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", t).strip()
+    if (t.startswith("**") and t.endswith("**")) or (t.startswith("_") and t.endswith("_")):
+        t = t.strip("*_").strip()
+    t = _LIVE_TITLE_PREFIX_RE.sub("", t).strip()
+    t = re.sub(r"\s+", " ", t)
+    if t and t[0].islower():
+        t = t[0].upper() + t[1:]
+    return t
+
+
+def _first_paragraph_summary(body_lines: list[str], max_chars: int = 240) -> str | None:
+    """Build a short description from the first prose paragraph of an entry."""
+    for line in body_lines:
+        s = line.strip()
+        if not s or s.startswith("#") or _TIMESTAMP_LINE_RE.match(s):
+            continue
+        plain = re.sub(r"[*_`]+", "", s).strip()
+        if len(plain) > max_chars:
+            return plain[: max_chars - 1].rstrip() + "…"
+        return plain
+    return None
+
+
+def _is_live_blog_candidate(meta: dict[str, Any], cleaned_body: str) -> bool:
+    """Return True if metadata or headings indicate a multi-entry live-blog feed."""
+    title = str(meta.get("title") or "")
+    url = str(meta.get("url") or "")
+    tags = meta.get("tags") or []
+    if (
+        _LIVE_SIGNAL_RE.search(title)
+        or _LIVE_SIGNAL_RE.search(url)
+        or any(_LIVE_SIGNAL_RE.search(str(t)) for t in tags)
+    ):
+        return True
+    return bool(re.search(r"^#{2,4}\s+minuto a minuto\s*$", cleaned_body, re.I | re.M))
+
+
+def _split_heading_entries(
+    lines: list[str],
+    base_date: date,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Split live blogs whose entries are delimited by ``##`` / ``###`` / ``####`` headings."""
+    heading_indices: list[int] = []
+    for idx, line in enumerate(lines):
+        m = re.match(r"^(#{2,4})\s+(.+)$", line.strip())
+        if not m:
+            continue
+        plain_h = _clean_entry_title(m.group(2)).lower()
+        if plain_h in _LIVE_HEADING_IGNORE:
+            continue
+        heading_indices.append(idx)
+
+    if len(heading_indices) < 3:
+        return lines, []
+
+    # Cut intro before any leading timestamp attached to the first entry
+    first_idx = heading_indices[0]
+    intro_end = first_idx
+    if intro_end > 0 and _TIMESTAMP_LINE_RE.match(lines[intro_end - 1].strip()):
+        intro_end -= 1
+    elif intro_end > 1 and not lines[intro_end - 1].strip() and _TIMESTAMP_LINE_RE.match(lines[intro_end - 2].strip()):
+        intro_end -= 2
+    intro_lines = lines[:intro_end]
+
+    entries: list[dict[str, Any]] = []
+    for pos, h_idx in enumerate(heading_indices):
+        end_idx = heading_indices[pos + 1] if pos + 1 < len(heading_indices) else len(lines)
+
+        entry_ts: str | None = None
+        for back in (1, 2):
+            if h_idx - back >= 0:
+                parsed_ts = _parse_live_timestamp(lines[h_idx - back], base_date)
+                if parsed_ts:
+                    entry_ts = parsed_ts
+                    break
+
+        # Exclude trailing timestamp belonging to the next entry
+        if pos + 1 < len(heading_indices):
+            for back in (1, 2):
+                if end_idx - back > h_idx and _TIMESTAMP_LINE_RE.match(lines[end_idx - back].strip()):
+                    end_idx -= back
+                    break
+
+        raw_heading = re.match(r"^#{2,4}\s+(.+)$", lines[h_idx].strip()).group(1)  # type: ignore[union-attr]
+        entry_title = _clean_entry_title(raw_heading)
+        body_lines: list[str] = []
+        for bl in lines[h_idx + 1 : end_idx]:
+            s = bl.strip()
+            if not entry_ts:
+                parsed_ts = _parse_live_timestamp(s, base_date)
+                if parsed_ts:
+                    entry_ts = parsed_ts
+                    continue
+            if _TIMESTAMP_LINE_RE.match(s):
+                continue
+            body_lines.append(bl)
+
+        entries.append(
+            {
+                "title": entry_title,
+                "published_at": entry_ts,
+                "body_lines": body_lines,
+            }
+        )
+    return intro_lines, entries
+
+
+def _split_elpais_entries(
+    lines: list[str],
+    base_date: date,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Split El País live blogs where entries end with ``Publicado a las: ...``."""
+    pub_indices = [idx for idx, line in enumerate(lines) if _ELPAIS_PUB_RE.match(line.strip())]
+    if len(pub_indices) < 3:
+        return lines, []
+
+    blocks: list[tuple[int, int, str]] = []
+    start = 0
+    for p_idx in pub_indices:
+        m = _ELPAIS_PUB_RE.match(lines[p_idx].strip())
+        ts = None
+        if m:
+            day, month, year = (int(x) for x in m.group("d").split("/"))
+            ts = datetime(
+                year, month, day, int(m.group("h")), int(m.group("m")), tzinfo=_MADRID_TZ
+            ).isoformat()
+        blocks.append((start, p_idx, ts or ""))
+        start = p_idx + 1
+
+    intro_lines: list[str] = []
+    entries: list[dict[str, Any]] = []
+    for b_idx, (b_start, b_end, ts) in enumerate(blocks):
+        chunk_paras = [p.strip() for p in "\n".join(lines[b_start:b_end]).split("\n\n") if p.strip()]
+        if b_idx == 0 and len(chunk_paras) > 3:
+            # Keep editorial lead/overview paragraphs before the first entry author/headline
+            intro_lines = "\n\n".join(chunk_paras[:-3]).splitlines()
+            chunk_paras = chunk_paras[-3:]
+
+        entry_author: str | None = None
+        if len(chunk_paras) >= 3 and len(chunk_paras[0]) <= 65 and "\n" not in chunk_paras[0]:
+            entry_author = chunk_paras.pop(0)
+
+        if len(chunk_paras) < 2:
+            continue
+        entry_title = _clean_entry_title(chunk_paras[0])
+        body_lines = "\n\n".join(chunk_paras[1:]).splitlines()
+        entries.append(
+            {
+                "title": entry_title,
+                "published_at": ts or None,
+                "author": [entry_author] if entry_author else None,
+                "body_lines": body_lines,
+            }
+        )
+
+    return intro_lines, entries
+
+
+def _split_bold_minuto_entries(
+    lines: list[str],
+    base_date: date,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Split ``Minuto a minuto`` sections formatted as ``**Headline**: body`` paragraphs."""
+    marker_idx = next(
+        (i for i, l in enumerate(lines) if re.match(r"^#{2,4}\s+minuto a minuto\s*$", l.strip(), re.I)),
+        None,
+    )
+    if marker_idx is None:
+        return lines, []
+
+    intro_lines = lines[:marker_idx]
+    entries: list[dict[str, Any]] = []
+    for line in lines[marker_idx + 1 :]:
+        s = line.strip()
+        if not s:
+            continue
+        m = re.match(r"^\*\*([^*]{4,180})\*\*\s*:\s*(.+)$", s)
+        if not m:
+            m = re.match(r"^\*\*([^*]{4,180}):\*\*\s*(.+)$", s)
+        if m:
+            entries.append(
+                {
+                    "title": _clean_entry_title(m.group(1)),
+                    "published_at": None,
+                    "body_lines": [m.group(2).strip()],
+                }
+            )
+    if len(entries) < 3:
+        return lines, []
+    return intro_lines, entries
+
+
+def split_live_blog_entries(
+    cleaned_body: str,
+    meta: dict[str, Any],
     *,
     min_words: int = 25,
-    seen_ids: set[str] | None = None,
-    seen_titles: set[str] | None = None,
-    seen_hashes: set[str] | None = None,
-    dry_run: bool = False,
-) -> dict[str, Any]:
-    """Clean one Markdown file and write the RAG-ready output (skipping duplicates/stubs)."""
-    raw_text = input_path.read_text(encoding="utf-8")
-    meta, raw_body = _split_frontmatter(raw_text)
+) -> tuple[str, list[dict[str, Any]]]:
+    """Split a cleaned live-blog document into ``(intro_body, entry_dicts)``.
 
+    Returns ``(cleaned_body, [])`` when the document is a regular single article or
+    fewer than 3 valid editorial entries are found.
+    """
+    if not _is_live_blog_candidate(meta, cleaned_body):
+        return cleaned_body, []
+
+    lines = cleaned_body.splitlines()
+    base_date = _base_madrid_date(meta)
+
+    intro_lines, raw_entries = _split_elpais_entries(lines, base_date)
+    if len(raw_entries) < 3:
+        intro_lines, raw_entries = _split_heading_entries(lines, base_date)
+    if len(raw_entries) < 3:
+        intro_lines, raw_entries = _split_bold_minuto_entries(lines, base_date)
+    if len(raw_entries) < 3:
+        return cleaned_body, []
+
+    valid_entries: list[dict[str, Any]] = []
+    for entry in raw_entries:
+        title = entry["title"]
+        if not title:
+            continue
+        prose = "\n".join(entry["body_lines"]).strip()
+        prose = re.sub(r"\n{3,}", "\n\n", prose)
+        if not prose:
+            continue
+        body_text = f"# {title}\n\n{prose}\n"
+        wc = len(re.findall(r"\b\w+\b", body_text))
+        if min_words > 0 and wc < min_words:
+            continue
+        valid_entries.append(
+            {
+                "title": title,
+                "published_at": entry.get("published_at"),
+                "author": entry.get("author"),
+                "description": _first_paragraph_summary(entry["body_lines"]),
+                "body": body_text,
+                "word_count": wc,
+            }
+        )
+
+    if len(valid_entries) < 3:
+        return cleaned_body, []
+
+    timestamped_count = sum(1 for e in valid_entries if e.get("published_at"))
+    if timestamped_count < 3 and len(valid_entries) < 6:
+        return cleaned_body, []
+
+    intro_body = "\n".join(intro_lines).strip()
+    intro_body = re.sub(r"\n{3,}", "\n\n", intro_body)
+    if intro_body:
+        intro_body += "\n"
+    return intro_body, valid_entries
+
+
+def _render_markdown_with_frontmatter(meta: dict[str, Any], body: str) -> str:
+    """Serialize YAML frontmatter and Markdown body."""
+    if not meta:
+        return body
+    yaml_block = yaml.safe_dump(
+        meta,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=1000,
+    ).strip()
+    return f"---\n{yaml_block}\n---\n\n{body}"
+
+
+def is_cleaned_output_present(output_dir: Path, rel: Path) -> bool:
+    """Return True if a cleaned file or split live-blog outputs exist for ``rel``."""
+    dst = output_dir / rel
+    if dst.exists():
+        return True
+    if not dst.parent.exists():
+        return False
+    return any(dst.parent.glob(f"{dst.stem}__*.md"))
+
+
+def _write_single_cleaned_entry(
+    *,
+    meta: dict[str, Any],
+    cleaned_body: str,
+    word_count: int,
+    output_path: Path,
+    seen_ids: set[str] | None,
+    seen_titles: set[str] | None,
+    seen_hashes: set[str] | None,
+    dry_run: bool,
+) -> dict[str, Any]:
     media = str(meta.get("media") or "")
     title = str(meta.get("title") or "")
     article_id = str(meta.get("article_id") or "").strip()
-    cleaned_body = clean_markdown_body(raw_body, media=media, title=title)
-    word_count = len(re.findall(r"\b\w+\b", cleaned_body))
-
-    skip_reason = is_non_editorial(meta, word_count, min_words)
     title_key = f"{media}::{_normalize_for_compare(title)}" if title else ""
     body_hash = hashlib.sha256(" ".join(cleaned_body.split()).encode("utf-8")).hexdigest()[:16]
 
-    if not skip_reason and (
+    if (
         (seen_ids is not None and article_id and article_id in seen_ids)
         or (seen_titles is not None and title_key and title_key in seen_titles)
         or (seen_hashes is not None and body_hash in seen_hashes)
     ):
-        skip_reason = "duplicate_article"
-
-    if skip_reason:
         if not dry_run and output_path.exists():
             output_path.unlink()
-        return {
-            "media": media or "unknown",
-            "skipped_reason": skip_reason,
-            "input_bytes": len(raw_text.encode("utf-8")),
-            "output_bytes": 0,
-            "word_count": word_count,
-            "output_path": str(output_path),
-        }
+        return {"skipped_reason": "duplicate_article", "output_bytes": 0, "written": False}
 
     if seen_ids is not None and article_id:
         seen_ids.add(article_id)
@@ -587,14 +969,7 @@ def clean_article_file(
         updated_meta = dict(meta)
         updated_meta["word_count"] = word_count
         updated_meta["cleaned_at"] = datetime.now(timezone.utc).isoformat()
-        yaml_block = yaml.safe_dump(
-            updated_meta,
-            allow_unicode=True,
-            sort_keys=False,
-            default_flow_style=False,
-            width=1000,
-        ).strip()
-        final_text = f"---\n{yaml_block}\n---\n\n{cleaned_body}"
+        final_text = _render_markdown_with_frontmatter(updated_meta, cleaned_body)
     else:
         final_text = cleaned_body
 
@@ -603,12 +978,168 @@ def clean_article_file(
         output_path.write_text(final_text, encoding="utf-8")
 
     return {
+        "skipped_reason": None,
+        "output_bytes": len(final_text.encode("utf-8")),
+        "written": True,
+    }
+
+
+def clean_article_file(
+    input_path: Path,
+    output_path: Path,
+    *,
+    min_words: int = 25,
+    seen_ids: set[str] | None = None,
+    seen_titles: set[str] | None = None,
+    seen_hashes: set[str] | None = None,
+    dry_run: bool = False,
+    split_live_blogs: bool = True,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    """Clean one Markdown file and write RAG-ready output (splitting multi-entry live blogs)."""
+    raw_text = input_path.read_text(encoding="utf-8")
+    meta, raw_body = _split_frontmatter(raw_text)
+
+    media = str(meta.get("media") or "")
+    title = str(meta.get("title") or "")
+    article_id = str(meta.get("article_id") or "").strip()
+    parent_url = str(meta.get("url") or "").strip()
+    cleaned_body = clean_markdown_body(raw_body, media=media, title=title)
+    word_count = len(re.findall(r"\b\w+\b", cleaned_body))
+    input_bytes = len(raw_text.encode("utf-8"))
+
+    skip_reason = is_non_editorial(meta, word_count, min_words)
+    if skip_reason:
+        if not dry_run and output_path.exists():
+            output_path.unlink()
+        return {
+            "media": media or "unknown",
+            "skipped_reason": skip_reason,
+            "input_bytes": input_bytes,
+            "output_bytes": 0,
+            "word_count": word_count,
+            "output_path": str(output_path),
+            "output_paths": [],
+            "split_entries": 0,
+        }
+
+    if overwrite and not dry_run and output_path.parent.exists():
+        for stale in output_path.parent.glob(f"{output_path.stem}__*.md"):
+            stale.unlink()
+
+    intro_body, live_entries = (
+        split_live_blog_entries(cleaned_body, meta, min_words=min_words)
+        if split_live_blogs and meta
+        else (cleaned_body, [])
+    )
+
+    if not live_entries:
+        write_res = _write_single_cleaned_entry(
+            meta=meta,
+            cleaned_body=cleaned_body,
+            word_count=word_count,
+            output_path=output_path,
+            seen_ids=seen_ids,
+            seen_titles=seen_titles,
+            seen_hashes=seen_hashes,
+            dry_run=dry_run,
+        )
+        return {
+            "media": media or "unknown",
+            "skipped_reason": write_res["skipped_reason"],
+            "input_bytes": input_bytes,
+            "output_bytes": write_res["output_bytes"],
+            "word_count": word_count,
+            "output_path": str(output_path),
+            "output_paths": [str(output_path)] if write_res["written"] else [],
+            "split_entries": 0,
+        }
+
+    output_paths: list[str] = []
+    total_output_bytes = 0
+    total_words = 0
+
+    intro_prose = re.sub(r"^#\s+.*$", "", intro_body, count=1, flags=re.M).strip()
+    intro_prose_wc = len(re.findall(r"\b\w+\b", intro_prose))
+    intro_wc = len(re.findall(r"\b\w+\b", intro_body))
+    if intro_prose_wc >= min_words:
+        intro_res = _write_single_cleaned_entry(
+            meta=meta,
+            cleaned_body=intro_body,
+            word_count=intro_wc,
+            output_path=output_path,
+            seen_ids=seen_ids,
+            seen_titles=seen_titles,
+            seen_hashes=seen_hashes,
+            dry_run=dry_run,
+        )
+        if intro_res["written"]:
+            output_paths.append(str(output_path))
+            total_output_bytes += intro_res["output_bytes"]
+            total_words += intro_wc
+    elif not dry_run and output_path.exists():
+        output_path.unlink()
+
+    split_count = 0
+    for entry in live_entries:
+        entry_title = entry["title"]
+        entry_key = f"{parent_url or article_id}::{_normalize_for_compare(entry_title)}"
+        entry_id = hashlib.sha256(entry_key.encode("utf-8")).hexdigest()[:16]
+        entry_url = f"{parent_url}#entry-{entry_id}" if parent_url else ""
+        entry_path = output_path.with_name(f"{output_path.stem}__{entry_id}.md")
+
+        entry_meta = dict(meta)
+        entry_meta["article_id"] = entry_id
+        entry_meta["title"] = entry_title
+        if entry.get("description"):
+            entry_meta["description"] = entry["description"]
+        if entry_url:
+            entry_meta["url"] = entry_url
+        if entry.get("author"):
+            entry_meta["author"] = entry["author"]
+        if entry.get("published_at"):
+            entry_meta["published_at"] = entry["published_at"]
+        entry_meta["parent_article_id"] = article_id
+        if parent_url:
+            entry_meta["parent_url"] = parent_url
+
+        entry_res = _write_single_cleaned_entry(
+            meta=entry_meta,
+            cleaned_body=entry["body"],
+            word_count=entry["word_count"],
+            output_path=entry_path,
+            seen_ids=seen_ids,
+            seen_titles=seen_titles,
+            seen_hashes=seen_hashes,
+            dry_run=dry_run,
+        )
+        if entry_res["written"]:
+            split_count += 1
+            output_paths.append(str(entry_path))
+            total_output_bytes += entry_res["output_bytes"]
+            total_words += entry["word_count"]
+
+    if not output_paths:
+        return {
+            "media": media or "unknown",
+            "skipped_reason": "duplicate_article",
+            "input_bytes": input_bytes,
+            "output_bytes": 0,
+            "word_count": word_count,
+            "output_path": str(output_path),
+            "output_paths": [],
+            "split_entries": 0,
+        }
+
+    return {
         "media": media or "unknown",
         "skipped_reason": None,
-        "input_bytes": len(raw_text.encode("utf-8")),
-        "output_bytes": len(final_text.encode("utf-8")),
-        "word_count": word_count,
-        "output_path": str(output_path),
+        "input_bytes": input_bytes,
+        "output_bytes": total_output_bytes,
+        "word_count": total_words,
+        "output_path": output_paths[0],
+        "output_paths": output_paths,
+        "split_entries": split_count,
     }
 
 
@@ -643,6 +1174,7 @@ def run_cleaning(
     min_words: int = 25,
     overwrite: bool = False,
     dry_run: bool = False,
+    split_live_blogs: bool = True,
 ) -> dict[str, Any]:
     """Identify, deduplicate, and clean all ``.md`` files for RAG indexing."""
     candidates = discover_markdown_files(input_dir, selected_media=selected_media)
@@ -653,6 +1185,9 @@ def run_cleaning(
         seen_ids, seen_titles, seen_hashes = _load_existing_cleaned_keys(output_dir)
 
     processed = 0
+    written_files = 0
+    split_live_blogs_count = 0
+    split_entries_created = 0
     skipped_existing = 0
     skipped_non_editorial = 0
     skipped_duplicate = 0
@@ -665,7 +1200,7 @@ def run_cleaning(
     for src in candidates:
         rel = src.relative_to(input_dir)
         dst = output_dir / rel
-        if dst.exists() and not overwrite:
+        if not overwrite and is_cleaned_output_present(output_dir, rel):
             skipped_existing += 1
             continue
         try:
@@ -677,6 +1212,8 @@ def run_cleaning(
                 seen_titles=seen_titles,
                 seen_hashes=seen_hashes,
                 dry_run=dry_run,
+                split_live_blogs=split_live_blogs,
+                overwrite=overwrite,
             )
             if res["skipped_reason"] == "duplicate_article":
                 skipped_duplicate += 1
@@ -685,7 +1222,12 @@ def run_cleaning(
                 skipped_non_editorial += 1
                 continue
             processed += 1
-            by_media[res["media"]] += 1
+            written_count = len(res.get("output_paths") or [res["output_path"]])
+            written_files += written_count
+            if res.get("split_entries", 0) > 0:
+                split_live_blogs_count += 1
+                split_entries_created += int(res["split_entries"])
+            by_media[res["media"]] += written_count
             bytes_before += res["input_bytes"]
             bytes_after += res["output_bytes"]
             if len(sample_outputs) < 10:
@@ -703,6 +1245,9 @@ def run_cleaning(
         "output_dir": str(output_dir),
         "total_discovered": len(candidates),
         "processed": processed,
+        "written_files": written_files,
+        "split_live_blogs": split_live_blogs_count,
+        "split_entries_created": split_entries_created,
         "skipped_existing": skipped_existing,
         "skipped_non_editorial": skipped_non_editorial,
         "skipped_duplicate": skipped_duplicate,
@@ -731,6 +1276,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--overwrite", action="store_true", help="Re-clean existing output files.")
     parser.add_argument("--dry-run", action="store_true", help="Report stats without writing files.")
+    parser.add_argument(
+        "--no-split-live-blogs",
+        action="store_true",
+        help="Keep multi-entry live blogs as a single Markdown file.",
+    )
     return parser
 
 
@@ -743,6 +1293,7 @@ def main(argv: list[str] | None = None) -> int:
         min_words=args.min_words,
         overwrite=args.overwrite,
         dry_run=args.dry_run,
+        split_live_blogs=not args.no_split_live_blogs,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0 if summary["errors_count"] == 0 else 1

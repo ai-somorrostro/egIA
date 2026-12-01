@@ -107,9 +107,14 @@ def _record_from_cleaned_file(path: Path) -> dict[str, Any] | None:
     if not meta:
         return None
 
-    url = _coerce_str(meta.get("url")) or ""
+    raw_url = _coerce_str(meta.get("url")) or ""
+    canonical_url = canonicalize_url(raw_url) if raw_url else ""
+    if canonical_url and "#" in raw_url:
+        frag = raw_url.split("#", 1)[1].strip()
+        if frag.startswith("entry-"):
+            canonical_url = f"{canonical_url}#{frag}"
     article_id = _coerce_str(meta.get("article_id")) or (
-        hashlib.sha256(canonicalize_url(url).encode("utf-8")).hexdigest()[:16] if url else ""
+        hashlib.sha256(canonical_url.encode("utf-8")).hexdigest()[:16] if canonical_url else ""
     )
     return {
         "article_id": article_id,
@@ -118,7 +123,7 @@ def _record_from_cleaned_file(path: Path) -> dict[str, Any] | None:
         "section": _coerce_str(meta.get("section")),
         "title": _coerce_str(meta.get("title")) or "",
         "description": _coerce_str(meta.get("description")),
-        "url": canonicalize_url(url) if url else "",
+        "url": canonical_url,
         "authors": _coerce_str_list(meta.get("author")),
         "tags": _coerce_str_list(meta.get("tags")),
         "source_global_urls": _coerce_str_list(meta.get("source_global_urls")),
@@ -363,6 +368,7 @@ def _deduplicate_articles_lf(lf: pl.LazyFrame) -> pl.LazyFrame:
             nulls_last=True,
         )
         .unique(subset=["article_id"], keep="first", maintain_order=True)
+        .unique(subset=["url"], keep="first", maintain_order=True)
         .unique(subset=["media", "title_norm"], keep="first", maintain_order=True)
         .drop(
             [
