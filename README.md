@@ -102,13 +102,14 @@ curl -s http://localhost:3002/v2/scrape \
 docker compose down
 ```
 
-## Pipeline automático (Kafka + Prefect + limpieza RAG)
+## Pipeline automático (Kafka + Prefect + limpieza RAG + Polars + PostgreSQL)
 
-El servicio de orquestación y streaming se levanta con el mismo `docker compose up -d`:
+El servicio de orquestación, streaming y almacenamiento estructurado se levanta con el mismo `docker compose up -d`:
 
 - **Prefect Server / UI**: `http://localhost:4200` (despliegue `egia-daily-10-17-madrid` programado a las **10:00** y **17:00** `Europe/Madrid`).
 - **Kafka (KRaft)**: `localhost:9092` con los topics `raw.articles` y `cleaned.articles`.
 - **Consumer (`pipeline-consumer`)**: escucha `raw.articles`, ejecuta [`pipeline/processing/clean_markdown.py`](pipeline/processing/clean_markdown.py), guarda los `.md` limpios en `ingest/files/cleaned/` y publica eventos en `cleaned.articles`.
+- **PostgreSQL (`egia-postgres`)**: desplegado en el nodo `kibana` (`192.168.136.210:5432`, base `egia`) mediante la imagen [`docker/postgres/Dockerfile`](docker/postgres/Dockerfile) y [`docker/postgres/docker-compose.yml`](docker/postgres/docker-compose.yml), inicializado automáticamente desde [`storage/postgres/init/01_schema.sql`](storage/postgres/init/01_schema.sql) y [`storage/postgres/init/02_seed_catalogs.sql`](storage/postgres/init/02_seed_catalogs.sql). Tras la limpieza y deduplicación en Polars, `pipeline-scheduler` y [`storage/postgres/db.py`](storage/postgres/db.py) persisten los datos en ese nodo remoto.
 - **Ejecución manual inmediata del flujo**:
 
 ```bash

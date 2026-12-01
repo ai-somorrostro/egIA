@@ -1,0 +1,35 @@
+name: egia-postgres
+
+services:
+  egia-postgres:
+    image: egia-postgres:16
+    container_name: egia-postgres
+    environment:
+      POSTGRES_USER: ${EGIA_POSTGRES_USER:-egia}
+      POSTGRES_PASSWORD: ${EGIA_POSTGRES_PASSWORD:-egia_secret}
+      POSTGRES_DB: ${EGIA_POSTGRES_DB:-egia}
+      PGPORT: ${EGIA_POSTGRES_PORT:-5432}
+      TZ: Europe/Madrid
+    network_mode: host
+    volumes:
+      - egia-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${EGIA_POSTGRES_USER:-egia} -d ${EGIA_POSTGRES_DB:-egia}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        compress: "true"
+
+volumes:
+  egia-postgres-data:
