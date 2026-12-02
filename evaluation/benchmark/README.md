@@ -41,6 +41,10 @@ python3 -m evaluation.benchmark.runner --models nomic f2llm
 Por defecto, cada ejecución escribe `run.json`, un JSON por modelo y
 `report.md` en `evaluation/results/<id-de-ejecución>/`. Los pesos y los
 entornos permanecen fuera del repositorio, en `~/.cache/egia-embeddings/`.
+Las nuevas ejecuciones son locales y no se versionan por defecto; la ejecución
+corregida `20261202T075900Z` se conserva en el repositorio para su análisis.
+El corpus necesario para reproducirla no está versionado; consulta
+[`../dataset/README.md`](../dataset/README.md#disponibilidad-del-corpus).
 `run.json` conserva, por consulta, el texto de consulta, la lista completa por
 coseno, los candidatos admitidos antes de ordenar y la lista final; cada
 entrada incluye puntuación, ruta fuente y fecha editorial. Distingue métricas

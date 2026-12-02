@@ -1,5 +1,17 @@
 # Preparación del corpus
 
+## Disponibilidad del corpus
+
+Los artículos Markdown de `data/` son datos locales y no están versionados. Una
+clonación nueva necesita una copia del corpus original en las mismas rutas para
+reproducir la instantánea, ejecutar el benchmark y completar las pruebas que
+comprueban la evidencia de las anotaciones. Por ahora no hay una ubicación
+compartida del corpus documentada en el repositorio.
+
+La instantánea versionada identifica los artículos mediante hashes, pero no
+sustituye sus archivos originales. El benchmark verifica que los bytes locales
+coincidan con esos hashes antes de ejecutarse.
+
 ## Crear una instantánea
 
 Desde la raíz del repositorio, ejecuta:

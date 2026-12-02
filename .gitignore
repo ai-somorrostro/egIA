@@ -1,1 +1,14 @@
 .env
+
+# Local news corpus
+/data/**/*.md
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Benchmark runs, except the published comparison
+/evaluation/results/*
+!/evaluation/results/.gitkeep
+!/evaluation/results/20261202T075900Z/
