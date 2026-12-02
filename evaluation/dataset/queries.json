@@ -2,21 +2,91 @@
   {
     "query_id": "perfil-votante-vox-cis-29n",
     "event_id": "elecciones-generales-29n-2026",
-    "text": "Según el último estudio preelectoral del CIS para el 29N, ¿qué rasgos caracterizan al votante de Vox?"
+    "text": "Según el último estudio preelectoral del CIS para el 29N, ¿qué rasgos caracterizan al votante de Vox?",
+    "relevance_rubric": "Es relevante un artículo que describa el perfil del votante de Vox según el estudio del CIS, incluyendo rasgos sociodemográficos como sexo, edad, ideología o nivel educativo. La respuesta esperada es que destaca una mayor presencia de hombres, personas jóvenes y votantes con estudios secundarios o de Formación Profesional."
   },
   {
     "query_id": "desalojo-acampada-plaza-catalunya",
     "event_id": "desalojo-acampada-plaza-catalunya-2026",
-    "text": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?"
+    "text": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+    "relevance_rubric": "Es relevante un artículo que informe del desalojo de esta acampada y aporte sus cifras o el uso previsto para la plaza. La respuesta esperada incluye 295 personas y 150 tiendas; se esperaba que la plaza pudiera acoger el festival de Nadal y la iluminación navideña, aunque el alcalde aún no había concretado el plan."
   },
   {
     "query_id": "final-copa-del-rey-2026",
     "event_id": "final-copa-del-rey-2026",
-    "text": "¿Qué equipo ganó la final de la Copa del Rey de fútbol de 2026 y cuál fue el resultado?"
+    "text": "¿Qué equipo ganó la final de la Copa del Rey de fútbol de 2026 y cuál fue el resultado?",
+    "relevance_rubric": "Solo es relevante un artículo sobre la final de fútbol de la Copa del Rey de 2026 que permita identificar al ganador y el resultado. La instantánea actual no contiene cobertura de esa final; no marques como relevante una noticia que solo mencione fútbol, otro torneo o una edición distinta."
   },
   {
     "query_id": "acampada-26s-barrios-es-gl",
     "event_id": "movimiento-26s-traslado-barrios",
-    "text": "¿Para qué anunció la Acampada 26-S que trasladaría su actividad a los barrios?"
+    "text": "¿Para qué anunció la Acampada 26-S que trasladaría su actividad a los barrios?",
+    "relevance_rubric": "Es relevante un artículo sobre el traslado de la Acampada 26-S desde la Puerta del Sol a los barrios. La respuesta esperada es preparar la huelga general del 11 de noviembre y continuar como movimiento social y de clase trabajadora; una mención genérica a protestas por la vivienda no basta."
+  },
+  {
+    "query_id": "dialogo-vivienda-portugal-noviembre-2026",
+    "event_id": "dialogo-portugal-crisis-vivienda-2026",
+    "text": "¿Con quién anunció el primer ministro de Portugal que se reuniría para buscar soluciones a la crisis de vivienda?",
+    "relevance_rubric": "Es relevante un artículo sobre el anuncio de Luís Montenegro de abrir un diálogo político sobre la vivienda. La respuesta esperada es que se reuniría el jueves con los partidos de la oposición; no basta con hablar de la crisis de vivienda en Portugal en general."
+  },
+  {
+    "query_id": "subida-salarial-empleados-publicos-2027",
+    "event_id": "subida-salarial-empleo-publico-2027",
+    "text": "¿Qué subida salarial aprobó la Diputación Permanente para los empleados públicos en 2027 y desde cuándo se aplicaría?",
+    "relevance_rubric": "Es relevante un artículo sobre la validación del decreto de subida salarial del empleo público para 2027. La respuesta esperada es un aumento del 4,5 %, efectivo desde el 1 de enero de 2027, para más de tres millones de empleados públicos."
+  },
+  {
+    "query_id": "nueva-ley-incendios-galicia-2026",
+    "event_id": "ley-incendios-forestales-galicia-2026",
+    "text": "¿Qué nueva facultad concede a los agentes el proyecto de ley gallego contra los incendios forestales?",
+    "relevance_rubric": "Es relevante un artículo que describa el proyecto de ley remitido al Parlamento de Galicia. La respuesta esperada es que los agentes podrían ordenar de inmediato el desalojo de espacios o el cierre de caminos, sin esperar trámites administrativos."
+  },
+  {
+    "query_id": "incidencias-temporal-galicia-noviembre-2026",
+    "event_id": "temporal-galicia-16-17-noviembre-2026",
+    "text": "¿Cuántas incidencias gestionó el 112 Galicia el martes 17 de noviembre y qué racha máxima de viento se registró?",
+    "relevance_rubric": "Es relevante un artículo sobre el temporal gallego del 16 y 17 de noviembre de 2026. La respuesta esperada es 220 incidencias durante el martes 17 y una racha de 149 km/h en O Xistral; cifras de otros días o temporales no bastan."
+  },
+  {
+    "query_id": "tormentas-guarda-rosal-noviembre-2026",
+    "event_id": "tormentas-guarda-rosal-10-noviembre-2026",
+    "text": "¿Cuántos rayos se registraron durante las tormentas de A Guarda y O Rosal y qué daños se notificaron en viviendas de O Rosal?",
+    "relevance_rubric": "Es relevante un artículo sobre las tormentas de la madrugada del 10 de noviembre de 2026 en A Guarda y O Rosal. La respuesta esperada es que se registraron unos 120 rayos y que en O Rosal se notificaron daños en las instalaciones eléctricas de hasta tres viviendas."
+  },
+  {
+    "query_id": "inundacion-garaje-santiago-noviembre-2026",
+    "event_id": "inundacion-garaje-santiago-25-noviembre-2026",
+    "text": "¿Qué causó la inundación del garaje de Santiago de Compostela y cuántos coches resultaron afectados?",
+    "relevance_rubric": "Es relevante un artículo sobre la inundación del garaje de la avenida de Vilagarcía en Santiago el 25 de noviembre de 2026. La respuesta esperada es la rotura de una tubería y 15 coches afectados; no cuentes otras inundaciones de Santiago."
+  },
+  {
+    "query_id": "veredicto-dana-leonte-noviembre-2026",
+    "event_id": "veredicto-dana-leonte-13-noviembre-2026",
+    "text": "¿Qué delitos consideró probados el jurado popular en el caso de Dana Leonte y qué medida se acordó tras el veredicto?",
+    "relevance_rubric": "Es relevante un artículo sobre el veredicto del jurado popular leído el 13 de noviembre de 2026 en el caso de Dana Leonte. La respuesta esperada es culpabilidad por asesinato y por un delito contra la integridad moral, seguida de la detención e ingreso en prisión del acusado; distingue el veredicto de la petición de pena."
+  },
+  {
+    "query_id": "incendio-vivienda-berriozar-noviembre-2026",
+    "event_id": "incendio-vivienda-berriozar-23-noviembre-2026",
+    "text": "¿Qué edades tenían las dos mujeres trasladadas al hospital tras el incendio de una vivienda en Berriozar y qué lesiones presentaban?",
+    "relevance_rubric": "Es relevante un artículo sobre el incendio del 23 de noviembre de 2026 en una vivienda de la calle Errekalde de Berriozar. La respuesta esperada es una mujer de 22 años por inhalación de humo y otra de 49 años con quemaduras."
+  },
+  {
+    "query_id": "incendio-formentor-noviembre-2026",
+    "event_id": "incendio-formentor-22-noviembre-2026",
+    "text": "¿Cuántas hectáreas había calcinado el incendio de Formentor y qué dificultad afectaba a la coordinación de los equipos?",
+    "relevance_rubric": "Es relevante un artículo sobre el incendio forestal iniciado en Formentor el 22 de noviembre de 2026. La respuesta esperada es más de 200 hectáreas calcinadas y falta de cobertura en la zona, que dificultaba las comunicaciones entre equipos."
+  },
+  {
+    "query_id": "investigacion-incendios-casas-don-pedro-2026",
+    "event_id": "incendios-casas-don-pedro-2026",
+    "text": "¿Qué posible motivo atribuyó la Guardia Civil a los incendios investigados en Casas de Don Pedro?",
+    "relevance_rubric": "Es relevante un artículo sobre la investigación de incendios forestales en Casas de Don Pedro, Badajoz, en 2026. La respuesta esperada es que se atribuyeron presuntamente a rencillas vecinales; presenta el motivo como una hipótesis de la investigación, no como una condena firme."
+  },
+  {
+    "query_id": "ataque-ruso-kiev-noviembre-2026",
+    "event_id": "ataque-ruso-kiev-20-noviembre-2026",
+    "text": "¿Qué daños humanos y materiales se atribuyeron al ataque ruso contra Kyiv del 20 de noviembre de 2026?",
+    "relevance_rubric": "Es relevante un artículo sobre el ataque ruso contra Kyiv del 20 de noviembre de 2026. La respuesta esperada incluye al menos tres personas muertas, unas 15 heridas y daños en tres puentes sobre el Dniéper; distingue este ataque de otros bombardeos."
   }
 ]

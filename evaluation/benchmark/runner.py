@@ -6,6 +6,7 @@ import argparse
 import array
 import hashlib
 import json
+import math
 import os
 import select
 import signal
@@ -38,6 +39,10 @@ from evaluation.benchmark.retrieval import (
     filter_candidates,
     score_articles,
 )
+from evaluation.dataset.annotations import (
+    validate_annotations,
+    validate_query_coverage,
+)
 from evaluation.dataset.preprocessing import clean_markdown
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -58,11 +63,177 @@ def parse_worker_response(line: str, model: str) -> dict[str, Any]:
     return response
 
 
+def _validate_ai_judgment_matrix(
+    matrix: object,
+    *,
+    snapshot_id: str,
+    query_ids: list[str],
+    article_ids: list[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if not isinstance(matrix, dict) or matrix.get("dataset") != "AI-only":
+        raise ValueError("Benchmark requires the AI-only judgment matrix")
+    if matrix.get("snapshot_id") != snapshot_id:
+        raise ValueError("AI-only judgment matrix snapshot does not match the corpus")
+    expected_pairs = {
+        (query_id, article_id)
+        for query_id in query_ids
+        for article_id in article_ids
+    }
+    judgments = matrix.get("judgments")
+    if not isinstance(judgments, list) or not all(
+        isinstance(judgment, dict) for judgment in judgments
+    ):
+        raise ValueError("AI-only judgment matrix judgments must be a list of objects")
+    actual_pairs = {
+        (judgment.get("query_id"), judgment.get("article_id"))
+        for judgment in judgments
+    }
+    if len(actual_pairs) != len(judgments) or actual_pairs != expected_pairs:
+        raise ValueError(
+            "AI-only judgment matrix must contain exactly one entry for every "
+            "eligible query-article pair"
+        )
+    if any(
+        not isinstance(judgment.get("review_status"), str)
+        or judgment["review_status"] not in {"ai_reviewed", "unreviewed"}
+        for judgment in judgments
+    ):
+        raise ValueError("AI-only judgment matrix must not contain human judgments")
+
+    pair_count = len(expected_pairs)
+    reviewed_count = sum(
+        judgment["review_status"] == "ai_reviewed" for judgment in judgments
+    )
+    expected_status = "complete" if reviewed_count == pair_count else "partial"
+    expected_coverage = reviewed_count / pair_count if pair_count else 0.0
+    if (
+        not isinstance(matrix.get("pair_count"), int)
+        or isinstance(matrix.get("pair_count"), bool)
+        or matrix["pair_count"] != pair_count
+    ):
+        raise ValueError("AI-only judgment matrix pair_count is inconsistent")
+    if (
+        not isinstance(matrix.get("reviewed_pair_count"), int)
+        or isinstance(matrix.get("reviewed_pair_count"), bool)
+        or matrix["reviewed_pair_count"] != reviewed_count
+    ):
+        raise ValueError("AI-only judgment matrix reviewed_pair_count is inconsistent")
+    if matrix.get("status") != expected_status:
+        raise ValueError("AI-only judgment matrix status is inconsistent")
+    coverage = matrix.get("coverage")
+    if (
+        not isinstance(coverage, (float, int))
+        or isinstance(coverage, bool)
+        or not math.isclose(coverage, expected_coverage, rel_tol=0.0, abs_tol=1e-12)
+    ):
+        raise ValueError("AI-only judgment matrix coverage is inconsistent")
+    provenance = matrix.get("provenance")
+    if not isinstance(provenance, dict):
+        raise ValueError("AI-only judgment matrix provenance must be an object")
+    if any(
+        not isinstance(provenance.get(field), str) or not provenance[field].strip()
+        for field in (
+            "assistant",
+            "model_version",
+            "prompt_version",
+            "prompt_sha256",
+            "snapshot_id",
+            "runtime_version",
+            "generation_settings",
+            "response_schema_version",
+        )
+    ):
+        raise ValueError("AI-only judgment matrix provenance is incomplete")
+    if provenance["snapshot_id"] != snapshot_id:
+        raise ValueError("AI-only judgment matrix provenance snapshot is inconsistent")
+
+    return judgments, {
+        "dataset": "AI-only",
+        "status": expected_status,
+        "pair_count": pair_count,
+        "reviewed_pair_count": reviewed_count,
+        "coverage": expected_coverage,
+        "provenance": provenance,
+    }
+
+
+def _validate_ai_judgment_evidence(
+    judgments: list[dict[str, Any]],
+    *,
+    articles: dict[str, dict[str, object]],
+    queries: list[dict[str, Any]],
+    matrix_provenance: dict[str, Any],
+) -> None:
+    queries_by_id = {query["query_id"]: query for query in queries}
+    provenance_fields = (
+        "assistant",
+        "model_version",
+        "prompt_version",
+        "prompt_sha256",
+        "snapshot_id",
+        "runtime_version",
+        "generation_settings",
+        "response_schema_version",
+    )
+    for judgment in judgments:
+        if judgment["review_status"] != "ai_reviewed":
+            continue
+        article = articles[judgment["article_id"]]
+        query = queries_by_id[judgment["query_id"]]
+        review_provenance = judgment.get("review_provenance")
+        if not isinstance(review_provenance, dict):
+            raise ValueError("AI-reviewed judgment has no provenance object")
+        if any(
+            review_provenance.get(field) != matrix_provenance.get(field)
+            for field in provenance_fields
+        ):
+            raise ValueError("AI-reviewed judgment provenance is inconsistent")
+        if review_provenance.get("article_sha256") != article["sha256"]:
+            raise ValueError("AI-reviewed judgment article hash is inconsistent")
+        query_hash = hashlib.sha256(
+            json.dumps(
+                {
+                    "text": query["text"],
+                    "relevance_rubric": query["relevance_rubric"],
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        if review_provenance.get("query_sha256") != query_hash:
+            raise ValueError("AI-reviewed judgment query hash is inconsistent")
+
+        evidence = judgment.get("evidence")
+        if not isinstance(evidence, list):
+            raise ValueError("AI-reviewed judgment evidence must be a list")
+        if judgment["relevance"] == 1 and not evidence:
+            raise ValueError("Relevant AI-reviewed judgment requires evidence")
+        if judgment["relevance"] == 0 and evidence:
+            raise ValueError("Non-relevant AI-reviewed judgment must have no evidence")
+        article_text = article["text"]
+        if not isinstance(article_text, str):
+            raise ValueError("Article text must be available to verify evidence")
+        for index, item in enumerate(evidence):
+            if not isinstance(item, dict):
+                raise ValueError(f"AI-reviewed evidence[{index}] must be an object")
+            excerpt = item.get("excerpt")
+            rationale = item.get("rationale")
+            if not isinstance(excerpt, str) or not excerpt.strip():
+                raise ValueError(f"AI-reviewed evidence[{index}] excerpt is empty")
+            if excerpt not in article_text:
+                raise ValueError(
+                    f"AI-reviewed evidence[{index}] is not verbatim article text"
+                )
+            if not isinstance(rationale, str) or not rationale.strip():
+                raise ValueError(f"AI-reviewed evidence[{index}] rationale is empty")
+
+
 def load_benchmark_data() -> dict[str, Any]:
     snapshot = _read_json(DATASET_DIR / "corpus-snapshot.json")
     events = _read_json(DATASET_DIR / "events.json")
     queries = _read_json(DATASET_DIR / "queries.json")
-    judgments = _read_json(DATASET_DIR / "judgments.json")
+    approaches = _read_json(DATASET_DIR / "approaches.json")
     articles: dict[str, dict[str, object]] = {}
     data_root = PROJECT_ROOT / "data"
     for record in snapshot["articles"]:
@@ -86,7 +257,27 @@ def load_benchmark_data() -> dict[str, Any]:
             "text": clean_markdown(markdown),
         }
 
+    judgments, judgment_matrix = _validate_ai_judgment_matrix(
+        _read_json(DATASET_DIR / "judgments-ai.json"),
+        snapshot_id=snapshot["snapshot_id"],
+        query_ids=[query["query_id"] for query in queries],
+        article_ids=list(articles),
+    )
     events_by_id = {event["event_id"]: event for event in events}
+    validate_annotations(
+        events=events,
+        queries=queries,
+        approaches=approaches,
+        judgments=judgments,
+        article_ids=list(articles),
+    )
+    _validate_ai_judgment_evidence(
+        judgments,
+        articles=articles,
+        queries=queries,
+        matrix_provenance=judgment_matrix["provenance"],
+    )
+    query_coverage = validate_query_coverage(events=events, queries=queries)
     query_partitions = {
         query["query_id"]: events_by_id[query["event_id"]]["partition"]
         for query in queries
@@ -97,7 +288,9 @@ def load_benchmark_data() -> dict[str, Any]:
         "eligible_article_ids": set(articles),
         "events": events,
         "queries": queries,
+        "query_coverage": query_coverage,
         "judgments": judgments,
+        "judgment_matrix": judgment_matrix,
         "query_partitions": query_partitions,
     }
 
@@ -707,14 +900,33 @@ def _run_model(
 
 
 def _markdown_report(run: dict[str, Any]) -> str:
+    query_coverage = run["query_coverage"]
+    judgment_matrix = run["judgment_matrix"]
+    matrix_provenance = judgment_matrix["provenance"]
     lines = [
         "# Informe del benchmark de embeddings",
         "",
         f"- Ejecución: `{run['run_id']}`",
         f"- Instantánea: `{run['snapshot_id']}`",
         f"- Comparación completa: **{'sí' if run['comparison_complete'] else 'no'}**",
+        "- Candidatos de embeddings completos: "
+        f"**{'sí' if run['embedding_comparison_complete'] else 'no'}**",
         f"- Estado: `{run['status']}`",
         f"- Artículos: {run['article_count']}; consultas: {run['query_count']}",
+        "- Consultas y acontecimientos: "
+        f"{query_coverage['calibration_query_count']} / "
+        f"{query_coverage['calibration_event_count']} en calibración; "
+        f"{query_coverage['evaluation_query_count']} / "
+        f"{query_coverage['evaluation_event_count']} en evaluación.",
+        "- Matriz AI-only: "
+        f"`{judgment_matrix['status']}`; "
+        f"{judgment_matrix['reviewed_pair_count']}/"
+        f"{judgment_matrix['pair_count']} parejas revisadas "
+        f"({judgment_matrix['coverage']:.1%}).",
+        "- Juez: "
+        f"{matrix_provenance['model_version']}; instrucción "
+        f"`{matrix_provenance['prompt_version']}` "
+        f"(SHA-256 `{matrix_provenance['prompt_sha256']}`).",
         "",
         "Los juicios `ai_reviewed` son resultados de revisión automática, no gold humano. "
         "Las métricas comparativas usan solo consultas de `evaluation`; `calibration` "
@@ -914,21 +1126,30 @@ def run_benchmark(
         results.get(model, {}).get("status") == "complete"
         for model in MODEL_ORDER
     )
+    embedding_comparison_complete = completed and expected_complete
+    comparison_complete = (
+        embedding_comparison_complete
+        and data["judgment_matrix"]["status"] == "complete"
+    )
     run = {
         "schema_version": 1,
         "run_id": run_started_at.strftime("%Y%m%dT%H%M%SZ"),
         "created_at": run_started_at.isoformat(),
-        "status": "complete" if completed and expected_complete else "partial",
-        "comparison_complete": completed and expected_complete,
+        "status": "complete" if comparison_complete else "partial",
+        "comparison_complete": comparison_complete,
+        "embedding_comparison_complete": embedding_comparison_complete,
         "snapshot_id": data["snapshot_id"],
         "article_count": len(data["articles"]),
         "query_count": len(data["queries"]),
+        "query_coverage": data["query_coverage"],
+        "judgment_matrix": data["judgment_matrix"],
         "query_partitions": data["query_partitions"],
         "review_status_counts": {
             status: sum(row.get("review_status") == status for row in data["judgments"])
             for status in ("human_reviewed", "ai_reviewed", "unreviewed")
         },
         "review_provenance": _review_provenance_summary(data["judgments"]),
+        "judgment_matrix": data["judgment_matrix"],
         "date_coverage": date_coverage(data["articles"]),
         "sample": data.get("sample"),
         "method": {

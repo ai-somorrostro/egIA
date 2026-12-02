@@ -10,5 +10,29 @@
   {
     "approach_id": "mudanza-acampada-26s-y-huelga-11n",
     "label": "traslado de la Acampada 26-S y preparación de la huelga del 11N"
+  },
+  {
+    "approach_id": "cifras-y-balance",
+    "label": "cifras y balance del acontecimiento"
+  },
+  {
+    "approach_id": "impacto-y-afectados",
+    "label": "impacto y personas afectadas"
+  },
+  {
+    "approach_id": "respuesta-y-medidas",
+    "label": "respuesta institucional y medidas adoptadas"
+  },
+  {
+    "approach_id": "contexto-y-antecedentes",
+    "label": "contexto y antecedentes"
+  },
+  {
+    "approach_id": "investigacion-y-responsabilidades",
+    "label": "investigación y responsabilidades atribuidas"
+  },
+  {
+    "approach_id": "reacciones-y-perspectivas",
+    "label": "reacciones y perspectivas"
   }
 ]

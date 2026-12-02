@@ -6,10 +6,18 @@ La instantánea elegible es
 `sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439`.
 Las revisiones anteriores conservan la procedencia de la instantánea original
 `sha256:f467409c671254ba32654fd86a2194e95e515cc2368552c717710a7cc95686ab`.
-El conjunto contiene 103 artículos elegibles únicos, cuatro acontecimientos,
-cuatro consultas y tres enfoques. La matriz explícita contiene 412 pares
-consulta-artículo: 10 revisados por una persona y 402 revisados por IA; no quedan
-pares sin revisar. Los juicios de IA no equivalen a etiquetas gold humanas.
+La instantánea contiene 103 artículos elegibles únicos. El catálogo ampliado
+contiene 15 consultas sobre 15 acontecimientos independientes: cinco consultas
+de calibración y diez de evaluación, sin acontecimientos compartidos entre
+particiones. Las consultas incluyen una rúbrica de relevancia o respuesta
+esperada derivada de los artículos fuente.
+
+`judgments.json` se conserva como conjunto histórico de las cuatro consultas
+anteriores y sus tres enfoques: su matriz contiene 412 pares consulta-artículo,
+10 revisados por una persona y 402 revisados por IA; no quedan pares sin revisar
+en esa matriz histórica. Estos juicios no cubren las 11 consultas añadidas y no
+se usarán como matriz AI-only de la nueva evaluación. Los juicios de IA no
+equivalen a etiquetas gold humanas.
 
 | Consulta | Relevantes humanos | No relevantes humanos | Relevantes por IA | No relevantes por IA | Sin revisar |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -17,6 +25,37 @@ pares sin revisar. Los juicios de IA no equivalen a etiquetas gold humanas.
 | `desalojo-acampada-plaza-catalunya` | 2 | 4 | 1 | 96 | 0 |
 | `final-copa-del-rey-2026` | 0 | 0 | 0 | 103 | 0 |
 | `acampada-26s-barrios-es-gl` | 0 | 0 | 5 | 98 | 0 |
+
+## Matriz AI-only ampliada
+
+`judgments-ai.json` contiene la matriz independiente de las 15 consultas y los
+103 artículos elegibles: 1.545 de 1.545 parejas revisadas automáticamente, sin
+etiquetas humanas ni parejas pendientes. El juez identificable es
+`Qwen/Qwen3-8B-GGUF` Q6_K, revisión
+`6cfbfc7d8ab95bf485c79fcc40be60930d5b4c8c`; usa el prompt
+`fulltext-review-v5`, esquema `paragraph-evidence-v3` y runtime local
+`llama.cpp@aa631e031e8043809cc9e79ad0a1488dcd80c4db`. Las 55 decisiones
+relevantes y 1.490 no relevantes son juicios automáticos, no etiquetas gold
+humanas. La carga del benchmark verificó la instantánea, la procedencia y los
+extractos literales contra los artículos fuente.
+
+| Consulta | Partición | Relevantes por IA | No relevantes por IA | Revisados |
+| --- | --- | ---: | ---: | ---: |
+| `perfil-votante-vox-cis-29n` | calibration | 2 | 101 | 103 |
+| `desalojo-acampada-plaza-catalunya` | evaluation | 11 | 92 | 103 |
+| `final-copa-del-rey-2026` | calibration | 0 | 103 | 103 |
+| `acampada-26s-barrios-es-gl` | evaluation | 18 | 85 | 103 |
+| `dialogo-vivienda-portugal-noviembre-2026` | calibration | 1 | 102 | 103 |
+| `subida-salarial-empleados-publicos-2027` | calibration | 2 | 101 | 103 |
+| `nueva-ley-incendios-galicia-2026` | calibration | 1 | 102 | 103 |
+| `incidencias-temporal-galicia-noviembre-2026` | evaluation | 3 | 100 | 103 |
+| `tormentas-guarda-rosal-noviembre-2026` | evaluation | 1 | 102 | 103 |
+| `inundacion-garaje-santiago-noviembre-2026` | evaluation | 1 | 102 | 103 |
+| `veredicto-dana-leonte-noviembre-2026` | evaluation | 4 | 99 | 103 |
+| `incendio-vivienda-berriozar-noviembre-2026` | evaluation | 1 | 102 | 103 |
+| `incendio-formentor-noviembre-2026` | evaluation | 3 | 100 | 103 |
+| `investigacion-incendios-casas-don-pedro-2026` | evaluation | 6 | 97 | 103 |
+| `ataque-ruso-kiev-noviembre-2026` | evaluation | 1 | 102 | 103 |
 
 ## Revisión de propuestas
 
@@ -58,12 +97,13 @@ la instantánea de cada lote se conservan junto a las revisiones.
 
 | Partición | Acontecimientos |
 | --- | --- |
-| `calibration` | Elecciones generales del 29N de 2026; final de la Copa del Rey de fútbol de 2026 |
-| `evaluation` | Desalojo de la acampada por la vivienda en la plaza de Catalunya; traslado de la Acampada 26-S a los barrios |
+| `calibration` | Elecciones generales del 29N; final de la Copa del Rey; diálogo sobre vivienda en Portugal; subida salarial del empleo público; nueva ley gallega contra incendios |
+| `evaluation` | Desalojo de la acampada en plaza Catalunya; traslado de la Acampada 26-S; temporal en Galicia; tormentas en A Guarda y O Rosal; inundación de un garaje en Santiago; veredicto del caso Dana Leonte; incendio en Berriozar; incendio de Formentor; investigación de incendios en Casas de Don Pedro; ataque ruso contra Kyiv |
 
 Cada acontecimiento pertenece a una sola partición; las consultas heredan la
-partición de su acontecimiento. La verificación comprueba que los identificadores
-de acontecimientos de calibración y evaluación son disjuntos.
+partición de su acontecimiento. La validación comprueba los mínimos de consultas
+y particiones, las guías de relevancia y que los identificadores de
+acontecimientos de calibración y evaluación sean disjuntos.
 
 ## Distribución de los juicios humanos revisados
 
@@ -76,8 +116,9 @@ de acontecimientos de calibración y evaluación son disjuntos.
 
 ## Limitaciones
 
-Solo 10 de los 412 pares tienen juicios humanos. Los juicios de IA se informan
-por separado y no deben presentarse como gold humano. La cobertura completa de
-pares no garantiza que las etiquetas sean correctas ni que cuatro consultas
-representen el uso real. Las métricas deben indicar su cobertura y procedencia;
-el benchmark todavía no se ha implementado ni ejecutado.
+Solo 10 de los 412 pares históricos tienen juicios humanos. Los juicios de IA
+se informan por separado y no deben presentarse como gold humano. Los informes
+históricos corresponden al conjunto de cuatro consultas; la matriz nueva amplía
+el conjunto, pero la cobertura completa no garantiza que las etiquetas sean
+correctas ni que 15 consultas representen por sí solas el uso real. Las métricas
+deben indicar su cobertura y procedencia.

@@ -8,11 +8,95 @@ from evaluation.dataset.annotations import (
     complete_judgment_matrix,
     reviewed_judgments_from_proposals,
     validate_annotations,
+    validate_query_coverage,
     validate_proposals,
 )
 
 
 class AnnotationValidationTests(unittest.TestCase):
+    @staticmethod
+    def query_coverage_fixture() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+        events = [
+            {
+                "event_id": f"event-{index}",
+                "title": f"Event {index}",
+                "partition": "calibration" if index < 5 else "evaluation",
+            }
+            for index in range(15)
+        ]
+        queries = [
+            {
+                "query_id": f"query-{index}",
+                "event_id": f"event-{index}",
+                "text": f"Question {index}",
+                "relevance_rubric": f"Expected result {index}",
+            }
+            for index in range(15)
+        ]
+        return events, queries
+
+    def test_query_coverage_enforces_minima_and_reports_independent_events(self) -> None:
+        events, queries = self.query_coverage_fixture()
+
+        coverage = validate_query_coverage(events=events, queries=queries)
+
+        self.assertEqual(
+            coverage,
+            {
+                "query_count": 15,
+                "event_count": 15,
+                "calibration_query_count": 5,
+                "evaluation_query_count": 10,
+                "calibration_event_count": 5,
+                "evaluation_event_count": 10,
+            },
+        )
+
+    def test_query_coverage_rejects_missing_partition_counts_or_rubric(self) -> None:
+        events, queries = self.query_coverage_fixture()
+        queries.pop()
+        queries[0].pop("relevance_rubric")
+
+        with self.assertRaises(AnnotationValidationError) as raised:
+            validate_query_coverage(events=events, queries=queries)
+
+        errors = "\n".join(raised.exception.errors)
+        self.assertIn("at least 15 queries", errors)
+        self.assertIn("at least ten evaluation queries", errors)
+        self.assertIn("expected_answer or relevance_rubric", errors)
+
+    def test_query_coverage_rejects_event_split_across_partitions(self) -> None:
+        events, queries = self.query_coverage_fixture()
+        events.append(
+            {
+                "event_id": "event-0",
+                "title": "Duplicate event in evaluation",
+                "partition": "evaluation",
+            }
+        )
+        queries[5]["event_id"] = "event-0"
+
+        with self.assertRaises(AnnotationValidationError) as raised:
+            validate_query_coverage(events=events, queries=queries)
+
+        self.assertIn(
+            "Event event-0 must belong to exactly one partition",
+            str(raised.exception),
+        )
+
+    def test_repository_query_set_meets_expansion_requirements(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        dataset = root / "evaluation" / "dataset"
+        events = json.loads((dataset / "events.json").read_text(encoding="utf-8"))
+        queries = json.loads((dataset / "queries.json").read_text(encoding="utf-8"))
+
+        coverage = validate_query_coverage(events=events, queries=queries)
+
+        self.assertEqual(coverage["query_count"], 15)
+        self.assertEqual(coverage["event_count"], 15)
+        self.assertEqual(coverage["calibration_query_count"], 5)
+        self.assertEqual(coverage["evaluation_query_count"], 10)
+
     def test_additional_reviews_have_evidence_and_match_judgments(self) -> None:
         root = Path(__file__).resolve().parents[2]
         dataset = root / "evaluation" / "dataset"

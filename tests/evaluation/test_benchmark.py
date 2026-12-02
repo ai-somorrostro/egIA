@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from datetime import datetime, timezone
@@ -31,6 +32,8 @@ from evaluation.benchmark.runner import (
     _ranked_article_details,
     _ranking_phase_metrics,
     _review_provenance_summary,
+    _validate_ai_judgment_matrix,
+    load_benchmark_data,
     parse_worker_response,
     run_benchmark,
 )
@@ -86,6 +89,199 @@ class BenchmarkPromptTests(unittest.TestCase):
         )
         adapter.close()
         self.assertEqual(calls, [60])
+
+
+class AiOnlyMatrixTests(unittest.TestCase):
+    def test_benchmark_loader_reads_only_ai_matrix(self) -> None:
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            article_path = root / "data" / "article.md"
+            article_path.parent.mkdir()
+            article_bytes = b"# Acontecemento\nTexto relevante.\n"
+            article_path.write_bytes(article_bytes)
+            article_sha256 = hashlib.sha256(article_bytes).hexdigest()
+            article_id = f"sha256:{article_sha256}"
+            snapshot_id = "sha256:snapshot"
+            dataset = root / "evaluation" / "dataset"
+            dataset.mkdir(parents=True)
+            query = {
+                "query_id": "query",
+                "event_id": "event",
+                "text": "¿Qué ocurrió?",
+                "relevance_rubric": "Relevante si explica el acontecimiento.",
+            }
+            provenance = {
+                "assistant": "local",
+                "model_version": "model@revision",
+                "prompt_version": "v1",
+                "prompt_sha256": "abc",
+                "snapshot_id": snapshot_id,
+                "runtime_version": "runtime@revision",
+                "generation_settings": "{}",
+                "response_schema_version": "schema-v1",
+            }
+            query_sha256 = hashlib.sha256(
+                json.dumps(
+                    {
+                        "text": query["text"],
+                        "relevance_rubric": query["relevance_rubric"],
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode("utf-8")
+            ).hexdigest()
+            matrix = {
+                "dataset": "AI-only",
+                "snapshot_id": snapshot_id,
+                "status": "complete",
+                "pair_count": 1,
+                "reviewed_pair_count": 1,
+                "coverage": 1.0,
+                "provenance": provenance,
+                "judgments": [
+                    {
+                        "query_id": "query",
+                        "article_id": article_id,
+                        "relevance": 0,
+                        "approaches": [],
+                        "evidence": [],
+                        "review_status": "ai_reviewed",
+                        "review_provenance": {
+                            **provenance,
+                            "article_sha256": article_sha256,
+                            "query_sha256": query_sha256,
+                        },
+                    }
+                ],
+            }
+            records = {
+                "corpus-snapshot.json": {
+                    "snapshot_id": snapshot_id,
+                    "articles": [
+                        {
+                            "id": article_id,
+                            "sha256": article_sha256,
+                            "source_paths": ["article.md"],
+                        }
+                    ],
+                },
+                "events.json": [
+                    {
+                        "event_id": "event",
+                        "title": "Acontecemento",
+                        "partition": "evaluation",
+                    }
+                ],
+                "queries.json": [query],
+                "approaches.json": [{"approach_id": "context", "label": "contexto"}],
+                "judgments-ai.json": matrix,
+            }
+            with (
+                patch("evaluation.benchmark.runner.PROJECT_ROOT", root),
+                patch("evaluation.benchmark.runner.DATASET_DIR", dataset),
+                patch(
+                    "evaluation.benchmark.runner._read_json",
+                    side_effect=lambda path: records[path.name],
+                ),
+                patch("evaluation.benchmark.runner.validate_annotations"),
+                patch(
+                    "evaluation.benchmark.runner.validate_query_coverage",
+                    return_value={"query_count": 1},
+                ),
+            ):
+                data = load_benchmark_data()
+                self.assertEqual(data["judgments"], matrix["judgments"])
+                self.assertTrue(
+                    all(
+                        judgment["review_status"] != "human_reviewed"
+                        for judgment in data["judgments"]
+                    )
+                )
+                matrix["judgments"][0].update(
+                    {
+                        "relevance": 1,
+                        "approaches": ["context"],
+                        "evidence": [
+                            {
+                                "excerpt": "Texto que no aparece en la fuente.",
+                                "rationale": "Justifica la respuesta.",
+                            }
+                        ],
+                    }
+                )
+                with self.assertRaisesRegex(ValueError, "not verbatim"):
+                    load_benchmark_data()
+
+    @staticmethod
+    def matrix() -> dict[str, object]:
+        return {
+            "dataset": "AI-only",
+            "snapshot_id": "snapshot",
+            "status": "partial",
+            "pair_count": 2,
+            "reviewed_pair_count": 1,
+            "coverage": 0.5,
+            "provenance": {
+                "assistant": "local",
+                "model_version": "model@revision",
+                "prompt_version": "v1",
+                "prompt_sha256": "abc",
+                "snapshot_id": "snapshot",
+                "runtime_version": "runtime@revision",
+                "generation_settings": "{}",
+                "response_schema_version": "schema-v1",
+            },
+            "judgments": [
+                {
+                    "query_id": "query",
+                    "article_id": "article-a",
+                    "review_status": "ai_reviewed",
+                },
+                {
+                    "query_id": "query",
+                    "article_id": "article-b",
+                    "review_status": "unreviewed",
+                },
+            ],
+        }
+
+    def validate(self, matrix: object):
+        return _validate_ai_judgment_matrix(
+            matrix,
+            snapshot_id="snapshot",
+            query_ids=["query"],
+            article_ids=["article-a", "article-b"],
+        )
+
+    def test_accepts_complete_pair_space_and_reports_partial_coverage(self) -> None:
+        judgments, metadata = self.validate(self.matrix())
+        self.assertEqual(len(judgments), 2)
+        self.assertEqual(metadata["dataset"], "AI-only")
+        self.assertEqual(metadata["status"], "partial")
+        self.assertEqual(metadata["coverage"], 0.5)
+
+    def test_rejects_human_judgments_and_incomplete_pair_space(self) -> None:
+        matrix = self.matrix()
+        matrix["judgments"][0]["review_status"] = "human_reviewed"
+        with self.assertRaisesRegex(ValueError, "must not contain human"):
+            self.validate(matrix)
+
+        matrix = self.matrix()
+        matrix["judgments"].pop()
+        with self.assertRaisesRegex(ValueError, "every eligible query-article pair"):
+            self.validate(matrix)
+
+    def test_rejects_non_ai_dataset_and_wrong_snapshot(self) -> None:
+        matrix = self.matrix()
+        matrix["dataset"] = "historical"
+        with self.assertRaisesRegex(ValueError, "requires the AI-only"):
+            self.validate(matrix)
+
+        matrix = self.matrix()
+        matrix["snapshot_id"] = "another-snapshot"
+        with self.assertRaisesRegex(ValueError, "snapshot does not match"):
+            self.validate(matrix)
 
 
 class RetrievalTests(unittest.TestCase):
@@ -213,6 +409,22 @@ class MetricTests(unittest.TestCase):
             "articles": {},
             "queries": [],
             "judgments": [],
+            "query_coverage": {
+                "query_count": 0,
+                "event_count": 0,
+                "calibration_query_count": 0,
+                "evaluation_query_count": 0,
+                "calibration_event_count": 0,
+                "evaluation_event_count": 0,
+            },
+            "judgment_matrix": {
+                "dataset": "AI-only",
+                "status": "complete",
+                "pair_count": 0,
+                "reviewed_pair_count": 0,
+                "coverage": 0.0,
+                "provenance": {},
+            },
             "query_partitions": {},
         }
         with TemporaryDirectory() as temp_dir:
@@ -237,6 +449,51 @@ class MetricTests(unittest.TestCase):
             self.assertEqual(run["created_at"], started_at.isoformat())
             persisted = json.loads((output_dir / "run.json").read_text())
             self.assertEqual(persisted["run_id"], output_dir.name)
+
+    def test_partial_label_matrix_keeps_overall_benchmark_partial(self) -> None:
+        data = {
+            "snapshot_id": "snapshot",
+            "articles": {},
+            "queries": [],
+            "judgments": [],
+            "query_partitions": {},
+            "query_coverage": {
+                "query_count": 0,
+                "event_count": 0,
+                "calibration_query_count": 0,
+                "evaluation_query_count": 0,
+                "calibration_event_count": 0,
+                "evaluation_event_count": 0,
+            },
+            "judgment_matrix": {
+                "dataset": "AI-only",
+                "status": "partial",
+                "pair_count": 1,
+                "reviewed_pair_count": 0,
+                "coverage": 0.0,
+                "provenance": {},
+            },
+        }
+        with TemporaryDirectory() as temporary_directory:
+            with (
+                patch("evaluation.benchmark.runner.load_benchmark_data", return_value=data),
+                patch(
+                    "evaluation.benchmark.runner._ensure_chunks",
+                    return_value=[],
+                ),
+                patch(
+                    "evaluation.benchmark.runner._run_model",
+                    return_value={"status": "complete"},
+                ),
+                patch("evaluation.benchmark.runner._markdown_report", return_value=""),
+            ):
+                run = run_benchmark(
+                    models=["nomic", "f2llm", "nemotron", "harrier"],
+                    output_dir=Path(temporary_directory),
+                )
+        self.assertTrue(run["embedding_comparison_complete"])
+        self.assertFalse(run["comparison_complete"])
+        self.assertEqual(run["status"], "partial")
 
     def test_metrics_distinguish_similarity_threshold_and_reranking(self) -> None:
         raw_ranking = {
@@ -441,9 +698,27 @@ class MetricTests(unittest.TestCase):
                 "run_id": "test-run",
                 "snapshot_id": "snapshot",
                 "comparison_complete": False,
+                "embedding_comparison_complete": False,
                 "status": "partial",
                 "article_count": 1,
                 "query_count": 0,
+                "query_coverage": {
+                    "calibration_query_count": 0,
+                    "calibration_event_count": 0,
+                    "evaluation_query_count": 0,
+                    "evaluation_event_count": 0,
+                },
+                "judgment_matrix": {
+                    "status": "partial",
+                    "reviewed_pair_count": 1,
+                    "pair_count": 2,
+                    "coverage": 0.5,
+                    "provenance": {
+                        "model_version": "model@revision",
+                        "prompt_version": "v1",
+                        "prompt_sha256": "abc",
+                    },
+                },
                 "review_provenance": {
                     "counts_by_review_status": {
                         status: {
@@ -464,6 +739,9 @@ class MetricTests(unittest.TestCase):
             }
         )
         self.assertIn("Comparación completa: **no**", report)
+        self.assertIn("Matriz AI-only: `partial`; 1/2 parejas revisadas (50.0%).", report)
+        self.assertIn("0 / 0 en calibración; 0 / 0 en evaluación.", report)
+        self.assertIn("instrucción `v1`", report)
         self.assertIn("CUDA out of memory", report)
 
 
