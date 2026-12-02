@@ -1,0 +1,22 @@
+[
+  {
+    "query_id": "perfil-votante-vox-cis-29n",
+    "event_id": "elecciones-generales-29n-2026",
+    "text": "Según el último estudio preelectoral del CIS para el 29N, ¿qué rasgos caracterizan al votante de Vox?"
+  },
+  {
+    "query_id": "desalojo-acampada-plaza-catalunya",
+    "event_id": "desalojo-acampada-plaza-catalunya-2026",
+    "text": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?"
+  },
+  {
+    "query_id": "final-copa-del-rey-2026",
+    "event_id": "final-copa-del-rey-2026",
+    "text": "¿Qué equipo ganó la final de la Copa del Rey de fútbol de 2026 y cuál fue el resultado?"
+  },
+  {
+    "query_id": "acampada-26s-barrios-es-gl",
+    "event_id": "movimiento-26s-traslado-barrios",
+    "text": "¿Para qué anunció la Acampada 26-S que trasladaría su actividad a los barrios?"
+  }
+]

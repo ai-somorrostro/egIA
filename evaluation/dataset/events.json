@@ -1,0 +1,22 @@
+[
+  {
+    "event_id": "elecciones-generales-29n-2026",
+    "title": "Elecciones generales españolas del 29 de noviembre de 2026",
+    "partition": "calibration"
+  },
+  {
+    "event_id": "desalojo-acampada-plaza-catalunya-2026",
+    "title": "Desalojo de la acampada por la vivienda en la plaza de Catalunya",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "final-copa-del-rey-2026",
+    "title": "Final de la Copa del Rey de fútbol de 2026",
+    "partition": "calibration"
+  },
+  {
+    "event_id": "movimiento-26s-traslado-barrios",
+    "title": "Traslado de la Acampada 26-S a los barrios y preparación de la huelga del 11N",
+    "partition": "evaluation"
+  }
+]
