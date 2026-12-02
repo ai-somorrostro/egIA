@@ -97,9 +97,11 @@ python3 -m unittest discover -s tests/evaluation -v
 
 ## Formato de anotaciones
 
-Las colecciones de anotación se representan como listas JSON y se validan con
+Las anotaciones históricas se representan como listas JSON y se validan con
 `validate_annotations` en `annotations.py`: `events.json`, `queries.json`,
-`approaches.json` y `judgments.json`.
+`approaches.json` y `judgments.json`. Este último se conserva para reproducir
+las cuatro consultas anteriores; la evaluación ampliada consume exclusivamente
+`judgments-ai.json`.
 
 - Los eventos tienen `event_id`, `title` y una partición `calibration` o
   `evaluation`.
@@ -120,6 +122,23 @@ identificadores referenciados deben existir y no puede repetirse un evento,
 consulta, enfoque ni par consulta-artículo.
 `complete_judgment_matrix` materializa todos los pares consulta-artículo y
 representa explícitamente los que aún no se han revisado como `unreviewed`.
+
+Cada consulta nueva incluye `relevance_rubric` o `expected_answer`, con una
+respuesta de referencia o criterios que separan una respuesta directa de una
+mención temática. El conjunto ampliado tiene 15 consultas y 15 acontecimientos
+independientes: cinco consultas de calibración y diez de evaluación. Las
+consultas heredan la partición de su acontecimiento; no se distribuyen
+paráfrasis ni consultas del mismo acontecimiento entre las dos particiones.
+`validate_query_coverage` comprueba estos mínimos y la presencia de una guía de
+relevancia antes de ejecutar el benchmark.
+
+Las consultas se seleccionan a partir de hechos verificables en la instantánea
+elegible, procurando una consulta por acontecimiento y variedad de fuentes y
+temas. La rúbrica fija la respuesta esperada y los límites del hecho consultado
+antes de generar juicios o ejecutar modelos de embeddings. Una pregunta negativa
+de control especifica que no hay cobertura del acontecimiento en la
+instantánea; no se interpreta la falta de una etiqueta como una respuesta
+negativa.
 
 Las propuestas de anotación se guardan por separado en `proposals.json`. Cada
 registro incluye la pareja consulta-artículo, relevancia y enfoques propuestos,
@@ -149,6 +168,66 @@ Los acontecimientos se asignan íntegramente a `calibration` o `evaluation`.
 La separación se comprueba por identificador de acontecimiento, no por
 consulta, para evitar que consultas distintas del mismo hecho filtren
 información entre particiones.
+
+## Juez local y matriz AI-only
+
+La nueva matriz `judgments-ai.json` se genera por separado de
+`judgments.json`, que conserva las anotaciones históricas. El juez no recibe
+resultados ni puntuaciones de embeddings: evalúa cada consulta frente al texto
+completo del artículo y su rúbrica. La matriz incluye todas las parejas
+consulta-artículo elegibles; las que todavía no se han juzgado quedan como
+`unreviewed`, no como negativas.
+
+El juez usa `Qwen/Qwen3-8B-GGUF`, cuantización Q6_K, revisión inmutable
+`6cfbfc7d8ab95bf485c79fcc40be60930d5b4c8c` (Apache-2.0), verificada por SHA-256
+`cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6`. El runtime
+es `llama.cpp` en `aa631e031e8043809cc9e79ad0a1488dcd80c4db`; el servidor local
+usa contexto de 32768 tokens, máximo normal de 512 tokens de salida (4096 para
+un reintento correctivo), temperatura 0.7, `top_p` 0.8, `top_k` 20, penalización
+de presencia 1.5 y semilla 42. El servidor se liga a `127.0.0.1`; el texto de
+los artículos no se envía a servicios de inferencia externos. Los pesos y la
+caché se guardan fuera del repositorio en `~/.cache/egia-judge/`.
+
+Para descargar y verificar el checkpoint, desde la raíz del repositorio:
+
+```bash
+uv run --no-project --with huggingface_hub==0.36.2 \
+  python -m evaluation.judge.download
+```
+
+Para probar una pareja sin escribir resultados de prueba en el repositorio:
+
+```bash
+uv run --with-requirements requirements.txt \
+  python -m evaluation.judge.runner --limit 1 \
+  --output /tmp/egia-judge-smoke.json \
+  --cache /tmp/egia-judge-smoke-cache.jsonl
+```
+
+La ejecución completa y su reanudación usan el mismo comando:
+
+```bash
+uv run --with-requirements requirements.txt \
+  python -m evaluation.judge.runner
+```
+
+Cada juicio correcto se añade de forma durable a una caché externa. Si la
+inferencia falla, el comando informa el error y conserva una matriz parcial;
+al volver a ejecutarlo, reutiliza las decisiones validadas y vuelve a intentar
+las parejas pendientes. El estado, número de parejas revisadas y cobertura se
+guardan en `judgments-ai.json`. `--limit` procesa solo las primeras parejas de
+la matriz y sirve para verificar la configuración, no para declarar completo
+el benchmark.
+
+Para que la evidencia sea verificable, el juez selecciona párrafos numerados
+del artículo y el programa construye los extractos directamente desde el texto
+fuente. Cada extracto se comprueba como subcadena literal antes de guardarlo;
+se almacenan hasta tres párrafos de evidencia, con una frase breve de
+razonamiento por extracto y para el juicio general. Si la salida no supera la
+validación, puede solicitarse una corrección local con un máximo de 4096 tokens.
+Un error persistente no se acepta ni se convierte en un juicio negativo. Estas
+etiquetas y sus razonamientos son juicios automáticos, no gold humano, y deben
+interpretarse considerando la cobertura y las limitaciones del modelo.
 
 La limpieza y fragmentación común se implementan en `preprocessing.py`. Cada
 fragmento conserva `article_id`; los límites se comprueban contra todos los

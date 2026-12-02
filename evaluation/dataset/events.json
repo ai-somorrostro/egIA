@@ -18,5 +18,60 @@
     "event_id": "movimiento-26s-traslado-barrios",
     "title": "Traslado de la Acampada 26-S a los barrios y preparación de la huelga del 11N",
     "partition": "evaluation"
+  },
+  {
+    "event_id": "dialogo-portugal-crisis-vivienda-2026",
+    "title": "Diálogo entre el Gobierno portugués y la oposición sobre la crisis de vivienda",
+    "partition": "calibration"
+  },
+  {
+    "event_id": "subida-salarial-empleo-publico-2027",
+    "title": "Aprobación de la subida salarial del empleo público para 2027",
+    "partition": "calibration"
+  },
+  {
+    "event_id": "ley-incendios-forestales-galicia-2026",
+    "title": "Remisión al Parlamento gallego de la nueva ley contra incendios forestales",
+    "partition": "calibration"
+  },
+  {
+    "event_id": "temporal-galicia-16-17-noviembre-2026",
+    "title": "Temporal en Galicia del 16 y 17 de noviembre de 2026",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "tormentas-guarda-rosal-10-noviembre-2026",
+    "title": "Tormentas con daños en viviendas de A Guarda y O Rosal",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "inundacion-garaje-santiago-25-noviembre-2026",
+    "title": "Inundación de un garaje en Santiago de Compostela",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "veredicto-dana-leonte-13-noviembre-2026",
+    "title": "Veredicto del jurado popular en el caso de Dana Leonte",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "incendio-vivienda-berriozar-23-noviembre-2026",
+    "title": "Incendio en una vivienda de Berriozar con dos mujeres heridas",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "incendio-formentor-22-noviembre-2026",
+    "title": "Incendio forestal de Formentor en Mallorca",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "incendios-casas-don-pedro-2026",
+    "title": "Investigación de incendios forestales en Casas de Don Pedro",
+    "partition": "evaluation"
+  },
+  {
+    "event_id": "ataque-ruso-kiev-20-noviembre-2026",
+    "title": "Ataque ruso contra Kyiv del 20 de noviembre de 2026",
+    "partition": "evaluation"
   }
 ]

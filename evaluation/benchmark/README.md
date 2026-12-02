@@ -12,8 +12,12 @@ python3 -m evaluation.benchmark.runner
 Cada modelo se carga en su entorno aislado documentado en
 [`../models/README.md`](../models/README.md). Los artículos y las consultas se
 leen de la instantánea y de sus archivos fuente locales; el comando comprueba
-que los hashes no hayan cambiado. No se envía texto a servicios externos. El
-servidor de Harrier se inicia ligado a `127.0.0.1:8080` y se detiene al terminar.
+que los hashes no hayan cambiado. Los juicios se cargan exclusivamente desde
+`evaluation/dataset/judgments-ai.json`; el benchmark falla si falta la matriz,
+si no cubre todos los pares elegibles o si contiene juicios humanos. La matriz
+debe corresponder a la misma instantánea del corpus. No se envía texto a
+servicios externos. El servidor de Harrier se inicia ligado a `127.0.0.1:8080`
+y se detiene al terminar.
 Si el puerto ya está ocupado o un candidato falla, el informe registra el
 error, continúa con los otros candidatos y marca la comparación como parcial.
 
@@ -66,7 +70,7 @@ memoria muestreada y errores.
    aislado. La similitud coseno entre vectores normalizados se agrega al nivel
    de artículo con el máximo de sus fragmentos; no se duplican artículos.
 3. La puntuación de abstención se calibra una sola vez por modelo con el
-   micro-F1 de las parejas revisadas en acontecimientos de `calibration`.
+   micro-F1 de las parejas `ai_reviewed` en acontecimientos de `calibration`.
    Los pares `unreviewed` no participan. Las etiquetas de `evaluation` no se
    consultan para fijar el umbral, seleccionar candidatos ni ordenar resultados.
    El umbral se aplica inclusivamente (`score >= threshold`). Una calibración
@@ -99,15 +103,19 @@ relevantes; no equivale a una confirmación humana ni objetiva.
 ## Lectura del informe y limitaciones
 
 - `comparison_complete` solo es verdadero cuando los cuatro modelos terminan
-  con éxito. Un fallo tiene estado `failed`, tipo, mensaje y traceback; sus
-  métricas no se sustituyen por valores inventados.
+  con éxito y la matriz AI-only está completa. `embedding_comparison_complete`
+  indica por separado si terminaron los cuatro modelos. Una matriz parcial deja
+  el benchmark en estado `partial` y su cobertura se muestra explícitamente. Un
+  fallo de modelo tiene estado `failed`, tipo, mensaje y traceback; sus métricas
+  no se sustituyen por valores inventados.
 - `similarity_ranked_all` mide la recuperación semántica. La lista
   `retrieved_before_reranking` muestra el efecto del umbral. La lista
   `ranked_after_reranking` mide solo el cambio de orden, no puede recuperar un
   artículo que el umbral haya descartado.
 - Las métricas por estado tienen denominadores distintos. En particular,
   `ai_reviewed` es una evaluación de juicios automáticos y no una medición de
-  gold humano; no se deben combinar sus cifras con `human_reviewed`.
+  gold humano. La matriz de esta evaluación es AI-only; no contiene ni combina
+  las anotaciones históricas humanas.
 - El conjunto es pequeño y una muestra automática puede contener errores de
   juicio. La calibración también es pequeña y optimiza F1 en las parejas
   revisadas disponibles; el umbral no es una garantía de ausencia.

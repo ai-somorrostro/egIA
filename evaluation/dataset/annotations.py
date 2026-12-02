@@ -24,6 +24,8 @@ class Query(TypedDict):
     query_id: str
     event_id: str
     text: str
+    expected_answer: NotRequired[str]
+    relevance_rubric: NotRequired[str]
 
 
 class Approach(TypedDict):
@@ -182,6 +184,94 @@ def _records_by_id(
             continue
         result[identifier] = record
     return result
+
+
+def validate_query_coverage(
+    *,
+    events: Sequence[Mapping[str, object]],
+    queries: Sequence[Mapping[str, object]],
+) -> dict[str, int]:
+    errors: list[str] = []
+    partitions_by_event: dict[str, set[str]] = {}
+    for index, event in enumerate(events):
+        if not isinstance(event, Mapping):
+            errors.append(f"events[{index}] must be an object")
+            continue
+        event_id = event.get("event_id")
+        partition = event.get("partition")
+        if not isinstance(event_id, str) or not event_id.strip():
+            continue
+        if not isinstance(partition, str) or partition not in {
+            "calibration",
+            "evaluation",
+        }:
+            continue
+        partitions_by_event.setdefault(event_id, set()).add(partition)
+
+    partition_counts = {"calibration": 0, "evaluation": 0}
+    queried_events: dict[str, set[str]] = {
+        "calibration": set(),
+        "evaluation": set(),
+    }
+    for index, query in enumerate(queries):
+        if not isinstance(query, Mapping):
+            errors.append(f"queries[{index}] must be an object")
+            continue
+        query_id = query.get("query_id", f"at index {index}")
+        guidance = (
+            query.get("expected_answer"),
+            query.get("relevance_rubric"),
+        )
+        if not any(isinstance(value, str) and value.strip() for value in guidance):
+            errors.append(
+                f"Query {query_id} must have a non-empty expected_answer "
+                "or relevance_rubric"
+            )
+        event_id = query.get("event_id")
+        if not isinstance(event_id, str) or event_id not in partitions_by_event:
+            errors.append(f"Query {query_id} references unknown event: {event_id}")
+            continue
+        partitions = partitions_by_event[event_id]
+        if len(partitions) != 1:
+            errors.append(
+                f"Event {event_id} must belong to exactly one partition"
+            )
+            continue
+        partition = next(iter(partitions))
+        partition_counts[partition] += 1
+        queried_events[partition].add(event_id)
+
+    if len(queries) < 15:
+        errors.append(f"Benchmark must contain at least 15 queries; found {len(queries)}")
+    if partition_counts["calibration"] < 5:
+        errors.append(
+            "Benchmark must contain at least five calibration queries; "
+            f"found {partition_counts['calibration']}"
+        )
+    if partition_counts["evaluation"] < 10:
+        errors.append(
+            "Benchmark must contain at least ten evaluation queries; "
+            f"found {partition_counts['evaluation']}"
+        )
+    shared_events = queried_events["calibration"] & queried_events["evaluation"]
+    if shared_events:
+        errors.append(
+            "Events must not be shared between calibration and evaluation: "
+            + ", ".join(sorted(shared_events))
+        )
+    if errors:
+        raise AnnotationValidationError(errors)
+
+    return {
+        "query_count": len(queries),
+        "event_count": len(
+            queried_events["calibration"] | queried_events["evaluation"]
+        ),
+        "calibration_query_count": partition_counts["calibration"],
+        "evaluation_query_count": partition_counts["evaluation"],
+        "calibration_event_count": len(queried_events["calibration"]),
+        "evaluation_event_count": len(queried_events["evaluation"]),
+    }
 
 
 def validate_annotations(
