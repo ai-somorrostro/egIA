@@ -8,6 +8,7 @@ Scheduled twice daily at 10:00 and 17:00 (Europe/Madrid):
 4. Transforms, normalizes, deduplicates, and aggregates the cleaned corpus with
    Polars (``polars_pipeline.run_polars_pipeline``), exporting ``articles.parquet``
    and ``polars_summary.json`` under ``ingest/files/processed/``.
+5. Persists structured records to PostgreSQL and indexes embeddings into Elasticsearch.
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ from pipeline.processing.polars_pipeline import (
     run_polars_pipeline,
 )
 from pipeline.streaming.producers.raw_article_producer import publish_raw_articles
+from storage.elastic.sync import sync_parquet_to_elasticsearch
 from storage.postgres.db import sync_parquet_to_postgres
 
 
@@ -200,6 +202,30 @@ def persist_articles_postgres_task(
     return pg_summary
 
 
+@task(name="index-embeddings-elasticsearch", retries=2, retry_delay_seconds=15)
+def index_embeddings_elasticsearch_task(
+    *,
+    parquet_path: Path = DEFAULT_PROCESSED_DIR / DEFAULT_PARQUET_FILENAME,
+    index_name: str = "noticias_periodicos",
+    skip_existing: bool = True,
+) -> dict[str, Any]:
+    """Embed new articles via vLLM and bulk-index into Elasticsearch."""
+    logger = get_run_logger()
+    es_summary = sync_parquet_to_elasticsearch(
+        parquet_path=parquet_path,
+        index_name=index_name,
+        skip_existing=skip_existing,
+    )
+    logger.info(
+        "Elasticsearch indexing complete: new_articles=%s skipped=%s chunks=%s (%sms)",
+        es_summary.get("new_articles_processed", 0),
+        es_summary["skipped_existing"],
+        es_summary["indexed_chunks"],
+        es_summary.get("duration_ms", 0),
+    )
+    return es_summary
+
+
 @flow(name="egia-daily-news-pipeline")
 def daily_news_ingest_and_clean_flow(
     selected_media: list[str] | None = None,
@@ -210,8 +236,9 @@ def daily_news_ingest_and_clean_flow(
     include_seed_data: bool = True,
     min_words: int = 25,
     persist_to_postgres: bool = True,
+    index_to_elasticsearch: bool = True,
 ) -> dict[str, Any]:
-    """End-to-end Prefect flow: scrape -> Kafka -> clean Markdown -> Polars Parquet -> PostgreSQL."""
+    """End-to-end Prefect flow: scrape -> Kafka -> clean Markdown -> Polars Parquet -> PostgreSQL -> Elasticsearch."""
     firecrawl_url = os.getenv("FIRECRAWL_BASE_URL")
     bootstrap_servers = os.getenv("KAFKA_BOOTSTRAP_SERVERS")
     media_filter = set(selected_media) if selected_media else None
@@ -251,6 +278,14 @@ def daily_news_ingest_and_clean_flow(
     else:
         postgres_summary = {"skipped": True}
 
+    es_summary: dict[str, Any]
+    if index_to_elasticsearch:
+        es_summary = index_embeddings_elasticsearch_task(
+            parquet_path=Path(polars_summary["output_parquet"]),
+        )
+    else:
+        es_summary = {"skipped": True}
+
     return {
         "scrape": {
             "initial_run": scrape_summary["initial_run"],
@@ -278,6 +313,7 @@ def daily_news_ingest_and_clean_flow(
             "output_parquet": polars_summary["output_parquet"],
         },
         "postgres": postgres_summary,
+        "elasticsearch": es_summary,
     }
 
 
@@ -312,6 +348,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Skip PostgreSQL persistence after Polars Parquet export.",
     )
+    parser.add_argument(
+        "--skip-elasticsearch",
+        action="store_true",
+        help="Skip Elasticsearch embedding & indexing after Polars Parquet export.",
+    )
     args = parser.parse_args(argv)
 
     if args.serve:
@@ -325,6 +366,7 @@ def main(argv: list[str] | None = None) -> int:
         overwrite_cleaned=args.overwrite_cleaned,
         include_seed_data=not args.no_seed,
         persist_to_postgres=not args.skip_postgres,
+        index_to_elasticsearch=not args.skip_elasticsearch,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
