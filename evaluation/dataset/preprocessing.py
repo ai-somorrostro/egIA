@@ -103,26 +103,33 @@ def chunk_article(
             for tokenizer in ordered_tokenizers
         )
 
+    words = list(re.finditer(r"\S+", text))
     chunks: list[str] = []
-    current = ""
-    previous_end = 0
-    for word_match in re.finditer(r"\S+", text):
-        word = word_match.group(0)
-        separator = text[previous_end : word_match.start()]
-        candidate = f"{current}{separator}{word}" if current else word
-        if fits(candidate):
-            current = candidate
-        else:
-            if not current:
-                raise ValueError("A single word exceeds a tokenizer's token budget")
-            chunks.append(current.strip())
-            current = word
-            if not fits(current):
-                raise ValueError("A single word exceeds a tokenizer's token budget")
-        previous_end = word_match.end()
+    start = 0
+    while start < len(words):
+        low = start
+        high = len(words)
+        best_end = start
+        while low < high:
+            middle = (low + high) // 2
+            candidate = text[words[start].start() : words[middle].end()].strip()
+            if fits(candidate):
+                best_end = middle + 1
+                low = middle + 1
+            else:
+                high = middle
+        if best_end == start:
+            raise ValueError("A single word exceeds a tokenizer's token budget")
 
-    if current:
-        chunks.append(current.strip())
+        # Token counts can shift slightly at word boundaries; extend while a
+        # nearby next word still fits instead of assuming exact additivity.
+        while best_end < len(words):
+            candidate = text[words[start].start() : words[best_end].end()].strip()
+            if not fits(candidate):
+                break
+            best_end += 1
+        chunks.append(text[words[start].start() : words[best_end - 1].end()].strip())
+        start = best_end
 
     result = []
     for index, chunk_text in enumerate(chunks):

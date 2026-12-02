@@ -25,20 +25,20 @@
 
 ## 4. Recuperación y ordenación
 
-- [ ] 4.1 Implementar adaptadores por modelo y ejecución secuencial sobre los fragmentos comunes; probar prefijos, agregación por artículo y registro de versión, precisión y errores.
-- [ ] 4.2 Implementar búsqueda coseno y calibración de candidatos y abstención usando solo la partición de calibración; probar consultas sin coincidencias y aislamiento de las etiquetas de evaluación.
-- [ ] 4.3 Implementar la ordenación común: primero fecha editorial conocida más reciente, después diversidad textual y finalmente artículos sin fecha; probar empates, fechas imprecisas y diversidad sin usar etiquetas gold.
-- [ ] 4.4 Documentar parámetros, criterios de selección y limitaciones de la ordenación; verificar que las listas previa y posterior se guardan por consulta.
+- [x] 4.1 Implementar adaptadores por modelo y ejecución secuencial sobre los fragmentos comunes; probar prefijos, agregación por artículo y registro de versión, precisión y errores.
+- [x] 4.2 Implementar búsqueda coseno y calibración de candidatos y abstención usando solo la partición de calibración; probar consultas sin coincidencias y aislamiento de las etiquetas de evaluación.
+- [x] 4.3 Implementar la ordenación común: primero fecha editorial conocida más reciente, después diversidad textual y finalmente artículos sin fecha; probar empates, fechas imprecisas y diversidad sin usar etiquetas gold.
+- [x] 4.4 Documentar parámetros, criterios de selección y limitaciones de la ordenación; verificar que las listas previa y posterior se guardan por consulta.
 
 ## 5. Evaluación y resultados
 
-- [ ] 5.1 Calcular Recall@5, Recall@10, MRR y nDCG@10 con denominadores y cobertura separada para juicios `human_reviewed`, `ai_reviewed` y `unreviewed`; validar con ejemplos de rankings conocidos y juicios incompletos.
-- [ ] 5.2 Evaluar abstención, recuperación y posición del artículo relevante más reciente, cobertura de enfoques y fuentes, y fechas desconocidas; identificar como resultado de IA la abstención sobre una consulta clasificada por IA como sin respuesta, y probar ausencia de resultados y pérdida del artículo reciente.
-- [ ] 5.3 Medir carga, indexación, latencia, memoria y configuración por modelo; comprobar que las mediciones y fallos se distinguen de datos publicados.
-- [ ] 5.4 Generar un informe reproducible por modelo y consulta, con particiones, versiones, método y procedencia de revisión, limitaciones y resultados parciales explícitos; identificar los juicios de IA como tales y no como gold humano, y verificar su correspondencia con los datos de ejecución.
-- [ ] 5.5 Documentar la ejecución y lectura de métricas; comprobar los comandos documentados con una ejecución pequeña de prueba.
+- [x] 5.1 Calcular Recall@5, Recall@10, MRR y nDCG@10 con denominadores y cobertura separada para juicios `human_reviewed`, `ai_reviewed` y `unreviewed`; validar con ejemplos de rankings conocidos y juicios incompletos.
+- [x] 5.2 Evaluar abstención, recuperación y posición del artículo relevante más reciente, cobertura de enfoques y fuentes, y fechas desconocidas; identificar como resultado de IA la abstención sobre una consulta clasificada por IA como sin respuesta, y probar ausencia de resultados y pérdida del artículo reciente.
+- [x] 5.3 Medir carga, indexación, latencia, memoria y configuración por modelo; comprobar que las mediciones y fallos se distinguen de datos publicados.
+- [x] 5.4 Generar un informe reproducible por modelo y consulta, con particiones, versiones, método y procedencia de revisión, limitaciones y resultados parciales explícitos; identificar los juicios de IA como tales y no como gold humano, y verificar su correspondencia con los datos de ejecución.
+- [x] 5.5 Documentar la ejecución y lectura de métricas; comprobar los comandos documentados con una ejecución pequeña de prueba.
 
 ## 6. Validación integral
 
-- [ ] 6.1 Ejecutar las pruebas relevantes de corpus, anotaciones, recuperación, ordenación y métricas; verificar que cubren los escenarios de la especificación.
-- [ ] 6.2 Ejecutar el benchmark sobre la instantánea revisada y los candidatos disponibles; comprobar que el informe identifica modelos fallidos y no declara completa una comparación parcial.
+- [x] 6.1 Ejecutar las pruebas relevantes de corpus, anotaciones, recuperación, ordenación y métricas; verificar que cubren los escenarios de la especificación.
+- [x] 6.2 Ejecutar el benchmark sobre la instantánea revisada y los candidatos disponibles; comprobar que el informe identifica modelos fallidos y no declara completa una comparación parcial.
