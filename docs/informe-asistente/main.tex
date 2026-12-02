@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.1}
+
+\title{Egia: diseño, evaluación y responsabilidad de un asistente de noticias con RAG}
+\author{Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias}
+\date{\today}
+
+\begin{document}
+
+% Portada e índice sin numeración (el contenido debe ocupar 5 páginas como máximo)
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+    \centering
+    \vspace*{4cm}
+    {\LARGE\bfseries Egia: diseño, evaluación y responsabilidad de un asistente de noticias con RAG \par}
+    \vspace{1.5cm}
+    {\large Informe técnico del proyecto \par}
+    \vspace{2cm}
+    {\normalsize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias \par}
+    \vfill
+    {\normalsize \today \par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% Inicio del contenido numerado desde 1 (máximo 5 hojas / páginas de contenido)
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+\section{El problema y análisis de decisiones}
+% TODO: Concretar el perfil de la organización cliente y las restricciones exactas de hardware local disponibles.
+% TODO: Especificar los modelos locales concretos (generador, embeddings y LLM juez) una vez poblados docs/models/, rag/ y evaluation/judge/.
+% TODO: Detallar el punto de integración de Docling y la configuración definitiva de mapeos e índices en storage/elastic/.
+
+El proyecto \textbf{Egia} permite a cualquier persona consultar noticias de prensa en lenguaje natural y obtener respuestas fiables con fuentes, verificar afirmaciones y clasificar el tipo de noticia. Hoy este seguimiento es lento y manual: exige revisar varios medios digitales y contrastar versiones a mano. Por confidencialidad, todo el flujo ---Firecrawl autoalojado, \emph{pipeline} diario (Prefect, Kafka, Polars y PostgreSQL), Elasticsearch y modelos de IA--- opera en local exigiendo citas verificables.
+
+Se trata de un problema de procesamiento del lenguaje natural (PLN) que acopla cuatro tareas: comprensión de la pregunta, recuperación léxica y semántica en español (y gallego), generación condicionada con fuentes y clasificación del tipo de noticia ---hoy por reglas sobre siete categorías en \texttt{media\_registry.py}--- junto al \emph{fact-checking}.
+
+Estas técnicas unifican fuentes dispares y agilizan la comparación entre medios, pero presentan riesgos de alucinación o cita errónea, sensibilidad ante ambigüedad, ironía o desinformación, y menor capacidad en modelos locales pequeños. Son factibles para búsqueda informativa, resumen comparativo con fuente y preclasificación temática; no es fiable delegar veredictos definitivos sobre sátira, hechos sin cobertura o última hora aún no indexada, donde debe abstenerse.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Alternativas técnicas descartadas en el diseño de Egia.}
+    \label{tab:decisiones}
+    \begin{tabularx}{\textwidth}{@{} l l X @{}}
+        \toprule
+        \textbf{Decisión} & \textbf{Alternativa descartada} & \textbf{Motivo del descarte} \\
+        \midrule
+        Arquitectura RAG & LLM sin recuperación & Alucina, carece de actualidad y no cita fuentes. \\
+        Búsqueda híbrida (ES) & Solo palabras clave & Falla ante paráfrasis y sinonimia en consultas. \\
+        Modelos locales & API de LLM externo & Expone consultas y datos internos a terceros. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Diseño del asistente y explicabilidad}
+% TODO: Detallar la arquitectura del sistema RAG, el flujo de recuperación/generación y los mecanismos de explicabilidad y citas.
+
+\section{Evaluación del sistema}
+% TODO: Presentar la metodología, métricas, conjuntos de prueba y resultados cuantitativos y cualitativos del asistente.
+
+\section{Riesgos, privacidad, aspectos legales y seguridad}
+% TODO: Analizar los riesgos operativos, protección de datos, marco legal aplicable y controles de seguridad.
+
+\section{Sesgos e IA responsable}
+% TODO: Evaluar posibles sesgos en fuentes y modelos, junto con medidas de mitigación y uso responsable de la IA.
+
+\end{document}
