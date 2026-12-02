@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any
@@ -206,7 +207,7 @@ def persist_articles_postgres_task(
 def index_embeddings_elasticsearch_task(
     *,
     parquet_path: Path = DEFAULT_PROCESSED_DIR / DEFAULT_PARQUET_FILENAME,
-    index_name: str = "noticias_periodicos",
+    index_name: str | None = None,
     skip_existing: bool = True,
 ) -> dict[str, Any]:
     """Embed new articles via vLLM and bulk-index into Elasticsearch."""
@@ -317,6 +318,59 @@ def daily_news_ingest_and_clean_flow(
     }
 
 
+def bootstrap_existing_corpus(
+    *,
+    parquet_path: Path = DEFAULT_PROCESSED_DIR / DEFAULT_PARQUET_FILENAME,
+    summary_path: Path = DEFAULT_PROCESSED_DIR / DEFAULT_SUMMARY_FILENAME,
+    include_seed_data: bool = True,
+    persist_to_postgres: bool = True,
+    index_to_elasticsearch: bool = True,
+) -> dict[str, Any]:
+    """Idempotently sync already-processed articles to PostgreSQL and Elasticsearch at startup."""
+    log = logging.getLogger("egia.bootstrap")
+    result: dict[str, Any] = {}
+
+    if not parquet_path.exists():
+        log.info("Parquet dataset not found at %s; building from cleaned Markdown...", parquet_path)
+        result["polars"] = run_polars_pipeline(
+            cleaned_dir=DEFAULT_CLEANED_DIR,
+            seed_data_dir=DEFAULT_SEED_DATA_DIR,
+            include_seed_data=include_seed_data,
+            output_dir=parquet_path.parent,
+        )
+
+    if not parquet_path.exists():
+        log.warning("Skipping initial bootstrap: no Parquet file available at %s", parquet_path)
+        return result
+
+    if persist_to_postgres:
+        try:
+            pg_res = sync_parquet_to_postgres(
+                parquet_path=parquet_path,
+                summary_path=summary_path if summary_path.exists() else None,
+                init_schema=True,
+            )
+            result["postgres"] = pg_res
+            log.info("Bootstrap PostgreSQL sync complete: %s", pg_res)
+        except Exception as exc:
+            log.exception("Bootstrap PostgreSQL sync failed (schedule will still start): %s", exc)
+            result["postgres_error"] = str(exc)
+
+    if index_to_elasticsearch:
+        try:
+            es_res = sync_parquet_to_elasticsearch(
+                parquet_path=parquet_path,
+                skip_existing=True,
+            )
+            result["elasticsearch"] = es_res
+            log.info("Bootstrap Elasticsearch sync complete: %s", es_res)
+        except Exception as exc:
+            log.exception("Bootstrap Elasticsearch sync failed (schedule will still start): %s", exc)
+            result["elasticsearch_error"] = str(exc)
+
+    return result
+
+
 def serve_daily_schedule() -> None:
     """Register and serve the 10:00 and 17:00 Europe/Madrid Prefect schedule."""
     daily_news_ingest_and_clean_flow.serve(
@@ -330,6 +384,7 @@ def serve_daily_schedule() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
     parser = argparse.ArgumentParser(description="egIA Prefect news & cleaning pipeline.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--run-now", action="store_true", help="Run the flow once immediately.")
@@ -337,6 +392,11 @@ def main(argv: list[str] | None = None) -> int:
         "--serve",
         action="store_true",
         help="Serve the Prefect deployment scheduled at 10:00 and 17:00 Europe/Madrid.",
+    )
+    parser.add_argument(
+        "--bootstrap",
+        action="store_true",
+        help="With --serve, sync existing Parquet/cleaned articles to Postgres & ES before waiting for cron.",
     )
     parser.add_argument("--media", nargs="+", help="Optional media keys filter for --run-now.")
     parser.add_argument("--limit-per-media", type=int, default=None)
@@ -356,6 +416,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.serve:
+        if args.bootstrap:
+            bootstrap_existing_corpus(
+                include_seed_data=not args.no_seed,
+                persist_to_postgres=not args.skip_postgres,
+                index_to_elasticsearch=not args.skip_elasticsearch,
+            )
         serve_daily_schedule()
         return 0
 

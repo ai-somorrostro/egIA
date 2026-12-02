@@ -12,5 +12,6 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY ingest /app/ingest
 COPY pipeline /app/pipeline
+COPY rag /app/rag
 COPY storage /app/storage
 COPY data/url.txt /app/data/url.txt
