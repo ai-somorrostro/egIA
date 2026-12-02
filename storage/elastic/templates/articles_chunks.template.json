@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "description": "Index template para egia-articles-chunks. Aplicar antes de indexar. Ajustar dims del dense_vector al modelo real.",
+    "status": "draft"
+  },
+  "index_patterns": [
+    "egia-articles-chunks*"
+  ],
+  "template": {
+    "settings": {
+      "index.number_of_shards": 3,
+      "index.number_of_replicas": 1,
+      "index.refresh_interval": "30s",
+      "index.lifecycle.name": "egia-articles-chunks-policy",
+      "analysis": {
+        "analyzer": {
+          "spanish_html": {
+            "type": "spanish"
+          }
+        }
+      }
+    },
+    "mappings": {
+      "_meta": {
+        "description": "Mapping base para chunks de artículos egIA indexados en Elasticsearch. Los embeddings/indexado se implementarán en el futuro; ajustar dims al modelo real antes de crear el índice.",
+        "cluster": "egia",
+        "elasticsearch_version": "9.5.5",
+        "status": "draft",
+        "TODO": "Confirmar EMBEDDING_DIMS y EMBEDDING_MODEL_VERSION cuando se defina el modelo local en clusteregia."
+      },
+      "properties": {
+        "article_id": { "type": "keyword" },
+        "chunk_id": { "type": "keyword" },
+        "chunk_index": { "type": "integer" },
+        "media": { "type": "keyword" },
+        "topic": { "type": "keyword" },
+        "section": { "type": "keyword" },
+        "title": {
+          "type": "text",
+          "analyzer": "spanish",
+          "fields": {
+            "raw": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "url": { "type": "keyword", "ignore_above": 2048 },
+        "published_at": { "type": "date", "format": "strict_date_optional_time||epoch_millis" },
+        "source_path": { "type": "keyword", "ignore_above": 1024 },
+        "chunk_text": { "type": "text", "analyzer": "spanish" },
+        "word_count": { "type": "integer" },
+        "char_count": { "type": "integer" },
+        "embedding_model": { "type": "keyword" },
+        "embedding_version": { "type": "keyword" },
+        "indexed_at": { "type": "date" },
+        "embedding": {
+          "type": "dense_vector",
+          "dims": 768,
+          "index": true,
+          "similarity": "cosine",
+          "index_options": {
+            "type": "hnsw",
+            "m": 16,
+            "ef_construction": 100
+          }
+        }
+      }
+    }
+  },
+  "priority": 500,
+  "version": 1
+}

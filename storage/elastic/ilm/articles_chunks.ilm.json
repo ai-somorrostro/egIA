@@ -1,0 +1,30 @@
+{
+  "policy": {
+    "_meta": {
+      "description": "ILM exclusivo para el índice de chunks/embeddings egIA (egia-articles-chunks*). Retención indefinida: no hay fase delete. Otros índices deben usar políticas de retención propias.",
+      "status": "draft"
+    },
+    "phases": {
+      "hot": {
+        "min_age": "0ms",
+        "actions": {
+          "set_priority": {
+            "priority": 100
+          }
+        }
+      },
+      "warm": {
+        "min_age": "90d",
+        "actions": {
+          "set_priority": {
+            "priority": 50
+          },
+          "forcemerge": {
+            "max_num_segments": 1
+          },
+          "readonly": {}
+        }
+      }
+    }
+  }
+}

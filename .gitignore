@@ -12,3 +12,10 @@ __pycache__/
 /evaluation/results/*
 !/evaluation/results/.gitkeep
 !/evaluation/results/20261202T075900Z/
+.venv/
+__pycache__/
+*.py[cod]
+ingest/files/*
+!ingest/files/.gitkeep
+ingest/logs/*
+!ingest/logs/.gitkeep
