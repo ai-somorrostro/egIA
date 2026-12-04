@@ -5,7 +5,7 @@ x-firecrawl-env: &firecrawl-env
   REDIS_RATE_LIMIT_URL: ${REDIS_RATE_LIMIT_URL:-${REDIS_URL:-redis://redis:6379}}
   PLAYWRIGHT_MICROSERVICE_URL: ${PLAYWRIGHT_MICROSERVICE_URL:-http://playwright-service:3000/scrape}
   POSTGRES_USER: ${POSTGRES_USER:-postgres}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
   POSTGRES_DB: ${POSTGRES_DB:-postgres}
   POSTGRES_HOST: ${POSTGRES_HOST:-nuq-postgres}
   POSTGRES_PORT: ${POSTGRES_PORT:-5432}
@@ -14,6 +14,13 @@ x-firecrawl-env: &firecrawl-env
   MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-5}
   BROWSER_POOL_SIZE: ${BROWSER_POOL_SIZE:-5}
   LOGGING_LEVEL: ${LOGGING_LEVEL:-INFO}
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
 
 services:
   playwright-service:
@@ -30,12 +37,7 @@ services:
     cpus: 2.0
     mem_limit: 4G
     memswap_limit: 4G
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-        compress: "true"
+    logging: *default-logging
     tmpfs:
       - /tmp/.cache:noexec,nosuid,size=1g
 
@@ -49,7 +51,6 @@ services:
       <<: *firecrawl-env
       HOST: "0.0.0.0"
       PORT: ${INTERNAL_PORT:-3002}
-      WORKER_PORT: ${WORKER_PORT:-3005}
       NUQ_RABBITMQ_URL: amqp://rabbitmq:5672
       HARNESS_STARTUP_TIMEOUT_MS: ${HARNESS_STARTUP_TIMEOUT_MS:-60000}
       ENV: local
@@ -63,36 +64,24 @@ services:
       nuq-postgres:
         condition: service_healthy
     ports:
-      - "${FIRECRAWL_PORT:-3002}:${INTERNAL_PORT:-3002}"
+      - "${BIND_HOST:-127.0.0.1}:${FIRECRAWL_PORT:-3002}:${INTERNAL_PORT:-3002}"
     command: node dist/src/harness.js --start-docker
     networks:
       - backend
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     cpus: 4.0
     mem_limit: 8G
     memswap_limit: 8G
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-        compress: "true"
+    logging: *default-logging
 
   redis:
     image: redis:alpine
     networks:
       - backend
     command: redis-server --bind 0.0.0.0
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "5m"
-        max-file: "2"
-        compress: "true"
+    logging: *default-logging
 
   rabbitmq:
-    image: rabbitmq:3-management
+    image: rabbitmq:3-alpine
     networks:
       - backend
     command: rabbitmq-server
@@ -102,18 +91,13 @@ services:
       timeout: 5s
       retries: 3
       start_period: 5s
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "5m"
-        max-file: "2"
-        compress: "true"
+    logging: *default-logging
 
   nuq-postgres:
     image: ghcr.io/firecrawl/nuq-postgres:latest
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
     healthcheck:
       test:
@@ -127,12 +111,7 @@ services:
       start_period: 5s
     networks:
       - backend
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-        compress: "true"
+    logging: *default-logging
 
   kafka:
     image: apache/kafka:3.9.0
@@ -151,7 +130,7 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
     ports:
-      - "${KAFKA_PORT:-9092}:9092"
+      - "${BIND_HOST:-127.0.0.1}:${KAFKA_PORT:-9092}:9092"
     volumes:
       - kafka-data:/tmp/kraft-combined-logs
     healthcheck:
@@ -166,6 +145,7 @@ services:
       start_period: 15s
     networks:
       - backend
+    logging: *default-logging
 
   prefect-server:
     image: prefecthq/prefect:3-latest
@@ -173,7 +153,7 @@ services:
     environment:
       PREFECT_UI_API_URL: http://localhost:${PREFECT_PORT:-4200}/api
     ports:
-      - "${PREFECT_PORT:-4200}:4200"
+      - "${BIND_HOST:-127.0.0.1}:${PREFECT_PORT:-4200}:4200"
     volumes:
       - prefect-data:/root/.prefect
     healthcheck:
@@ -190,6 +170,7 @@ services:
       start_period: 15s
     networks:
       - backend
+    logging: *default-logging
 
   pipeline-consumer:
     build:
@@ -210,6 +191,7 @@ services:
     restart: unless-stopped
     networks:
       - backend
+    logging: *default-logging
 
   pipeline-scheduler:
     build:
@@ -222,11 +204,11 @@ services:
       KAFKA_RAW_TOPIC: ${KAFKA_RAW_TOPIC:-raw.articles}
       KAFKA_CLEANED_TOPIC: ${KAFKA_CLEANED_TOPIC:-cleaned.articles}
       PREFECT_API_URL: http://prefect-server:4200/api
-      EGIA_POSTGRES_HOST: ${EGIA_POSTGRES_HOST:-192.168.136.210}
+      EGIA_POSTGRES_HOST: ${EGIA_POSTGRES_HOST:?Set EGIA_POSTGRES_HOST in .env}
       EGIA_POSTGRES_PORT: ${EGIA_POSTGRES_PORT:-5432}
       EGIA_POSTGRES_DB: ${EGIA_POSTGRES_DB:-egia}
       EGIA_POSTGRES_USER: ${EGIA_POSTGRES_USER:-egia}
-      EGIA_POSTGRES_PASSWORD: ${EGIA_POSTGRES_PASSWORD:-egia_secret}
+      EGIA_POSTGRES_PASSWORD: ${EGIA_POSTGRES_PASSWORD:?Set EGIA_POSTGRES_PASSWORD in .env}
       VLLM_BASE_URL: ${VLLM_BASE_URL:-http://vllm:8000/v1}
       VLLM_API_KEY: ${VLLM_API_KEY:-}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
@@ -234,9 +216,9 @@ services:
       EMBEDDING_DIMS: ${EMBEDDING_DIMS:-1024}
       EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
       EMBEDDING_INPUT_FORMAT: ${EMBEDDING_INPUT_FORMAT:-prefix}
-      ES_NODE_1_HOST: ${ES_NODE_1_HOST:-192.168.136.167}
-      ES_NODE_2_HOST: ${ES_NODE_2_HOST:-192.168.136.175}
-      ES_NODE_3_HOST: ${ES_NODE_3_HOST:-192.168.136.209}
+      ES_NODE_1_HOST: ${ES_NODE_1_HOST:-}
+      ES_NODE_2_HOST: ${ES_NODE_2_HOST:-}
+      ES_NODE_3_HOST: ${ES_NODE_3_HOST:-}
       ES_HTTP_PORT: ${ES_HTTP_PORT:-9200}
       ES_SCHEME: ${ES_SCHEME:-https}
       ES_USERNAME: ${ES_USERNAME:-}
@@ -249,8 +231,6 @@ services:
       TZ: Europe/Madrid
     volumes:
       - .:/app
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
       firecrawl-api:
         condition: service_started
@@ -263,6 +243,7 @@ services:
     restart: unless-stopped
     networks:
       - backend
+    logging: *default-logging
 
   vllm:
     image: vllm/vllm-openai:latest
@@ -285,7 +266,7 @@ services:
     environment:
       HF_TOKEN: ${HF_TOKEN:-}
     ports:
-      - "${VLLM_PORT:-8000}:8000"
+      - "${BIND_HOST:-127.0.0.1}:${VLLM_PORT:-8000}:8000"
     volumes:
       - huggingface-cache:/root/.cache/huggingface
     healthcheck:
@@ -311,6 +292,7 @@ services:
     restart: unless-stopped
     networks:
       - backend
+    logging: *default-logging
 
 volumes:
   kafka-data:

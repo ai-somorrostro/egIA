@@ -31,13 +31,9 @@ logger = logging.getLogger("egia.elastic.sync")
 
 @dataclass(frozen=True, slots=True)
 class ElasticConfig:
-    """Connection and index settings for the 3-node ``egia`` Elasticsearch cluster."""
+    """Connection and index settings for the ``egia`` Elasticsearch cluster."""
 
-    hosts: tuple[str, ...] = (
-        "https://192.168.136.167:9200",
-        "https://192.168.136.175:9200",
-        "https://192.168.136.209:9200",
-    )
+    hosts: tuple[str, ...] = ("https://localhost:9200",)
     index_name: str = DEFAULT_INDEX_NAME
     username: str | None = None
     password: str | None = None
@@ -60,11 +56,15 @@ class ElasticConfig:
             )
         else:
             node_ips = [
-                os.getenv("ES_NODE_1_HOST") or "192.168.136.167",
-                os.getenv("ES_NODE_2_HOST") or "192.168.136.175",
-                os.getenv("ES_NODE_3_HOST") or "192.168.136.209",
-            ]
-            hosts = tuple(f"{scheme}://{ip.strip()}:{port}" for ip in node_ips if ip.strip())
+                ip.strip()
+                for ip in (
+                    os.getenv("ES_NODE_1_HOST") or "",
+                    os.getenv("ES_NODE_2_HOST") or "",
+                    os.getenv("ES_NODE_3_HOST") or "",
+                )
+                if ip.strip()
+            ] or ["localhost"]
+            hosts = tuple(f"{scheme}://{ip}:{port}" for ip in node_ips)
 
         verify_raw = os.getenv("ES_VERIFY_TLS", "true").strip().lower()
         verify_tls = verify_raw not in {"0", "false", "no"}
