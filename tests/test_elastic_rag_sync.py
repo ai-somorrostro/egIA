@@ -180,9 +180,9 @@ class ElasticSyncTests(unittest.TestCase):
         with patch.dict(
             "os.environ",
             {
-                "ES_NODE_1_HOST": "192.168.136.167",
-                "ES_NODE_2_HOST": "192.168.136.175",
-                "ES_NODE_3_HOST": "192.168.136.209",
+                "ES_NODE_1_HOST": "192.0.2.10",
+                "ES_NODE_2_HOST": "192.0.2.11",
+                "ES_NODE_3_HOST": "192.0.2.12",
                 "ES_HTTP_PORT": "9200",
                 "ES_SCHEME": "https",
                 "ES_INDEX_ARTICLES": "egia-articles-chunks",
@@ -193,9 +193,9 @@ class ElasticSyncTests(unittest.TestCase):
         self.assertEqual(
             cfg.hosts,
             (
-                "https://192.168.136.167:9200",
-                "https://192.168.136.175:9200",
-                "https://192.168.136.209:9200",
+                "https://192.0.2.10:9200",
+                "https://192.0.2.11:9200",
+                "https://192.0.2.12:9200",
             ),
         )
         self.assertEqual(cfg.index_name, "egia-articles-chunks")
@@ -296,7 +296,7 @@ class ElasticSyncTests(unittest.TestCase):
         self.assertEqual(status["chunk_doc_count"], 42)
 
     def test_build_es_client_uses_ssl_assert_fingerprint_exclusively(self) -> None:
-        fp = "8802A6264FB5C849F64031FCD595533208B70D1ADAEDF42D142AE4EEDDA763C8"
+        fp = "0" * 64
         with patch.dict(
             "os.environ",
             {

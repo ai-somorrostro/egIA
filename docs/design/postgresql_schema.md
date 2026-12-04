@@ -5,7 +5,7 @@ Almacenamiento relacional persistente para los artículos ya normalizados, filtr
 ## 1. Infraestructura Docker
 
 - **Imagen propia**: [`docker/postgres/Dockerfile`](../../docker/postgres/Dockerfile) construye `egia-postgres:16` a partir de `postgres:16-alpine` con los scripts de inicialización integrados (`01_schema.sql` y `02_seed_catalogs.sql`).
-- **Despliegue en nodo `kibana` (`192.168.136.210`)**: [`docker/postgres/docker-compose.yml`](../../docker/postgres/docker-compose.yml) ejecuta `egia-postgres` con `network_mode: host`, puerto `5432` (configurable vía `EGIA_POSTGRES_PORT`) y volumen persistente `egia-postgres-data:/var/lib/postgresql/data` (separado de `nuq-postgres`, que permanece en el nodo GPU exclusivamente para la cola interna de Firecrawl).
+- **Despliegue en nodo `kibana` (`<KIBANA_HOST>`)**: [`docker/postgres/docker-compose.yml`](../../docker/postgres/docker-compose.yml) ejecuta `egia-postgres` con `network_mode: host`, puerto `5432` (configurable vía `EGIA_POSTGRES_PORT`) y volumen persistente `egia-postgres-data:/var/lib/postgresql/data` (separado de `nuq-postgres`, que permanece en el nodo GPU exclusivamente para la cola interna de Firecrawl).
 - **Inicialización automática**: incluye en `/docker-entrypoint-initdb.d/`:
   - [`01_schema.sql`](../../storage/postgres/init/01_schema.sql): extensión `pg_trgm`, tablas, claves, restricciones, columna generada `search_vector`, trigger `set_updated_at` e índices.
   - [`02_seed_catalogs.sql`](../../storage/postgres/init/02_seed_catalogs.sql): catálogos iniciales de los 14 medios y 7 temáticas.

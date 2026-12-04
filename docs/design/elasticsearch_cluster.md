@@ -5,19 +5,19 @@
 - **Estado**: plantilla/documentación inicial en repo. **No aplica cambios remotos**.
 - **Cluster**: `egia` (Elasticsearch **9.5.5**).
 - **Nodos ES**: `node-1`, `node-2`, `node-3` (ya configurados, según indicación del equipo).
-- **Kibana**: host `kibana` (`192.168.136.210`).
-- **Generación de embeddings/indexado futuro**: `clusteregia` (`192.168.136.227`).
+- **Kibana**: host `kibana` (`<KIBANA_HOST>`).
+- **Generación de embeddings/indexado futuro**: `clusteregia` (`<CLUSTEREGIA_HOST>`).
 - **Puerto HTTP API**: `9200` (confirmado). `9300` se reserva para transporte interno entre nodos ES.
 
 ## Topología
 
 | Rol | Host SSH | IP | Usuario | Puerto | Notas |
 | --- | --- | --- | --- | --- | --- |
-| Kibana / Postgres egIA | `kibana` | `192.168.136.210` | `g1` | 5601 Kibana (típico), 5432 Postgres | Postgres egIA ya desplegado aquí. |
-| Elasticsearch | `node1` | `192.168.136.167` | `g1` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
-| Elasticsearch | `node2` | `192.168.136.175` | `g1` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
-| Elasticsearch | `node3` | `192.168.136.209` | `g1` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
-| Embeddings/chunking (futuro) | `clusteregia` | `192.168.136.227` | `g1` | N/A | Los MD limpios están aquí; tokenización/chunking y generación de embeddings se ejecutarán aquí. |
+| Kibana / Postgres egIA | `kibana` | `<KIBANA_HOST>` | `<SSH_USER>` | 5601 Kibana (típico), 5432 Postgres | Postgres egIA ya desplegado aquí. |
+| Elasticsearch | `node1` | `<ES_NODE_1_HOST>` | `<SSH_USER>` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
+| Elasticsearch | `node2` | `<ES_NODE_2_HOST>` | `<SSH_USER>` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
+| Elasticsearch | `node3` | `<ES_NODE_3_HOST>` | `<SSH_USER>` | 9200 HTTP, 9300 transporte | Nodo del cluster `egia`. |
+| Embeddings/chunking (futuro) | `clusteregia` | `<CLUSTEREGIA_HOST>` | `<SSH_USER>` | N/A | Los MD limpios están aquí; tokenización/chunking y generación de embeddings se ejecutarán aquí. |
 
 ## SSH config (referencia local)
 
@@ -25,24 +25,24 @@ Añadir en `~/.ssh/config` del equipo que opere el clúster (no commitear claves
 
 ```sshconfig
 Host kibana
-  HostName 192.168.136.210
-  User g1
+  HostName <KIBANA_HOST>
+  User <SSH_USER>
 
 Host node3
-  HostName 192.168.136.209
-  User g1
+  HostName <ES_NODE_3_HOST>
+  User <SSH_USER>
 
 Host node2
-  HostName 192.168.136.175
-  User g1
+  HostName <ES_NODE_2_HOST>
+  User <SSH_USER>
 
 Host node1
-  HostName 192.168.136.167
-  User g1
+  HostName <ES_NODE_1_HOST>
+  User <SSH_USER>
 
 Host clusteregia
-  HostName 192.168.136.227
-  User g1
+  HostName <CLUSTEREGIA_HOST>
+  User <SSH_USER>
 ```
 
 ## Artefactos en este repositorio
@@ -77,19 +77,19 @@ Desde un equipo con acceso a la red de los nodos (ajusta esquema/auth/TLS):
 
 ```bash
 # Comprobar salud del clúster
-curl -k -u '<user>:<password>' 'https://192.168.136.167:9200/_cluster/health?pretty'
+curl -k -u '<user>:<password>' 'https://<ES_NODE_1_HOST>:9200/_cluster/health?pretty'
 
 # Ver nodos
-curl -k -u '<user>:<password>' 'https://192.168.136.167:9200/_cat/nodes?v'
+curl -k -u '<user>:<password>' 'https://<ES_NODE_1_HOST>:9200/_cat/nodes?v'
 
 # Ver configuración efectiva de un nodo
-curl -k -u '<user>:<password>' 'https://192.168.136.167:9200/_nodes/node-1/settings?pretty'
+curl -k -u '<user>:<password>' 'https://<ES_NODE_1_HOST>:9200/_nodes/node-1/settings?pretty'
 ```
 
 Si usas API key:
 
 ```bash
-curl -k -H 'Authorization: ApiKey <BASE64_API_KEY>' 'https://192.168.136.167:9200/_cluster/health?pretty'
+curl -k -H 'Authorization: ApiKey <BASE64_API_KEY>' 'https://<ES_NODE_1_HOST>:9200/_cluster/health?pretty'
 ```
 
 ### 2. Revisar configuración en cada nodo
@@ -132,8 +132,8 @@ Hazlo **nodo a nodo**, comprobando que el clúster vuelve a green/yellow estable
 ### 4. Verificar tras cambios
 
 ```bash
-curl -k -u '<user>:<password>' 'https://192.168.136.167:9200/_cluster/health?pretty'
-curl -k -u '<user>:<password>' 'https://192.168.136.167:9200/_cat/nodes?v&h=name,ip,node.role,master,heap.percent,ram.percent,cpu,load_1m,disk.used_percent'
+curl -k -u '<user>:<password>' 'https://<ES_NODE_1_HOST>:9200/_cluster/health?pretty'
+curl -k -u '<user>:<password>' 'https://<ES_NODE_1_HOST>:9200/_cat/nodes?v&h=name,ip,node.role,master,heap.percent,ram.percent,cpu,load_1m,disk.used_percent'
 ```
 
 Estado esperado: `status` `green` (o `yellow` si réplicas no asignables, investigar).
@@ -147,7 +147,7 @@ Antes de indexar, cuando se conozca el modelo local en clusteregia:
 3. Aplicar ILM (opcional pero recomendado):
 
 ```bash
-curl -k -u '<user>:<password>' -X PUT 'https://192.168.136.167:9200/_ilm/policy/egia-articles-chunks-policy' \
+curl -k -u '<user>:<password>' -X PUT 'https://<ES_NODE_1_HOST>:9200/_ilm/policy/egia-articles-chunks-policy' \
   -H 'Content-Type: application/json' \
   --data-binary @storage/elastic/ilm/articles_chunks.ilm.json
 ```
@@ -155,7 +155,7 @@ curl -k -u '<user>:<password>' -X PUT 'https://192.168.136.167:9200/_ilm/policy/
 4. Aplicar index template:
 
 ```bash
-curl -k -u '<user>:<password>' -X PUT 'https://192.168.136.167:9200/_index_template/egia-articles-chunks-template' \
+curl -k -u '<user>:<password>' -X PUT 'https://<ES_NODE_1_HOST>:9200/_index_template/egia-articles-chunks-template' \
   -H 'Content-Type: application/json' \
   --data-binary @storage/elastic/templates/articles_chunks.template.json
 ```
@@ -163,7 +163,7 @@ curl -k -u '<user>:<password>' -X PUT 'https://192.168.136.167:9200/_index_templ
 5. Crear índice inicial (si no se usa data stream/rollover automático):
 
 ```bash
-curl -k -u '<user>:<password>' -X PUT 'https://192.168.136.167:9200/egia-articles-chunks' \
+curl -k -u '<user>:<password>' -X PUT 'https://<ES_NODE_1_HOST>:9200/egia-articles-chunks' \
   -H 'Content-Type: application/json' \
   --data-binary @storage/elastic/mappings/articles_chunks.mapping.json
 ```

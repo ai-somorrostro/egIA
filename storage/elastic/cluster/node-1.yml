@@ -57,7 +57,7 @@ node.roles: [master, data, ingest, transform, remote_cluster_client]
 # By default Elasticsearch is only accessible on localhost. Set a different
 # address here to expose this node on the network:
 #
-network.host: 192.168.136.167
+network.host: <ES_NODE_1_IP>
 #
 # By default Elasticsearch listens for HTTP traffic on the first free port it
 # finds starting at 9200. Set a specific HTTP port here:
@@ -110,6 +110,6 @@ xpack.security.transport.ssl:
   keystore.path: certs/transport.p12
   truststore.path: certs/transport.p12
 # Discover existing nodes in the cluster
-discovery.seed_hosts: ["192.168.136.175:9300", "192.168.136.209:9300"]
+discovery.seed_hosts: ["<ES_NODE_2_IP>:9300", "<ES_NODE_3_IP>:9300"]
 
 #----------------------- END SECURITY AUTO CONFIGURATION -------------------------

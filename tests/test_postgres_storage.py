@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from pipeline.processing.polars_pipeline import records_to_dataframe, transform_articles_df
 from storage.postgres.db import (
@@ -137,6 +138,24 @@ class PostgresRelationalMappingTests(unittest.TestCase):
             batch["articles"][0][5],
             normalize_title("Ley de Vivienda aprobada en el Congreso!"),
         )
+
+
+class PostgresConfigTests(unittest.TestCase):
+    def test_from_env_has_no_hardcoded_secret_and_requires_password(self) -> None:
+        with patch.dict(
+            "os.environ",
+            {
+                "EGIA_POSTGRES_HOST": "",
+                "EGIA_POSTGRES_PASSWORD": "",
+                "EGIA_DATABASE_URL": "",
+            },
+            clear=False,
+        ):
+            cfg = PostgresConfig.from_env()
+        self.assertEqual(cfg.host, "localhost")
+        self.assertEqual(cfg.password, "")
+        with self.assertRaises(ValueError):
+            cfg.connect_kwargs()
 
 
 @unittest.skipUnless(

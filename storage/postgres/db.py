@@ -26,28 +26,32 @@ DEFAULT_SUMMARY_PATH = PROJECT_ROOT / "ingest" / "files" / "processed" / "polars
 class PostgresConfig:
     """Connection parameters for the egIA PostgreSQL database."""
 
-    host: str = "192.168.136.210"
+    host: str = "localhost"
     port: int = 5432
     dbname: str = "egia"
     user: str = "egia"
-    password: str = "egia_secret"
+    password: str = ""
     database_url: str | None = None
 
     @classmethod
     def from_env(cls) -> PostgresConfig:
         url = os.getenv("EGIA_DATABASE_URL") or None
         return cls(
-            host=os.getenv("EGIA_POSTGRES_HOST") or "192.168.136.210",
+            host=os.getenv("EGIA_POSTGRES_HOST") or "localhost",
             port=int(os.getenv("EGIA_POSTGRES_PORT") or "5432"),
             dbname=os.getenv("EGIA_POSTGRES_DB") or "egia",
             user=os.getenv("EGIA_POSTGRES_USER") or "egia",
-            password=os.getenv("EGIA_POSTGRES_PASSWORD") or "egia_secret",
+            password=os.getenv("EGIA_POSTGRES_PASSWORD") or "",
             database_url=url,
         )
 
     def connect_kwargs(self) -> dict[str, Any]:
         if self.database_url:
             return {"conninfo": self.database_url}
+        if not self.password:
+            raise ValueError(
+                "EGIA_POSTGRES_PASSWORD (or EGIA_DATABASE_URL) must be set in the environment."
+            )
         return {
             "host": self.host,
             "port": self.port,
