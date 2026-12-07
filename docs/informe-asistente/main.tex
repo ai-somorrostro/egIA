@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -11,7 +12,11 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 
-\linespread{1.1}
+\linespread{1.05}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.2em, topsep=0.25em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=0.2em, topsep=0.25em, parsep=0pt}
 
 \title{Egia: diseño, evaluación y responsabilidad de un asistente de noticias con RAG}
 \author{Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias}
@@ -43,42 +48,95 @@
 \pagenumbering{arabic}
 
 \section{El problema y análisis de decisiones}
-% TODO: Concretar el perfil de la organización cliente y las restricciones exactas de hardware local disponibles.
-% TODO: Especificar los modelos locales concretos (generador, embeddings y LLM juez) una vez poblados docs/models/, rag/ y evaluation/judge/.
-% TODO: Detallar el punto de integración de Docling y la configuración definitiva de mapeos e índices en storage/elastic/.
+% TODO: Concretar el perfil de la organización cliente y el LLM generador final una vez implementados agent/loop.py y api/.
 
-El proyecto \textbf{Egia} permite a cualquier persona consultar noticias de prensa en lenguaje natural y obtener respuestas fiables con fuentes, verificar afirmaciones y clasificar el tipo de noticia. Hoy este seguimiento es lento y manual: exige revisar varios medios digitales y contrastar versiones a mano. Por confidencialidad, todo el flujo ---Firecrawl autoalojado, \emph{pipeline} diario (Prefect, Kafka, Polars y PostgreSQL), Elasticsearch y modelos de IA--- opera en local exigiendo citas verificables.
+El proyecto \textbf{Egia} permite consultar noticias de prensa en lenguaje natural para obtener respuestas con fuentes trazables, apoyar el \emph{fact-checking} y clasificar artículos por temática. El seguimiento manual de múltiples cabeceras digitales resulta lento y propenso a omisiones al contrastar versiones. Por confidencialidad y control operativo, la ingesta, el almacenamiento y los modelos de IA se despliegan en infraestructura local, cubriendo 14 medios digitales españoles y gallegos en \texttt{media\_registry.py} y siete categorías temáticas (\emph{actualidad}, \emph{política nacional}, \emph{internacional}, \emph{economía}, \emph{sociedad}, \emph{ciencia y tecnología}, y \emph{opinión}). El entorno local de referencia documentado consta de un nodo con GPU \textbf{NVIDIA A800 de 40\,GiB} para inferencia, un nodo \texttt{kibana} (Kibana y PostgreSQL 16), tres nodos de Elasticsearch 9.5.5 (\texttt{node-1} a \texttt{node-3}) y el nodo \texttt{clusteregia} para procesamiento y generación de vectores.
 
-Se trata de un problema de procesamiento del lenguaje natural (PLN) que acopla cuatro tareas: comprensión de la pregunta, recuperación léxica y semántica en español (y gallego), generación condicionada con fuentes y clasificación del tipo de noticia ---hoy por reglas sobre siete categorías en \texttt{media\_registry.py}--- junto al \emph{fact-checking}.
-
-Estas técnicas unifican fuentes dispares y agilizan la comparación entre medios, pero presentan riesgos de alucinación o cita errónea, sensibilidad ante ambigüedad, ironía o desinformación, y menor capacidad en modelos locales pequeños. Son factibles para búsqueda informativa, resumen comparativo con fuente y preclasificación temática; no es fiable delegar veredictos definitivos sobre sátira, hechos sin cobertura o última hora aún no indexada, donde debe abstenerse.
+Desde el punto de vista técnico, Egia aborda un problema de procesamiento del lenguaje natural (PLN) que acopla cuatro tareas: comprensión de consultas en español (y gallego, como \texttt{g24}), recuperación híbrida (léxica y semántica), generación condicionada a evidencia con citas verificables y preclasificación temática junto a verificación factual. Estas técnicas permiten unificar fuentes dispares y acelerar la búsqueda comparativa, pero presentan límites claros: riesgo de alucinación si se genera sin contexto suficiente, sensibilidad ante ironía o titulares ambiguos y menor capacidad de razonamiento en modelos locales compactos. Por ello, es viable automatizar la búsqueda informativa y el resumen comparado con enlace a fuente, pero el sistema debe abstenerse ante sátira, hechos sin cobertura o noticias de última hora aún no indexadas.
 
 \begin{table}[htbp]
     \centering
-    \small
-    \caption{Alternativas técnicas descartadas en el diseño de Egia.}
+    \footnotesize
+    \caption{Decisiones técnicas adoptadas y alternativas descartadas en Egia.}
     \label{tab:decisiones}
     \begin{tabularx}{\textwidth}{@{} l l X @{}}
         \toprule
-        \textbf{Decisión} & \textbf{Alternativa descartada} & \textbf{Motivo del descarte} \\
+        \textbf{Decisión} & \textbf{Alternativa descartada} & \textbf{Motivo técnico y operativo} \\
         \midrule
-        Arquitectura RAG & LLM sin recuperación & Alucina, carece de actualidad y no cita fuentes. \\
-        Búsqueda híbrida (ES) & Solo palabras clave & Falla ante paráfrasis y sinonimia en consultas. \\
-        Modelos locales & API de LLM externo & Expone consultas y datos internos a terceros. \\
+        Arquitectura RAG & LLM sin recuperación & Alucina con facilidad, carece de actualidad y no aporta citas. \\
+        Búsqueda híbrida (ES 9.5.5) & Solo léxica o solo vectorial & Combina analizador \texttt{spanish} con \texttt{dense\_vector} HNSW ante paráfrasis y términos exactos. \\
+        Modelos locales (vLLM/\texttt{llama.cpp}) & API de LLM externo & Evita exponer consultas y datos internos a terceros en la nube. \\
+        Chunking jerárquico Markdown & Docling / corte fijo por tokens & Firecrawl ya entrega Markdown limpio; el corte por secciones evita romper párrafos. \\
+        Nemotron 3.5 8B a 1024\,dims & Harrier 27B o 4096\,dims sin recorte & Mejor equilibrio recall/latencia (0,019\,s/consulta) y menor índice HNSW en ES. \\
+        PostgreSQL + Elasticsearch & Base única para todo & Separa integridad relacional, deduplicación y \emph{fact-checks} de la búsqueda vectorial. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \section{Diseño del asistente y explicabilidad}
-% TODO: Detallar la arquitectura del sistema RAG, el flujo de recuperación/generación y los mecanismos de explicabilidad y citas.
+% TODO: Documentar la implementación definitiva del agente conversacional (agent/loop.py), herramientas (agent/tools/) y LLM generador cuando se desarrollen.
+
+La arquitectura de Egia separa el \emph{pipeline} de datos (ya implementado en \texttt{develop}) del bucle conversacional del asistente (en fase de diseño funcional, con \texttt{agent/loop.py}, \texttt{agent/tools/} y \texttt{api/} aún pendientes de código). El flujo completo consta de cinco capas justificadas por su desacoplamiento y trazabilidad:
+
+\begin{enumerate}
+    \item \textbf{Ingesta y \emph{streaming}:} Firecrawl autoalojado extrae el contenido de los 14 medios mediante un flujo de Prefect programado a las 10:00 y 17:00 (\texttt{Europe/Madrid}). Los artículos crudos se publican en Kafka (KRaft) sobre el \emph{topic} \texttt{raw.articles}.
+    \item \textbf{Limpieza, deduplicación y almacenamiento relacional:} Un consumidor Kafka depura ruido HTML/navegación (\texttt{clean\_markdown.py}) y publica en \texttt{cleaned.articles}. Polars (\texttt{polars\_pipeline.py}) normaliza metadatos y deduplica antes de persistir en PostgreSQL 16 (tablas \texttt{media\_sources}, \texttt{topics}, \texttt{articles}, \texttt{authors}, \texttt{tags} y \texttt{fact\_checks}, más índice \texttt{tsvector} y \texttt{pg\_trgm}).
+    \item \textbf{Segmentación jerárquica (\texttt{rag/chunking.py}):} El texto limpio se divide respetando cabeceras Markdown y límites de párrafo, con tope blando de 300 palabras (\(\approx 400\) tokens), solapamiento de 45 palabras (\(\approx 15\)\,\%) y fusión de colas inferiores a 20 palabras. Se diferencia \texttt{chunk\_text} (texto mostrable y BM25) de \texttt{embedding\_text}, que antepone título y sección para preservar contexto en el vector.
+    \item \textbf{Vectorización e indexación (\texttt{rag/embeddings.py}, \texttt{storage/elastic/sync.py}):} Los pasajes (\texttt{passage:}) y consultas (\texttt{query:}) se codifican con \texttt{nvidia/Nemotron-3.5-Embed-8B-BF16} en vLLM (\texttt{bfloat16}, pooling \texttt{MEAN}, límite 8192 tokens, \texttt{gpu-memory-utilization=0.5}), aplicando truncado Matryoshka a 1024 dimensiones y normalización L2. Elasticsearch 9.5.5 indexa cada fragmento con HNSW (\texttt{m=16}, \texttt{ef\_construction=100}, similitud \texttt{cosine}) y metadatos trazables (\texttt{article\_id}, \texttt{chunk\_id}, \texttt{chunk\_index}, \texttt{url}, \texttt{published\_at}, \texttt{source\_path}, \texttt{embedding\_model}).
+    \item \textbf{Flujo previsto del asistente y explicabilidad (\texttt{bases\_del\_proyecto.md}):} Ante una pregunta, el agente consultará primero la base local; si no halla cobertura, avisará (\emph{«Buscando en internet»}) y lanzará el \emph{scraper} bajo demanda antes de reintentar. Con la noticia localizada, consultará una API de \emph{fact-checking}, persistirá el resultado en \texttt{fact\_checks} y responderá citando URL, medio y fecha editorial verificada (\texttt{updated} o \texttt{published}, nunca la fecha de captura \texttt{created}). Si sigue sin haber evidencia, se abstendrá explícitamente pidiendo fuente al usuario y notificando al equipo técnico. Además, se prevé un informe diario con sección social (\emph{«burrada del día»}).
+\end{enumerate}
+
+Esta separación garantiza \textbf{explicabilidad por diseño}: cada fragmento recuperado conserva identificador único, ruta origen, fecha editorial y texto literal en \texttt{chunk\_text}, permitiendo auditar exactamente qué párrafo respalda una afirmación o por qué el sistema decide abstenerse.
 
 \section{Evaluación del sistema}
-% TODO: Presentar la metodología, métricas, conjuntos de prueba y resultados cuantitativos y cualitativos del asistente.
+% TODO: Incorporar la ejecución completa sobre las 15 consultas de judgments-ai.json y la evaluación end-to-end del generador RAG cuando estén disponibles.
+
+Al no estar aún implementado el generador conversacional, la evaluación actual mide de forma rigurosa la etapa de \textbf{recuperación semántica (embeddings)} y la fiabilidad de un \textbf{juez LLM local}. Para evitar sesgos y fugas de datos, el conjunto de referencia (\texttt{evaluation/dataset/}) parte de una instantánea inmutable verificada por SHA-256 con \textbf{103 artículos únicos} (tras excluir dos piezas de EITB que solo contenían vídeo), manteniendo separados los acontecimientos entre particiones de calibración (ajuste de umbral) y evaluación (medición).
+
+Se evaluaron cuatro candidatos locales en entornos Python/CUDA aislados sobre la A800 de 40\,GiB: \texttt{nomic-embed-text-v2-moe} (475\,M, 768\,dims, Transformers), \texttt{F2LLM-v2-8B} (4096\,dims, Transformers en \texttt{bfloat16}), \texttt{nvidia/Nemotron-3.5-Embed-8B-BF16} (8,38\,B, 4096\,dims, vLLM en \texttt{bfloat16}) y \texttt{harrier-oss-v1-27b-GGUF} Q6\_K (5376\,dims, \texttt{llama.cpp}). La Tabla~\ref{tab:eval} recoge los resultados verificados de la ejecución completa guardada (\texttt{20261202T075900Z}), realizada sobre 4 consultas históricas (2 de calibración y 2 de evaluación; 10 juicios \texttt{human\_reviewed} y 402 \texttt{ai\_reviewed}) agregando el coseno máximo por artículo.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Comparativa de embeddings en \texttt{20261202T075900Z} (partición \texttt{evaluation}, sin umbral aplicado).}
+    \label{tab:eval}
+    \begin{tabular}{@{} l r r r cc cc @{}}
+        \toprule
+        & & \textbf{Cons.} & \textbf{VRAM} & \multicolumn{2}{c}{\textbf{Human (1 cons.)}} & \multicolumn{2}{c}{\textbf{AI rev. (2 cons.)}} \\
+        \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+        \textbf{Modelo} & \textbf{Idx (s)} & \textbf{(ms)} & \textbf{(MiB)} & \textbf{R@5} & \textbf{nDCG@10} & \textbf{R@5} & \textbf{nDCG@10} \\
+        \midrule
+        Nomic v2 MoE & 7,24 & 58,7 & 2\,583 & 1,0000 & 0,8772 & 0,4000 & 0,6690 \\
+        F2LLM-v2-8B & 24,91 & 56,7 & 15\,859 & 1,0000 & 0,9197 & 0,9000 & 0,6882 \\
+        Nemotron 3.5 8B & 14,50 & 19,0 & 17\,683 & 1,0000 & 1,0000 & 1,0000 & 0,6934 \\
+        Harrier 27B Q6\_K & 121,15 & 76,5 & 34\,065 & 1,0000 & 0,9197 & 0,4000 & 0,6546 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Resultados clave y diagnóstico:} Sin umbral, \textbf{Nemotron 3.5 8B} obtuvo la mayor calidad (\texttt{Recall@5 = 1,0000} y \texttt{nDCG@10 = 1,0000} en evaluación humana; \texttt{Recall@5 = 1,0000}, \texttt{MRR = 0,6000} y \texttt{nDCG@10 = 0,6934} en revisión automática), siendo además el más rápido por consulta (19,0\,ms con vLLM) y ocupando menos de la mitad de VRAM que Harrier 27B (34\,065\,MiB). Sin embargo, al aplicar el umbral calibrado por micro-F1 sobre las 2 consultas de calibración (0,6974 en Nomic, 0,7757 en F2LLM, 0,7794 en Nemotron y 0,7373 en Harrier), Nomic solo retuvo \texttt{Recall@5 = 0,5000} en revisión humana (0,0000 en IA) y los otros tres cayeron a 0,0000 por abstención excesiva al calibrar con un conjunto diminuto.
+
+Para superar esta limitación, el repositorio ya amplió el banco a \textbf{15 consultas independientes} (5 de calibración y 10 de evaluación) y generó la matriz completa en \texttt{judgments-ai.json} (1\,545 pares evaluados con el juez local ciego \texttt{Qwen/Qwen3-8B-GGUF} Q6\_K: 55 relevantes y 1\,490 no relevantes, con extractos literales verificados frente al texto fuente). Quedan pendientes de versionar las métricas comparativas sobre esta matriz ampliada y la evaluación integral de respuestas del futuro agente RAG.
 
 \section{Riesgos, privacidad, aspectos legales y seguridad}
-% TODO: Analizar los riesgos operativos, protección de datos, marco legal aplicable y controles de seguridad.
+
+\begin{itemize}
+    \item \textbf{Privacidad y arquitectura local:} Todo el procesamiento actual (Firecrawl, Kafka, PostgreSQL, Elasticsearch y modelos) se ejecuta en infraestructura propia sin enviar artículos ni consultas a proveedores externos. No obstante, el diseño previsto en \texttt{bases\_del\_proyecto.md} contempla consultar una \textbf{API externa de \emph{fact-checking}}; si se integra un servicio de terceros, deberán minimizarse o anonimizarse las consultas enviadas para evitar fugas de información interna.
+    \item \textbf{Seguridad operativa:} En \texttt{docker-compose.yml}, los puertos publicados se enlazan por defecto a \texttt{127.0.0.1}, el servicio \texttt{playwright-service} corre con \texttt{no-new-privileges} y \texttt{cap\_drop: ALL}, y las credenciales residen exclusivamente en \texttt{.env} (excluido de Git). En Elasticsearch 9.5.5 se contempla TLS y autenticación por API key o usuario/contraseña. Como brecha detectada en pruebas (\texttt{evaluation/models/README.md}), el servidor \texttt{llama-server} carece de autenticación por clave y habilita CORS abierto por defecto, por lo que en producción debe restringirse a red interna o protegerse tras un \emph{proxy} autenticado.
+    \item \textbf{Aspectos legales y licencias:} Se verificaron las licencias de cada modelo candidato: Apache-2.0 en Nomic y F2LLM, MIT en Harrier, y \textbf{OpenMDW-1.1} en Nemotron 3.5 Embed 8B (que exige conservar avisos de atribución en caso de redistribución e incluye cláusula de terminación ante litigios de patentes). Respecto al \emph{scraping} de prensa y propiedad intelectual, los textos se ingieren únicamente para consulta interna y generación de respuestas breves con cita y enlace al medio original, evitando la republicación íntegra de artículos con derechos de autor o contenidos de acceso restringido.
+    \item \textbf{Riesgos del sistema:} Destacan cuatro riesgos técnicos observados: (1) \emph{falsos negativos y silencio excesivo} si el umbral de similitud se calibra con pocos ejemplos; (2) \emph{alucinación o atribución incorrecta} cuando se incorpore el LLM generador si no se fuerza la cita por fragmento; (3) \emph{brechas de cobertura} entre ejecuciones (10:00/17:00) o ante piezas puramente audiovisuales sin transcripción (como los recortes de vídeo excluidos en EITB); y (4) \emph{errores temporales} si se confunde la fecha de captura (\texttt{created}) con la de publicación o actualización editorial.
+\end{itemize}
 
 \section{Sesgos e IA responsable}
-% TODO: Evaluar posibles sesgos en fuentes y modelos, junto con medidas de mitigación y uso responsable de la IA.
+
+\textbf{Fuentes potenciales de sesgo:} El corpus actual se limita a 14 medios digitales españoles y gallegos y aplica un filtrado por reglas en \texttt{media\_registry.py} que excluye secciones no socioeconómicas o de entretenimiento (deportes, cultura, estilo de vida). Esto concentra la cobertura en prensa generalista y puede introducir sesgos editoriales propios de las cabeceras seleccionadas o infrarrepresentación de medios locales y lenguas cooficiales distintas del español y el gallego (ya presente en consultas bilingües como \texttt{acampada-26s-barrios-es-gl}). Adicionalmente, la futura sección diaria \emph{«burrada del día»} basada en cuentas concretas de redes sociales (\texttt{bases\_del\_proyecto.md}) supone un riesgo elevado de sesgo político o de selección si no se definen criterios explícitos y simétricos. Por último, la matriz \texttt{judgments-ai.json} emplea juicios automáticos de \texttt{Qwen3-8B} (\texttt{ai\_reviewed}), que no equivalen a un estándar \emph{gold} humano y pueden reflejar preferencias del propio modelo juez.
+
+\textbf{Medidas de IA responsable implantadas y previstas:}
+\begin{itemize}
+    \item \textbf{Trazabilidad y verificación literal:} Cada fragmento indexado mantiene su vínculo exacto al artículo original y en evaluación automática se exige que los extractos de evidencia coincidan literalmente con el texto fuente.
+    \item \textbf{Abstención explícita y escalado:} Ante ausencia de soporte en el índice o fallo de umbral, el diseño prioriza no responder inventando hechos, solicitando la fuente al usuario y registrando aviso para revisión técnica.
+    \item \textbf{Rigor experimental sin fuga de datos:} Separación estricta de acontecimientos entre calibración y evaluación, registro de procedencia por hash SHA-256 de instantáneas y prompts, y distinción explícita entre etiquetas humanas y revisiones por IA.
+    \item \textbf{Supervisión humana (Human-in-the-Loop):} Egia se concibe como herramienta de apoyo documental para periodistas o analistas, nunca como árbitro autónomo de veracidad; las decisiones críticas de verificación y el informe diario requieren validación humana previa.
+\end{itemize}
 
 \end{document}
