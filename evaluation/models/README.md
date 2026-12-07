@@ -1,5 +1,18 @@
 # Preparación de modelos de embeddings
 
+## Modelo seleccionado y limpieza local
+
+Nemotron es el modelo de embeddings seleccionado. Se han retirado de la caché
+local los pesos de Harrier, Nomic y F2LLM; las revisiones, instrucciones de
+preparación y resultados que siguen se conservan como referencia histórica.
+
+No se eliminan sus entornos compartidos: la fragmentación de Nemotron todavía
+usa el tokenizador de Nomic y su entorno `venvs/nomic`; síntesis reutiliza
+`venvs/f2llm`; el juez y síntesis reutilizan el servidor llama.cpp, las
+bibliotecas CUDA y las herramientas de compilación preparados para Harrier.
+También se conservan los archivos de configuración y tokenización de Nomic.
+Retirar estos recursos requiere antes migrar sus consumidores.
+
 ## Revisiones y procedencia
 
 Revisiones resueltas en Hugging Face el 30-11-2026. El script
@@ -34,14 +47,16 @@ El anfitrión dispone de Python 3.12.3, `uv` 0.13.10 y una NVIDIA A800 de 40
 GiB. Los pesos, entornos y cachés se guardan fuera del árbol git en
 `~/.cache/egia-embeddings/`. El script no usa credenciales (`token=False`).
 
-Desde la raíz del repositorio:
+Desde la raíz del repositorio, descargar o verificar solo el modelo seleccionado:
 
 ```bash
-uv run --no-project --with huggingface_hub python -m evaluation.models.download all
+uv run --no-project --with huggingface_hub python -m evaluation.models.download nemotron
 ```
 
-Para descargar un candidato por separado, sustituye `all` por `nomic`,
-`nemotron`, `f2llm` o `harrier`. Puede cambiarse el directorio con
+Los candidatos históricos siguen disponibles mediante `nomic`, `f2llm` o
+`harrier`, pero descargarlos de nuevo revierte la limpieza de sus pesos.
+No usar `all` en la operación habitual: vuelve a descargar todos los candidatos.
+Puede cambiarse el directorio con
 `--cache-dir /ruta/externa`. El comando falla explícitamente si falta un archivo
 o si no coincide el SHA-256. No añadas pesos, índices ni tokens al repositorio.
 
@@ -170,9 +185,22 @@ PATH="$CACHE/venvs/harrier-build/bin:$PATH" \
 
 ## Inferencia de humo
 
-Después de descargar y verificar los pesos con el comando anterior, ejecutar
-desde la raíz del repositorio. Cada prueba comprueba el formato de entrada y
-salida, dimensión y normalización según el candidato:
+En la instalación actual, ejecutar únicamente la prueba de Nemotron:
+
+```bash
+CACHE="$HOME/.cache/egia-embeddings"
+HF_HOME="$CACHE/huggingface" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  "$CACHE/venvs/nemotron-vllm/bin/python" -m evaluation.models.smoke_nemotron
+```
+
+Ejecutarla solo cuando haya capacidad GPU disponible; no detener procesos
+ajenos para liberar memoria. Las pruebas históricas de los otros candidatos
+requieren restaurar sus pesos antes de ejecutarlas.
+
+Para reproducir las pruebas históricas, restaurar explícitamente los pesos de
+cada candidato antes de ejecutar sus comandos desde la raíz del repositorio.
+Cada prueba comprueba el formato de entrada y salida, dimensión y
+normalización según el candidato:
 
 ```bash
 CACHE="$HOME/.cache/egia-embeddings"
