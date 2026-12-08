@@ -10,6 +10,7 @@ import socket
 import subprocess
 import tempfile
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -312,8 +313,24 @@ def review_provenance(snapshot_id: str) -> dict[str, str]:
     }
 
 
+@dataclass(frozen=True)
+class LocalServerProfile:
+    model_path: Path
+    server_path: Path
+    context_size: int
+
+    def __post_init__(self) -> None:
+        if (
+            isinstance(self.context_size, bool)
+            or not isinstance(self.context_size, int)
+            or self.context_size < 1
+        ):
+            raise ValueError("Local server context_size must be a positive integer")
+
+
 class LocalJudgeClient:
-    def __init__(self) -> None:
+    def __init__(self, *, profile: LocalServerProfile | None = None) -> None:
+        self.profile = profile or LocalServerProfile(MODEL_PATH, LLAMA_SERVER, CONTEXT_SIZE)
         self.process: subprocess.Popen[bytes] | None = None
         self.log: tempfile.TemporaryFile[bytes] | None = None
         self.port: int | None = None
@@ -324,10 +341,10 @@ class LocalJudgeClient:
         return log.read().decode("utf-8", errors="replace")
 
     def __enter__(self) -> LocalJudgeClient:
-        if not MODEL_PATH.is_file():
-            raise FileNotFoundError(f"Judge checkpoint missing: {MODEL_PATH}")
-        if not LLAMA_SERVER.is_file():
-            raise FileNotFoundError(f"Local llama-server missing: {LLAMA_SERVER}")
+        if not self.profile.model_path.is_file():
+            raise FileNotFoundError(f"Judge checkpoint missing: {self.profile.model_path}")
+        if not self.profile.server_path.is_file():
+            raise FileNotFoundError(f"Local llama-server missing: {self.profile.server_path}")
 
         with socket.socket() as listener:
             listener.bind(("127.0.0.1", 0))
@@ -335,15 +352,15 @@ class LocalJudgeClient:
         self.log = tempfile.TemporaryFile(mode="w+b")
         self.process = subprocess.Popen(
             [
-                str(LLAMA_SERVER),
+                str(self.profile.server_path),
                 "--model",
-                str(MODEL_PATH),
+                str(self.profile.model_path),
                 "--host",
                 "127.0.0.1",
                 "--port",
                 str(self.port),
                 "--ctx-size",
-                str(CONTEXT_SIZE),
+                str(self.profile.context_size),
                 "--n-gpu-layers",
                 "99",
                 "--jinja",

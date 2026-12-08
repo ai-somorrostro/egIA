@@ -1,0 +1,36 @@
+{
+  "mode": "pilot",
+  "case_count": 24,
+  "event_count": 17,
+  "review_counts": {
+    "human_reviewed": 0,
+    "ai_reviewed": 24,
+    "unreviewed": 0
+  },
+  "missing_conditions": {
+    "calibration": [],
+    "evaluation": []
+  },
+  "tracks": [
+    "controlled"
+  ],
+  "dataset_sha256": "016ae0e951da28b92aa9648109ca42a25ab778b52c1700f5e3404c314246ebac",
+  "controlled_coverage": {
+    "calibration": {
+      "sufficient": 4,
+      "partial": 1,
+      "irrelevant": 1,
+      "absent": 1,
+      "conflicting": 1,
+      "multisource": 1
+    },
+    "evaluation": {
+      "sufficient": 10,
+      "partial": 1,
+      "irrelevant": 1,
+      "absent": 1,
+      "conflicting": 1,
+      "multisource": 1
+    }
+  }
+}

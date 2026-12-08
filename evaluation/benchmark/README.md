@@ -1,13 +1,23 @@
 # Benchmark local de embeddings
 
+La preparación y el estado del piloto de generación de respuestas se documentan
+por separado en [síntesis](../synthesis/README.md). Este runner evalúa embeddings;
+no ejecuta el piloto de LLM ni sus jueces.
+
 ## Ejecución
 
-Desde la raíz del repositorio, ejecuta los cuatro candidatos de forma
-secuencial:
+Desde la raíz del repositorio, ejecutar explícitamente el modelo seleccionado:
 
 ```bash
-python3 -m evaluation.benchmark.runner
+python3 -m evaluation.benchmark.runner --models nemotron
 ```
+
+Los pesos locales de Nomic, F2LLM y Harrier se han retirado. No ejecutar el
+runner sin `--models`: su valor predeterminado sigue siendo la comparación
+histórica de los cuatro candidatos y requiere restaurar esos pesos. Una
+ejecución solo con Nemotron no constituye una comparación completa y conserva
+ese estado en el informe. La fragmentación sigue necesitando el tokenizador
+de Nomic y su entorno, que se mantienen instalados.
 
 Cada modelo se carga en su entorno aislado documentado en
 [`../models/README.md`](../models/README.md). Los artículos y las consultas se
@@ -26,7 +36,7 @@ subconjunto pequeño de artículos:
 
 ```bash
 python3 -m evaluation.benchmark.runner \
-  --models nomic \
+  --models nemotron \
   --calibration-smoke \
   --output-dir /tmp/egia-embedding-calibration-smoke
 ```
@@ -39,7 +49,7 @@ Opciones disponibles:
 
 ```bash
 python3 -m evaluation.benchmark.runner --help
-python3 -m evaluation.benchmark.runner --models nomic f2llm
+python3 -m evaluation.benchmark.runner --models nemotron
 ```
 
 Por defecto, cada ejecución escribe `run.json`, un JSON por modelo y
