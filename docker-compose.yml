@@ -276,6 +276,60 @@ services:
       - backend
     logging: *default-logging
 
+  vllm-llm:
+    build:
+      context: .
+      dockerfile: docker/llm/Dockerfile
+    command:
+      - --served-model-name
+      - ${LLM_MODEL:-Qwen/Qwen3-8B-GGUF}
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "8192"
+      - --gpu-memory-utilization
+      - "0.4"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${LLM_PORT:-8001}:8000"
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    shm_size: 4gb
+    depends_on:
+      vllm:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 420s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+
   api:
     build:
       context: .
@@ -287,15 +341,16 @@ services:
         required: false
     environment:
       VLLM_BASE_URL: ${VLLM_BASE_URL:-http://vllm:8000/v1}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://vllm-llm:8000/v1}
+      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen3-8B-GGUF}
       TZ: Europe/Madrid
     volumes:
       - .:/app
     depends_on:
       vllm:
         condition: service_healthy
-      # Añadir aquí el nuevo servicio LLM cuando se defina en este compose:
-      # vllm-llm:
-      #   condition: service_healthy
+      vllm-llm:
+        condition: service_healthy
     healthcheck:
       test:
         [
