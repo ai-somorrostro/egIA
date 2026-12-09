@@ -177,11 +177,11 @@ services:
       context: .
       dockerfile: docker/pipeline/Dockerfile
     command: python -m pipeline.streaming.consumers.article_cleaner_consumer
+    env_file:
+      - path: .env
+        required: false
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      KAFKA_RAW_TOPIC: ${KAFKA_RAW_TOPIC:-raw.articles}
-      KAFKA_CLEANED_TOPIC: ${KAFKA_CLEANED_TOPIC:-cleaned.articles}
-      KAFKA_CLEANER_GROUP: ${KAFKA_CLEANER_GROUP:-egia-markdown-cleaner}
       TZ: Europe/Madrid
     volumes:
       - .:/app
@@ -198,36 +198,16 @@ services:
       context: .
       dockerfile: docker/pipeline/Dockerfile
     command: python -m pipeline.flows.ingest_and_clean_flow --serve --bootstrap
+    env_file:
+      - path: .env
+        required: false
     environment:
       FIRECRAWL_BASE_URL: http://firecrawl-api:${INTERNAL_PORT:-3002}/v2
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      KAFKA_RAW_TOPIC: ${KAFKA_RAW_TOPIC:-raw.articles}
-      KAFKA_CLEANED_TOPIC: ${KAFKA_CLEANED_TOPIC:-cleaned.articles}
       PREFECT_API_URL: http://prefect-server:4200/api
       EGIA_POSTGRES_HOST: ${EGIA_POSTGRES_HOST:?Set EGIA_POSTGRES_HOST in .env}
-      EGIA_POSTGRES_PORT: ${EGIA_POSTGRES_PORT:-5432}
-      EGIA_POSTGRES_DB: ${EGIA_POSTGRES_DB:-egia}
-      EGIA_POSTGRES_USER: ${EGIA_POSTGRES_USER:-egia}
       EGIA_POSTGRES_PASSWORD: ${EGIA_POSTGRES_PASSWORD:?Set EGIA_POSTGRES_PASSWORD in .env}
       VLLM_BASE_URL: ${VLLM_BASE_URL:-http://vllm:8000/v1}
-      VLLM_API_KEY: ${VLLM_API_KEY:-}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
-      EMBEDDING_MODEL_VERSION: ${EMBEDDING_MODEL_VERSION:-v1}
-      EMBEDDING_DIMS: ${EMBEDDING_DIMS:-1024}
-      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
-      EMBEDDING_INPUT_FORMAT: ${EMBEDDING_INPUT_FORMAT:-prefix}
-      ES_NODE_1_HOST: ${ES_NODE_1_HOST:-}
-      ES_NODE_2_HOST: ${ES_NODE_2_HOST:-}
-      ES_NODE_3_HOST: ${ES_NODE_3_HOST:-}
-      ES_HTTP_PORT: ${ES_HTTP_PORT:-9200}
-      ES_SCHEME: ${ES_SCHEME:-https}
-      ES_USERNAME: ${ES_USERNAME:-}
-      ES_PASSWORD: ${ES_PASSWORD:-}
-      ES_API_KEY: ${ES_API_KEY:-}
-      ES_CA_CERT_PATH: ${ES_CA_CERT_PATH:-}
-      ES_SSL_ASSERT_FINGERPRINT: ${ES_SSL_ASSERT_FINGERPRINT:-}
-      ES_VERIFY_TLS: ${ES_VERIFY_TLS:-true}
-      ES_INDEX_ARTICLES: ${ES_INDEX_ARTICLES:-egia-articles-chunks}
       TZ: Europe/Madrid
     volumes:
       - .:/app
@@ -291,6 +271,43 @@ services:
               device_ids:
                 - nvidia.com/gpu=all
               capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${API_PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://vllm:8000/v1}
+      TZ: Europe/Madrid
+    volumes:
+      - .:/app
+    depends_on:
+      vllm:
+        condition: service_healthy
+      # Añadir aquí el nuevo servicio LLM cuando se defina en este compose:
+      # vllm-llm:
+      #   condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     restart: unless-stopped
     networks:
       - backend

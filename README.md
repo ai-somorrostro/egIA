@@ -2,6 +2,12 @@
 
 Factchecking AI powered
 
+## Modelos seleccionados
+
+Nemotron 3.5 es el modelo predeterminado de embeddings y Qwen3-8B Q6_K es el
+modelo elegido para el futuro redactor. La selección y sus límites se
+documentan en [modelos seleccionados](docs/models/modelos-seleccionados.md).
+
 ## Bases del proyecto
 
 Descripción funcional del sistema **egIA** (fact-checking asistido por IA):

@@ -268,6 +268,117 @@ def get_article_fact_checks(
         return list(cur.fetchall())
 
 
+def get_articles_metadata_by_ids(
+    conn: psycopg.Connection[Any],
+    article_ids: list[str],
+) -> dict[str, dict[str, Any]]:
+    """Fetch normalized source metadata (including ordered authors) for ``article_ids``."""
+    cleaned_ids = [aid.strip() for aid in article_ids if aid and aid.strip()]
+    if not cleaned_ids:
+        return {}
+
+    sql = """
+        SELECT
+            a.article_id,
+            m.slug AS media,
+            m.display_name AS media_display_name,
+            tp.slug AS topic,
+            tp.display_name AS topic_display_name,
+            a.section,
+            a.title,
+            a.description,
+            a.url,
+            a.language,
+            a.image_url,
+            a.published_at_utc,
+            a.published_date,
+            COALESCE(
+                ARRAY_AGG(au.name ORDER BY aa.author_order)
+                FILTER (WHERE au.name IS NOT NULL),
+                ARRAY[]::text[]
+            ) AS authors
+        FROM articles a
+        JOIN media_sources m ON m.media_id = a.media_id
+        JOIN topics tp ON tp.topic_id = a.topic_id
+        LEFT JOIN article_authors aa ON aa.article_id = a.article_id
+        LEFT JOIN authors au ON au.author_id = aa.author_id
+        WHERE a.article_id = ANY(%(article_ids)s)
+        GROUP BY
+            a.article_id,
+            m.slug,
+            m.display_name,
+            tp.slug,
+            tp.display_name,
+            a.section,
+            a.title,
+            a.description,
+            a.url,
+            a.language,
+            a.image_url,
+            a.published_at_utc,
+            a.published_date;
+    """
+    with conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(sql, {"article_ids": cleaned_ids})
+        rows = list(cur.fetchall())
+
+    return {str(row["article_id"]): row for row in rows}
+
+
+def get_article_detail(
+    conn: psycopg.Connection[Any],
+    article_id: str,
+) -> dict[str, Any] | None:
+    """Fetch full article record, authors, tags, and stored fact checks by ``article_id``."""
+    sql = """
+        SELECT
+            a.article_id,
+            m.slug AS media,
+            m.display_name AS media_display_name,
+            tp.slug AS topic,
+            tp.display_name AS topic_display_name,
+            a.section,
+            a.title,
+            a.description,
+            a.url,
+            a.language,
+            a.image_url,
+            a.body,
+            a.published_at_utc,
+            a.published_date,
+            a.word_count,
+            COALESCE(
+                (
+                    SELECT ARRAY_AGG(au.name ORDER BY aa.author_order)
+                    FROM article_authors aa
+                    JOIN authors au ON au.author_id = aa.author_id
+                    WHERE aa.article_id = a.article_id
+                ),
+                ARRAY[]::text[]
+            ) AS authors,
+            COALESCE(
+                (
+                    SELECT ARRAY_AGG(tg.name ORDER BY tg.name)
+                    FROM article_tags atg
+                    JOIN tags tg ON tg.tag_id = atg.tag_id
+                    WHERE atg.article_id = a.article_id
+                ),
+                ARRAY[]::text[]
+            ) AS tags
+        FROM articles a
+        JOIN media_sources m ON m.media_id = a.media_id
+        JOIN topics tp ON tp.topic_id = a.topic_id
+        WHERE a.article_id = %(article_id)s;
+    """
+    with conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(sql, {"article_id": article_id})
+        row = cur.fetchone()
+    if row is None:
+        return None
+    row["fact_checks"] = get_article_fact_checks(conn, article_id)
+    return row
+
+
 def _extract_plan_nodes(node: dict[str, Any], out: list[str] | None = None) -> list[str]:
     nodes = out if out is not None else []
     node_type = node.get("Node Type", "")
