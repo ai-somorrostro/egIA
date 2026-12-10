@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class QueryRequest(BaseModel):
@@ -36,14 +36,14 @@ class QueryRequest(BaseModel):
     top_articles: int | None = Field(
         default=None,
         ge=1,
-        le=20,
+        le=200,
         description="Número máximo de artículos fuente a considerar.",
     )
     similarity_threshold: float | None = Field(
         default=None,
         ge=-1.0,
         le=1.0,
-        description="Umbral mínimo de similitud coseno para aceptar noticias.",
+        description="Umbral mínimo de similitud coseno para aceptar noticias (0.40 = 70% ES).",
     )
     include_fact_check: bool = Field(
         default=True,
@@ -74,8 +74,16 @@ class SourceArticle(BaseModel):
     topic: str = ""
     section: str | None = None
     score: float
+    similarity_percentage: float | None = Field(default=None, ge=0.0, le=100.0)
     snippet: str
     chunks: list[SourceChunk] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _populate_similarity_percentage(self) -> SourceArticle:
+        if self.similarity_percentage is None:
+            clamped = max(-1.0, min(1.0, float(self.score)))
+            self.similarity_percentage = round(((1.0 + clamped) / 2.0) * 100.0, 1)
+        return self
 
 
 class FactCheckReview(BaseModel):
@@ -103,18 +111,49 @@ class FactCheckClaim(BaseModel):
     reviews: list[FactCheckReview] = Field(default_factory=list)
 
 
+class MediaOutletSummary(BaseModel):
+    """Summary of a newspaper or digital media outlet covering the queried news."""
+
+    media: str
+    media_display_name: str
+    articles_count: int = Field(..., ge=1)
+    max_similarity_pct: float = Field(..., ge=0.0, le=100.0)
+    article_urls: list[str] = Field(default_factory=list)
+
+
+class FactCheckLink(BaseModel):
+    """Direct link to a verified ClaimReview article returned by Google Fact Check."""
+
+    title: str | None = None
+    url: str
+    publisher_name: str | None = None
+    textual_rating: str | None = None
+    verdict: Literal[
+        "true", "mostly_true", "mixed", "mostly_false", "false", "unverified"
+    ] = "unverified"
+    review_date: str | None = None
+
+
 class MediaRealityScore(BaseModel):
     """Estimated alignment of a news outlet against Google Fact Check findings."""
 
     media: str
     media_display_name: str
     reality_score: float = Field(..., ge=0.0, le=1.0)
+    alignment_percentage: float | None = Field(default=None, ge=0.0, le=100.0)
     alignment_label: Literal[
         "muy_cercano", "cercano", "parcial", "alejado", "indeterminado"
     ]
     supporting_articles: int = Field(..., ge=1)
     reason: str
     article_urls: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _populate_alignment_percentage(self) -> MediaRealityScore:
+        if self.alignment_percentage is None:
+            clamped = max(0.0, min(1.0, float(self.reality_score)))
+            self.alignment_percentage = round(clamped * 100.0, 1)
+        return self
 
 
 class FactCheckSummary(BaseModel):
@@ -125,6 +164,12 @@ class FactCheckSummary(BaseModel):
     ]
     query_used: str | None = None
     overall_verdict: str | None = None
+    consensus_truth_percentage: float | None = Field(default=None, ge=0.0, le=100.0)
+    reality_summary: str | None = None
+    comparison_explanation: str | None = None
+    fact_check_links: list[FactCheckLink] = Field(default_factory=list)
+    tool_called: bool = False
+    tool_query: str | None = None
     claims: list[FactCheckClaim] = Field(default_factory=list)
     most_accurate_media: MediaRealityScore | None = None
     media_ranking: list[MediaRealityScore] = Field(default_factory=list)
@@ -140,7 +185,10 @@ class QueryResponse(BaseModel):
     answer: str
     consensus_summary: str
     synthesis_mode: Literal["llm", "extractive_fallback", "no_results"]
+    similarity_threshold_used: float = 0.40
+    similarity_threshold_pct: float = 70.0
     media_count: int
+    media_outlets: list[MediaOutletSummary] = Field(default_factory=list)
     sources: list[SourceArticle] = Field(default_factory=list)
     fact_check: FactCheckSummary
     timings_ms: dict[str, int] = Field(default_factory=dict)

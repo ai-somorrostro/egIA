@@ -10,7 +10,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
+COPY agent /app/agent
 COPY api /app/api
+COPY img /app/img
 COPY rag /app/rag
 COPY storage /app/storage
 

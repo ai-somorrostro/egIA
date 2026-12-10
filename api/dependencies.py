@@ -37,14 +37,16 @@ class AppContainer:
             rag_config=cfg.rag,
             pg_config=cfg.postgres,
         )
+        chat_client = LLMChatClient(cfg.llm)
         synthesizer = NewsConsensusSynthesizer(
             config=cfg.llm,
-            chat_client=LLMChatClient(cfg.llm),
+            chat_client=chat_client,
         )
         fact_checker = FactCheckService(
             config=cfg.fact_check,
             client=GoogleFactCheckClient(cfg.fact_check),
             embedding_client=embedding_client,
+            chat_client=chat_client,
             pg_config=cfg.postgres,
         )
         pipeline_service = QueryPipelineService(

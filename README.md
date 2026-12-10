@@ -1,123 +1,171 @@
 # egIA
 
-Factchecking AI powered
+**Fact-checking asistido por IA.** Sistema completo de ingesta de noticias, búsqueda semántica vectorial en Elasticsearch, síntesis de consenso multi-medio con LLM local, contraste automático mediante la API de Google Fact Check y portal web accesible.
+
+---
+
+## Arquitectura general
+
+1. **Ingesta automática (Prefect + Firecrawl + Kafka + Polars)**:
+   - Recolecta noticias de **14 medios españoles** configurados (`20minutos`, `antena3`, `diario_publico`, `eitb`, `elcorreo`, `eldiario`, `elmundo`, `elpais`, `g24`, `lacuatro`, `larazon`, `okdiario`, `rtve`, `telecinco`) dos veces al día (**10:00** y **17:00** `Europe/Madrid`).
+   - Limpia y normaliza el Markdown para RAG, deduplica en Polars, persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**.
+2. **Resolución de consultas (FastAPI + Nemotron 3.5 + Qwen3-8B + Google Fact Check)**:
+   - Convierte la pregunta en lenguaje natural a un embedding con `nvidia/Nemotron-3.5-Embed-8B-BF16` (`vLLM`).
+   - Busca por similitud coseno kNN en Elasticsearch (umbral por defecto del **70%** normalizado, `0.40` coseno, con filtro léxico para descartar falsos positivos fronterizos) y enriquece autores y metadatos desde PostgreSQL.
+   - Redacta el **consenso común entre los periódicos** con `Qwen/Qwen3-8B-GGUF` (`Q6_K`), con respaldo extractivo si el LLM no está disponible.
+   - Invoca la herramienta de agente `google_fact_check_search` ([agent/tools/google_fact_check.py](agent/tools/google_fact_check.py) y [agent/loop.py](agent/loop.py)), filtra semánticamente los *claims* devueltos frente a la pregunta, calcula el porcentaje de coincidencia del consenso, extrae el resumen y los enlaces de verificación, genera una **tabla porcentual de cercanía por medio** y persiste el resultado en PostgreSQL.
+3. **Portal web accesible**:
+   - Servido directamente desde FastAPI en `/` ([api/static/](api/static/)) con búsqueda en lenguaje natural, ajustes de similitud/volumen, filtros por medio/temática/fechas, veredicto visual, bloque de Fact Check desplegable (`<details>`), tarjetas de noticias consultadas y locución animada sincronizada con la escritura del consenso.
+
+```mermaid
+flowchart LR
+    U["Usuario (Web /)"] --> API["FastAPI (:8080)"]
+    API --> EMB["vLLM Embeddings<br/>Nemotron 3.5"]
+    EMB --> ES["Elasticsearch<br/>kNN + filtro léxico"]
+    API --> PG["PostgreSQL<br/>Autores y metadatos"]
+    ES --> LLM["vLLM LLM<br/>Qwen3-8B Q6_K"]
+    LLM --> CONS["Consenso entre medios"]
+    CONS --> TOOL["Tool LLM<br/>Google Fact Check"]
+    TOOL --> RANK["Filtro semántico +<br/>Ranking de periódicos"]
+    RANK --> PG
+    RANK --> U
+```
+
+---
 
 ## Modelos seleccionados
 
-Nemotron 3.5 es el modelo predeterminado de embeddings y Qwen3-8B Q6_K es el
-modelo elegido para el servicio de redacción. La selección y sus límites se
-documentan en [modelos seleccionados](docs/models/modelos-seleccionados.md).
+| Función | Modelo | Servicio / notas |
+| --- | --- | --- |
+| Embeddings | `nvidia/Nemotron-3.5-Embed-8B-BF16` | Servicio `vllm` (`8000`), vectores normalizados a 1024d |
+| Redacción y contraste | `Qwen/Qwen3-8B-GGUF` (`Qwen3-8B-Q6_K.gguf`) | Servicio `vllm-llm` (`8001` en host / `8000` interno), `enable_thinking: false` |
 
-## Bases del proyecto
+La justificación y límites de esta selección se detallan en [docs/models/modelos-seleccionados.md](docs/models/modelos-seleccionados.md) y los informes de [docs/benchmarks/](docs/benchmarks/).
 
-Descripción funcional del sistema **egIA** (fact-checking asistido por IA):
-ingesta de noticias, resolución de consultas y generación del informe diario.
+---
 
-### 1. Ingesta de noticias (scraper)
+## Estructura del repositorio
 
-El scraper se ejecuta **2 veces al día** y recoge **todas las noticias de todos
-los periódicos disponibles**.
-
-| Ejecución | Hora  |
-| ---------- | ----- |
-| Mañana    | 10:00 |
-| Tarde      | 17:00 |
-
-### 2. Flujo de resolución de una consulta
-
-1. El agente recibe la pregunta del usuario y **revisa primero la base de datos
-   local**.
-2. Si **no** encuentra la noticia, responde al usuario con el mensaje
-   *"Buscando en internet"* y **llama al scraper**.
-3. Espera a que el scraper descargue y, a continuación, **vuelve a revisar la
-   base de datos**.
-4. Cuando la noticia ya está en la base de datos, **llama a la API de
-   Fact Checking** y guarda la información del fact check de esa noticia.
-
-```mermaid
-sequenceDiagram
-    participant U as Usuario
-    participant A as Agente
-    participant DB as Base de datos local
-    participant S as Scraper
-    participant F as API Fact Checking
-
-    U->>A: Pregunta
-    A->>DB: Buscar noticia
-    alt Noticia encontrada
-        DB-->>A: Resultado
-    else No encontrada
-        A->>U: "Buscando en internet"
-        A->>S: Ejecutar descarga
-        S->>DB: Insertar noticias
-        A->>DB: Volver a buscar
-        DB-->>A: Resultado
-    end
-    A->>F: Consultar fact check
-    F-->>A: Información del fact check
-    A->>DB: Guardar fact check
-    A-->>U: Respuesta
+```text
+egIA/
+├── agent/              # Bucle de agente y tool OpenAI-compatible para Google Fact Check
+├── api/                # API FastAPI, configuración, servicios RAG/síntesis y frontend estático
+│   ├── routers/        # Endpoints /health, /api/v1/query y /api/v1/news/*
+│   ├── services/       # retrieval.py, synthesis.py, fact_check.py, pipeline.py
+│   └── static/         # Interfaz web HTML/CSS/JS
+├── docker/             # Dockerfiles de api, llm, pipeline, ingest, postgres, agent y evaluation
+├── docs/               # Diseño (ES/PG), selección de modelos, benchmarks e informe
+├── evaluation/         # Dataset y benchmarks reproducibles de embeddings y síntesis
+├── img/                # Recursos gráficos del reportero animado servidos en /img
+├── ingest/             # Fuentes, scraper y configuración de Firecrawl
+├── openspec/           # Especificaciones y propuestas OpenSpec
+├── pipeline/           # Productor/consumidor Kafka, limpieza Markdown, Polars y flujo Prefect
+├── rag/                # Chunking y cliente HTTP vLLM de embeddings
+├── storage/            # Sincronización Elasticsearch y esquema/consultas PostgreSQL
+├── tests/              # Suite de tests unitarios (API, pipeline, scraper, ES, PG, evaluación)
+├── docker-compose.yml  # Stack completo de servicios
+├── .env.example        # Plantilla de variables de entorno
+└── requirements.txt    # Dependencias Python
 ```
 
-### 3. Caso sin resultados
+---
 
-Si tras la búsqueda **no se encuentra nada relacionado**:
+## Puesta en marcha con Docker Compose
 
-- El agente responde al usuario:
-  *"No he encontrado ninguna noticia relacionada, podrías indicarme la fuente"*.
-- Además, **genera un aviso a los desarrolladores**.
-
-### 4. Informe diario
-
-Se genera un **informe diario** que incluye:
-
-- Las **noticias del día**.
-- Una sección **"burrada del día"**, construida con información extraída de
-  **redes sociales de cuentas relevantes** (otras).
-
-## Cómo levantar Firecrawl
-
-El servicio de scraping (**Firecrawl**) está configurado con Docker Compose en [`docker-compose.yml`](docker-compose.yml) usando las imágenes oficiales, así que no hace falta clonar su repositorio aparte.
-
-### 1. Crear el archivo `.env`
+### 1. Configurar el entorno
 
 ```bash
 cp .env.example .env
 ```
 
-*(Con los valores por defecto ya funciona; edita `.env` solo si necesitas cambiar el puerto o añadir claves opcionales.)*
+Edita `.env` con las credenciales y hosts necesarios de tu entorno (PostgreSQL de Firecrawl, `EGIA_POSTGRES_*`, nodos `ES_NODE_*` de Elasticsearch, `HF_TOKEN` si procede y `GOOGLE_FACT_CHECK_API_KEY`). Nunca subas ni compartas `.env`.
 
-### 2. Arrancar los contenedores
+### 2. Arrancar los servicios
 
 ```bash
 docker compose up -d
 ```
 
-### 3. Comprobar que responde
+Para reconstruir únicamente la API y el portal web sin reiniciar los contenedores de modelos (`vllm` y `vllm-llm`):
+
+```bash
+docker compose up -d --build --no-deps api
+```
+
+### 3. Servicios y puertos publicados
+
+| Servicio | Puerto en host | Enlace por defecto | Descripción |
+| --- | --- | --- | --- |
+| `api` | `${API_PORT:-8080}` | `${API_BIND_HOST:-0.0.0.0}` | Portal web (`/`) y API REST (`/api/v1/*`) |
+| `vllm` | `${VLLM_PORT:-8000}` | `${BIND_HOST:-127.0.0.1}` | Servidor de embeddings Nemotron 3.5 |
+| `vllm-llm` | `${LLM_PORT:-8001}` | `${BIND_HOST:-127.0.0.1}` | Servidor de redacción Qwen3-8B Q6_K |
+| `firecrawl-api` | `${FIRECRAWL_PORT:-3002}` | `${BIND_HOST:-127.0.0.1}` | API local de scraping |
+| `prefect-server` | `${PREFECT_PORT:-4200}` | `${BIND_HOST:-127.0.0.1}` | Orquestador Prefect UI/API |
+| `kafka` | `${KAFKA_PORT:-9092}` | `${BIND_HOST:-127.0.0.1}` | Broker Kafka (KRaft) |
+
+> **Acceso desde otros equipos en red/VPN:** el servicio `api` escucha en `0.0.0.0:8080` por defecto para que otros usuarios puedan acceder vía `http://<IP-del-servidor>:8080/` (asegúrate de permitir el puerto TCP `8080` en el firewall del host). El resto de servicios internos permanecen ligados a `127.0.0.1`.
+
+### 4. Comprobar estado
 
 ```bash
 docker compose ps
-curl -s http://localhost:3002/v2/scrape \
-  -H 'Content-Type: application/json' \
-  -d '{"url":"https://example.com","formats":["markdown"]}'
+curl -s http://127.0.0.1:8080/api/v1/health
 ```
 
-### 4. Parar los contenedores
+---
 
-```bash
-docker compose down
-```
+## Endpoints principales de la API
 
-## Pipeline automático (Kafka + Prefect + limpieza RAG + Polars + PostgreSQL)
+- `GET /` — Portal web interactivo.
+- `GET /health` y `GET /api/v1/health` — Estado de `elasticsearch`, `embeddings_vllm`, `llm_synthesis`, `postgres` y `google_fact_check`.
+- `POST /api/v1/query` — Ejecuta el flujo completo (embedding -> kNN Elasticsearch -> consenso LLM -> Google Fact Check + ranking de medios).
+- `GET /api/v1/news/daily` — Listado de noticias del día desde PostgreSQL.
+- `GET /api/v1/news/media` — Catálogo y estadísticas por periódico/medio.
+- `GET /api/v1/news/search?q=...` — Búsqueda léxica *full-text* en español sobre PostgreSQL.
+- `GET /api/v1/news/articles/{article_id}` — Detalle completo de un artículo con autores, etiquetas y fact-checks guardados.
 
-El servicio de orquestación, streaming y almacenamiento estructurado se levanta con el mismo `docker compose up -d`:
+---
 
-- **Prefect Server / UI**: `http://localhost:4200` (despliegue `egia-daily-10-17-madrid` programado a las **10:00** y **17:00** `Europe/Madrid`).
-- **Kafka (KRaft)**: `localhost:9092` con los topics `raw.articles` y `cleaned.articles`.
-- **Consumer (`pipeline-consumer`)**: escucha `raw.articles`, ejecuta [`pipeline/processing/clean_markdown.py`](pipeline/processing/clean_markdown.py), guarda los `.md` limpios en `ingest/files/cleaned/` y publica eventos en `cleaned.articles`.
-- **PostgreSQL (`egia-postgres`)**: desplegado en el nodo `kibana` (`${EGIA_POSTGRES_HOST}:5432`, base `egia`) mediante la imagen [`docker/postgres/Dockerfile`](docker/postgres/Dockerfile) y [`docker/postgres/docker-compose.yml`](docker/postgres/docker-compose.yml), inicializado automáticamente desde [`storage/postgres/init/01_schema.sql`](storage/postgres/init/01_schema.sql) y [`storage/postgres/init/02_seed_catalogs.sql`](storage/postgres/init/02_seed_catalogs.sql). Tras la limpieza y deduplicación en Polars, `pipeline-scheduler` y [`storage/postgres/db.py`](storage/postgres/db.py) persisten los datos en ese nodo remoto.
-- **Ejecución manual inmediata del flujo**:
+## Pipeline de ingesta y sincronización
+
+- **Despliegue automático**: `pipeline-scheduler` ejecuta el flujo `egia-daily-10-17-madrid` a las **10:00** y **17:00** (`Europe/Madrid`).
+- **Consumer (`pipeline-consumer`)**: escucha el topic `raw.articles`, ejecuta [`pipeline/processing/clean_markdown.py`](pipeline/processing/clean_markdown.py), guarda los archivos limpios en `ingest/files/cleaned/` y publica en `cleaned.articles`.
+- **PostgreSQL (`egia-postgres`)**: inicializado desde [`storage/postgres/init/01_schema.sql`](storage/postgres/init/01_schema.sql) y [`storage/postgres/init/02_seed_catalogs.sql`](storage/postgres/init/02_seed_catalogs.sql) mediante [`docker/postgres/docker-compose.yml`](docker/postgres/docker-compose.yml).
+- **Ejecución manual inmediata del flujo de ingesta**:
 
 ```bash
 docker compose exec pipeline-scheduler python -m pipeline.flows.ingest_and_clean_flow --run-now --limit-per-media 2
 ```
+
+- **Comprobación o sincronización manual hacia Elasticsearch**:
+
+```bash
+python -m storage.elastic.sync --check
+python -m storage.elastic.sync
+```
+
+---
+
+## Tests
+
+Para ejecutar la suite de tests unitarios de la API y portal web:
+
+```bash
+.venv/bin/python -m unittest tests/test_api.py -v
+```
+
+Y para el resto de módulos unitarios:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+---
+
+## Documentación adicional
+
+- Bases funcionales originales: [docs/bases_del_proyecto.md](docs/bases_del_proyecto.md)
+- Diseño de Elasticsearch: [docs/design/elasticsearch_cluster.md](docs/design/elasticsearch_cluster.md)
+- Esquema de PostgreSQL: [docs/design/postgresql_schema.md](docs/design/postgresql_schema.md)
+- Selección de modelos: [docs/models/modelos-seleccionados.md](docs/models/modelos-seleccionados.md)
+- Informes de benchmarks: [docs/benchmarks/](docs/benchmarks/)

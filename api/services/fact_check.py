@@ -15,6 +15,7 @@ import requests
 from api.config import FactCheckConfig
 from api.schemas import (
     FactCheckClaim,
+    FactCheckLink,
     FactCheckReview,
     FactCheckSummary,
     MediaRealityScore,
@@ -37,6 +38,14 @@ _DEBUNK_RE = re.compile(
     re.IGNORECASE,
 )
 _TOKEN_RE = re.compile(r"[a-z0-9áéíóúüñ]{3,}", re.IGNORECASE)
+_CLAIM_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "cierto", "verdad", "falso", "falsa", "bulo", "bulos", "mentira", "sobre",
+        "entre", "desde", "hasta", "para", "como", "cuando", "donde", "quien",
+        "cual", "todos", "todas", "este", "esta", "estos", "estas", "haber",
+        "habido", "tiene", "tienen", "sido", "esta", "estan", "espan", "espana",
+    }
+)
 
 # Ordered from most specific to generic so partial/mostly ratings match before true/false.
 _RATING_RULES: tuple[tuple[tuple[str, ...], VerdictLiteral, float], ...] = (
@@ -274,12 +283,14 @@ class FactCheckService:
         config: FactCheckConfig,
         client: GoogleFactCheckClient | None = None,
         embedding_client: VLLMEmbeddingClient | None = None,
+        chat_client: Any = None,
         pg_config: PostgresConfig | None = None,
         pg_connection_factory: Callable[[PostgresConfig], Any] = get_connection,
     ) -> None:
         self.config = config
         self.client = client or GoogleFactCheckClient(config)
         self.embedding_client = embedding_client
+        self.chat_client = chat_client
         self.pg_config = pg_config
         self.pg_connection_factory = pg_connection_factory
 
@@ -316,6 +327,69 @@ class FactCheckService:
             key: [_jaccard_overlap(media_texts[key], c_text) for c_text in claim_texts]
             for key in media_keys
         }
+
+    def _filter_and_rank_claims(
+        self,
+        question: str,
+        claims: list[FactCheckClaim],
+    ) -> list[FactCheckClaim]:
+        """Keep only Google Fact Check claims semantically/lexically relevant to ``question``."""
+        if not claims:
+            return []
+
+        claim_texts = [
+            " ".join([c.text] + [r.title for r in c.reviews if r.title]).strip()
+            for c in claims
+        ]
+        q_tokens = [
+            _strip_accents(t.lower())
+            for t in _TOKEN_RE.findall(question)
+            if len(t) >= 4 and _strip_accents(t.lower()) not in _CLAIM_STOPWORDS
+        ]
+        q_stems = list(dict.fromkeys(t[:5] if len(t) >= 5 else t for t in q_tokens))
+
+        def _stem_overlap(text: str) -> float:
+            if not q_stems:
+                return 0.0
+            words = re.findall(r"[a-z0-9]+", _strip_accents(text.lower()))
+            hits = sum(
+                1 for stem in q_stems if any(w.startswith(stem[:4]) for w in words)
+            )
+            return hits / len(q_stems)
+
+        sem_scores: list[float] | None = None
+        if self.embedding_client is not None:
+            try:
+                q_vecs = self.embedding_client.embed_texts([question], role="query")
+                c_vecs = self.embedding_client.embed_texts(claim_texts, role="passage")
+                if len(q_vecs) == 1 and len(c_vecs) == len(claim_texts):
+                    sem_scores = [max(0.0, _cosine(q_vecs[0], c_vec)) for c_vec in c_vecs]
+            except Exception as exc:
+                logger.warning("Falling back to lexical claim filtering: %s", exc)
+
+        scored: list[tuple[float, float, int, FactCheckClaim]] = []
+        for idx, claim in enumerate(claims):
+            lex = _stem_overlap(claim_texts[idx])
+            if sem_scores is not None:
+                sem = sem_scores[idx]
+                if sem < 0.38:
+                    continue
+                combined = sem + 0.15 * lex
+                scored.append((combined, sem, idx, claim))
+            else:
+                if q_stems and lex == 0.0 and _jaccard_overlap(question, claim_texts[idx]) < 0.08:
+                    continue
+                scored.append((lex, lex, idx, claim))
+
+        if not scored:
+            return []
+
+        scored.sort(key=lambda item: (-item[0], item[2]))
+        best_combined = scored[0][0]
+        if sem_scores is not None and best_combined >= 0.44:
+            scored = [item for item in scored if item[0] >= best_combined - 0.14]
+
+        return [item[3] for item in scored]
 
     def _rank_media_against_claims(
         self,
@@ -422,12 +496,13 @@ class FactCheckService:
                     media=media_slug,
                     media_display_name=display_name,
                     reality_score=final_score,
+                    alignment_percentage=round(final_score * 100.0, 1),
                     alignment_label=_score_to_label(
                         final_score, has_conclusive_claims=True
                     ),
                     supporting_articles=len(items),
                     reason=(
-                        f"{display_name} ({final_score:.2f}/1.00): {best_claim_note}."
+                        f"{display_name} ({round(final_score * 100.0, 1):.1f}%): {best_claim_note}."
                     ),
                     article_urls=[item.url for item in items if item.url],
                 )
@@ -437,6 +512,110 @@ class FactCheckService:
             key=lambda item: (-item.reality_score, -item.supporting_articles, item.media)
         )
         return ranking[0], ranking, overall_verdict
+
+    @staticmethod
+    def _extract_fact_check_links(claims: list[FactCheckClaim]) -> list[FactCheckLink]:
+        links: list[FactCheckLink] = []
+        seen_urls: set[str] = set()
+        for claim in claims:
+            for rev in claim.reviews:
+                if not rev.url or rev.url in seen_urls:
+                    continue
+                seen_urls.add(rev.url)
+                links.append(
+                    FactCheckLink(
+                        title=rev.title or claim.text,
+                        url=rev.url,
+                        publisher_name=rev.publisher_name or rev.publisher_site,
+                        textual_rating=rev.textual_rating,
+                        verdict=rev.verdict,
+                        review_date=rev.review_date,
+                    )
+                )
+        return links
+
+    @staticmethod
+    def _build_fallback_reality_summary(claims: list[FactCheckClaim]) -> str | None:
+        if not claims:
+            return None
+        parts: list[str] = []
+        for claim in claims[:2]:
+            if claim.reviews:
+                rev = claim.reviews[0]
+                pub = rev.publisher_name or rev.publisher_site or "Verificador externo"
+                rating = rev.textual_rating or rev.verdict
+                title_part = f" («{rev.title}»)" if rev.title else ""
+                parts.append(
+                    f"Sobre «{claim.text}», {pub} concluye que es «{rating}»{title_part}."
+                )
+            else:
+                parts.append(f"Afirmación registrada: «{claim.text}».")
+        return " ".join(parts)
+
+    def _deterministic_consensus_comparison(
+        self,
+        *,
+        consensus_summary: str | None,
+        claims: list[FactCheckClaim],
+        ranking: list[MediaRealityScore],
+    ) -> tuple[float | None, str | None]:
+        scored_claims: list[tuple[FactCheckClaim, float]] = []
+        for claim in claims:
+            scores = [r.truth_score for r in claim.reviews if r.truth_score is not None]
+            if scores:
+                scored_claims.append((claim, sum(scores) / len(scores)))
+        if not scored_claims:
+            return None, None
+
+        if not consensus_summary or not consensus_summary.strip():
+            if ranking:
+                avg_score = sum(item.reality_score for item in ranking) / len(ranking)
+                pct = round(max(0.0, min(1.0, avg_score)) * 100.0, 1)
+                return pct, "Estimación calculada a partir del alineamiento medio de los medios con Google Fact Check."
+            avg_truth = sum(score for _, score in scored_claims) / len(scored_claims)
+            return round(avg_truth * 100.0, 1), "Basado en el promedio de calificaciones de Google Fact Check."
+
+        claim_texts = [
+            " ".join([claim.text] + [r.title for r in claim.reviews if r.title]).strip()
+            for claim, _ in scored_claims
+        ]
+        sim_matrix = self._compute_media_similarities(
+            {"consensus": consensus_summary[:4000]},
+            claim_texts,
+        )
+        sims = sim_matrix.get("consensus", [0.0] * len(scored_claims))
+        has_debunk = bool(_DEBUNK_RE.search(consensus_summary))
+
+        weighted: list[tuple[float, float]] = []
+        explanation = ""
+        best_weight = -1.0
+        for idx, (_, truth_score) in enumerate(scored_claims):
+            sim = sims[idx] if idx < len(sims) else 0.0
+            weight = max(0.15, sim)
+            if truth_score >= 0.65:
+                alignment = 0.45 + 0.55 * min(1.0, sim * 1.15) * truth_score
+                note = "El consenso de los medios coincide con hechos verificados como ciertos."
+            elif truth_score <= 0.35:
+                if has_debunk:
+                    alignment = 0.65 + 0.35 * min(1.0, sim * 1.15)
+                    note = "El consenso recoge el desmentido frente a la afirmación falsa verificada."
+                elif sim >= 0.35:
+                    alignment = max(0.05, 0.45 - 0.35 * sim)
+                    note = "El consenso reproduce la afirmación desmentida sin reflejar su refutación."
+                else:
+                    alignment = 0.55
+                    note = "El consenso no reproduce directamente la afirmación falsa detectada."
+            else:
+                alignment = 0.45 + 0.25 * sim
+                note = "El consenso aborda una cuestión con verificación mixta o que requiere contexto."
+            weighted.append((alignment, weight))
+            if weight > best_weight:
+                best_weight = weight
+                explanation = note
+
+        total_weight = sum(w for _, w in weighted) or 1.0
+        final_score = max(0.0, min(1.0, sum(a * w for a, w in weighted) / total_weight))
+        return round(final_score * 100.0, 1), explanation
 
     def _persist_fact_check(
         self,
@@ -509,8 +688,10 @@ class FactCheckService:
         self,
         question: str,
         sources: list[SourceArticle],
+        *,
+        consensus_summary: str | None = None,
     ) -> FactCheckSummary:
-        """Query Google Fact Check API and determine which retrieved media is closest to reality."""
+        """Query Google Fact Check API (via LLM tool when available) and rank media against reality."""
         if not self.config.api_key:
             return FactCheckSummary(
                 status="not_configured",
@@ -522,30 +703,95 @@ class FactCheckService:
             )
 
         query_used = _compact_fact_check_query(question)
-        try:
-            claims = self.client.search_claims(query_used)
-        except Exception as exc:
-            logger.warning("Google Fact Check API request failed: %s", exc)
-            return FactCheckSummary(
-                status="error",
-                query_used=query_used,
-                detail=f"Error al consultar Google Fact Check API: {exc}",
+        tool_called = False
+        tool_query: str | None = None
+        llm_truth_pct: float | None = None
+        llm_reality_summary: str | None = None
+        llm_comparison: str | None = None
+
+        if self.chat_client is not None and consensus_summary:
+            from agent.loop import FactCheckAgentLoop
+            from agent.tools.google_fact_check import GoogleFactCheckTool
+
+            fc_tool = GoogleFactCheckTool(config=self.config, client=self.client)
+            agent_loop = FactCheckAgentLoop(
+                fact_check_tool=fc_tool,
+                chat_client=self.chat_client,
+                claim_filter=self._filter_and_rank_claims,
             )
+            agent_result = agent_loop.run(
+                question=question,
+                consensus_summary=consensus_summary,
+                fallback_query=query_used,
+            )
+            execution = agent_result.execution
+            tool_called = agent_result.tool_called
+            tool_query = execution.query_used
+            query_used = execution.query_used
+            if execution.status == "error":
+                return FactCheckSummary(
+                    status="error",
+                    query_used=query_used,
+                    tool_called=tool_called,
+                    tool_query=tool_query,
+                    detail=f"Error al consultar Google Fact Check API: {execution.error}",
+                )
+            claims = execution.claims
+            llm_truth_pct = agent_result.consensus_truth_percentage
+            llm_reality_summary = agent_result.reality_summary
+            llm_comparison = agent_result.comparison_explanation
+        else:
+            try:
+                claims = self._filter_and_rank_claims(
+                    question,
+                    self.client.search_claims(query_used),
+                )
+                tool_called = True
+                tool_query = query_used
+            except Exception as exc:
+                logger.warning("Google Fact Check API request failed: %s", exc)
+                return FactCheckSummary(
+                    status="error",
+                    query_used=query_used,
+                    detail=f"Error al consultar Google Fact Check API: {exc}",
+                )
 
         if not claims:
             return FactCheckSummary(
                 status="no_claims_found",
                 query_used=query_used,
+                tool_called=tool_called,
+                tool_query=tool_query,
                 detail="Google Fact Check no devolvió verificaciones publicadas para esta consulta.",
             )
 
         most_accurate, ranking, overall_verdict = self._rank_media_against_claims(
             sources, claims
         )
+        fact_check_links = self._extract_fact_check_links(claims)
+        fallback_pct, fallback_comp = self._deterministic_consensus_comparison(
+            consensus_summary=consensus_summary,
+            claims=claims,
+            ranking=ranking,
+        )
+        consensus_truth_pct = (
+            (llm_truth_pct if llm_truth_pct is not None else fallback_pct)
+            if overall_verdict is not None
+            else None
+        )
+        reality_summary = llm_reality_summary or self._build_fallback_reality_summary(claims)
+        comparison_explanation = llm_comparison or fallback_comp
+
         summary = FactCheckSummary(
             status="checked",
             query_used=query_used,
             overall_verdict=overall_verdict,
+            consensus_truth_percentage=consensus_truth_pct,
+            reality_summary=reality_summary,
+            comparison_explanation=comparison_explanation,
+            fact_check_links=fact_check_links,
+            tool_called=tool_called,
+            tool_query=tool_query,
             claims=claims,
             most_accurate_media=most_accurate,
             media_ranking=ranking,

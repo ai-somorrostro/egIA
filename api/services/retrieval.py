@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -43,6 +45,84 @@ class RetrievalResult:
     query_vector: list[float]
     articles: list[SourceArticle]
     total_hits: int
+    similarity_threshold: float = 0.80
+
+
+_QUERY_TOKEN_RE = re.compile(r"[a-z0-9áéíóúüñ]{4,}", re.IGNORECASE)
+_QUERY_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "cierto", "verdad", "falso", "falsa", "bulo", "bulos", "mentira", "rumor", "rumores",
+        "sobre", "entre", "desde", "hasta", "hacia", "segun", "para", "como", "cuando",
+        "donde", "quien", "quienes", "cual", "cuales", "cuanto", "cuanta", "todos", "todas",
+        "unos", "unas", "este", "esta", "estos", "estas", "ese", "esa", "esos", "esas",
+        "aquel", "aquella", "noticia", "noticias", "medio", "medios", "periodico", "periodicos",
+        "dicen", "dice", "pasa", "paso", "pasado", "ocurre", "ocurrido", "sabe", "sabemos",
+        "haber", "tener", "hacer", "puede", "pueden", "siendo", "estan", "estaba", "fueron",
+        "sera", "seran", "espana", "espanol", "espanola", "espanoles", "madrid", "ano", "anos",
+        "mas", "menos", "mayor", "menor", "nuevo", "nueva", "nuevos", "nuevas", "gran",
+        "supone", "supondra", "prohibira", "obligatorias", "obligatorio",
+    }
+)
+
+
+def _strip_accents(text: str) -> str:
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in normalized if not unicodedata.combining(ch))
+
+
+def _extract_query_stems(question: str) -> list[str]:
+    cleaned = _strip_accents(question.lower())
+    stems: list[str] = []
+    seen: set[str] = set()
+    for token in _QUERY_TOKEN_RE.findall(cleaned):
+        if token in _QUERY_STOPWORDS:
+            continue
+        stem = token[:5] if len(token) >= 5 else token
+        if stem not in seen:
+            seen.add(stem)
+            stems.append(stem)
+    return stems
+
+
+def _passes_lexical_guard(
+    *,
+    question_stems: list[str],
+    cosine_score: float,
+    title: str,
+    chunks: list[dict[str, Any]],
+) -> bool:
+    """Filter out unrelated borderline kNN hits that share no topic stems with the query."""
+    if not question_stems or cosine_score >= 0.56:
+        return True
+    haystack = _strip_accents(
+        f"{title} " + " ".join(c.get("chunk_text", "") for c in chunks)
+    ).lower()
+    haystack_words = re.findall(r"[a-z0-9]+", haystack)
+    matched = 0
+    for stem in question_stems:
+        if any(w.startswith(stem[:4]) for w in haystack_words):
+            matched += 1
+    if cosine_score < 0.48 and len(question_stems) >= 2:
+        return matched >= 2
+    return matched >= 1
+
+
+def _clean_snippet_markdown(text: str) -> str:
+    """Strip common Markdown syntax from ES news chunks for clean plain-text snippets."""
+    cleaned = text.strip()
+    if not cleaned:
+        return ""
+    cleaned = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = re.sub(r"(?m)^#{1,6}\s+", "", cleaned)
+    cleaned = re.sub(r"(?m)^>\s?", "", cleaned)
+    cleaned = re.sub(r"(?m)^[-*+]\s+", "", cleaned)
+    cleaned = re.sub(r"\*\*([^*]+)\*\*", r"\1", cleaned)
+    cleaned = re.sub(r"__([^_]+)__", r"\1", cleaned)
+    cleaned = re.sub(r"(?<!\w)\*([^*\n]+)\*(?!\w)", r"\1", cleaned)
+    cleaned = re.sub(r"`([^`\n]+)`", r"\1", cleaned)
+    cleaned = cleaned.replace("**", "")
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _es_cosine_score(raw_score: Any) -> float:
@@ -189,7 +269,12 @@ class SemanticRetriever:
             knn_body["filter"] = filters[0] if len(filters) == 1 else {"bool": {"filter": filters}}
 
         if not self.es_client.indices.exists(index=self.es_config.index_name):
-            return RetrievalResult(query_vector=query_vector, articles=[], total_hits=0)
+            return RetrievalResult(
+                query_vector=query_vector,
+                articles=[],
+                total_hits=0,
+                similarity_threshold=threshold,
+            )
 
         response = self.es_client.search(
             index=self.es_config.index_name,
@@ -222,8 +307,14 @@ class SemanticRetriever:
             )
 
         if not chunks_by_article:
-            return RetrievalResult(query_vector=query_vector, articles=[], total_hits=len(hits))
+            return RetrievalResult(
+                query_vector=query_vector,
+                articles=[],
+                total_hits=len(hits),
+                similarity_threshold=threshold,
+            )
 
+        question_stems = _extract_query_stems(question)
         ranked_groups: list[tuple[str, float, list[dict[str, Any]]]] = []
         for article_id, article_chunks in chunks_by_article.items():
             ordered_chunks = sorted(
@@ -231,9 +322,30 @@ class SemanticRetriever:
                 key=lambda item: (-item["score"], item["chunk_index"], item["chunk_id"]),
             )[: self.rag_config.max_chunks_per_article]
             max_score = ordered_chunks[0]["score"]
+            title_text = str(ordered_chunks[0]["_source"].get("title") or "")
+            if not _passes_lexical_guard(
+                question_stems=question_stems,
+                cosine_score=max_score,
+                title=title_text,
+                chunks=ordered_chunks,
+            ):
+                continue
             ranked_groups.append((article_id, max_score, ordered_chunks))
 
+        if not ranked_groups:
+            return RetrievalResult(
+                query_vector=query_vector,
+                articles=[],
+                total_hits=len(hits),
+                similarity_threshold=threshold,
+            )
+
         ranked_groups.sort(key=lambda item: (-item[1], item[0]))
+        best_score = ranked_groups[0][1]
+        if best_score >= 0.55:
+            min_relative = max(threshold, best_score - 0.16)
+            ranked_groups = [g for g in ranked_groups if g[1] >= min_relative]
+
         chosen_groups = _select_diverse_articles(
             ranked_groups,
             limit=target_articles,
@@ -281,7 +393,7 @@ class SemanticRetriever:
                     topic=str(meta.get("topic") or lead_src.get("topic") or "").strip(),
                     section=meta.get("section") or lead_src.get("section"),
                     score=max_score,
-                    snippet=source_chunks[0].chunk_text,
+                    snippet=_clean_snippet_markdown(source_chunks[0].chunk_text),
                     chunks=source_chunks,
                 )
             )
@@ -290,4 +402,5 @@ class SemanticRetriever:
             query_vector=query_vector,
             articles=sources,
             total_hits=len(hits),
+            similarity_threshold=threshold,
         )
