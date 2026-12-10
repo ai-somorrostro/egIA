@@ -98,6 +98,8 @@ def get_daily_articles_report(
     conn: psycopg.Connection[Any],
     *,
     target_date: date | None = None,
+    media_slug: str | None = None,
+    topic_slug: str | None = None,
     limit: int = 50,
 ) -> list[dict[str, Any]]:
     """Fetch articles for ``target_date`` (or latest available published_date) using the date index."""
@@ -121,11 +123,21 @@ def get_daily_articles_report(
         JOIN target ON a.published_date = target.day
         JOIN media_sources m ON m.media_id = a.media_id
         JOIN topics tp ON tp.topic_id = a.topic_id
+        WHERE (%(media_slug)s::text IS NULL OR m.slug = %(media_slug)s)
+          AND (%(topic_slug)s::text IS NULL OR tp.slug = %(topic_slug)s)
         ORDER BY a.published_at_utc DESC NULLS LAST, m.slug
         LIMIT %(limit)s;
     """
     with conn.cursor(row_factory=dict_row) as cur:
-        cur.execute(sql, {"target_date": target_date, "limit": limit})
+        cur.execute(
+            sql,
+            {
+                "target_date": target_date,
+                "media_slug": media_slug,
+                "topic_slug": topic_slug,
+                "limit": limit,
+            },
+        )
         return list(cur.fetchall())
 
 

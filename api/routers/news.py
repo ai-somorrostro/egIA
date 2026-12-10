@@ -46,11 +46,18 @@ def _open_pg_connection(settings: APISettings) -> Any:
 @router.get("/daily", response_model=list[DailyArticleItem], summary="Noticias del día")
 def daily_news(
     target_date: date | None = Query(default=None, description="Fecha YYYY-MM-DD"),
+    media: str | None = Query(default=None, description="Slug del medio"),
+    topic: str | None = Query(default=None, description="Slug de la temática"),
     limit: int = Query(default=50, ge=1, le=200),
     settings: APISettings = Depends(get_settings),
 ) -> list[DailyArticleItem]:
+    kwargs: dict[str, Any] = {"target_date": target_date, "limit": limit}
+    if media:
+        kwargs["media_slug"] = media
+    if topic:
+        kwargs["topic_slug"] = topic
     with _open_pg_connection(settings) as conn:
-        rows = get_daily_articles_report(conn, target_date=target_date, limit=limit)
+        rows = get_daily_articles_report(conn, **kwargs)
     return [DailyArticleItem(**row) for row in rows]
 
 

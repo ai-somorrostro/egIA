@@ -16,6 +16,26 @@
     { media: "okdiario", display_name: "OKDIARIO" },
   ];
 
+  const TOPIC_LABELS = {
+    politica_nacional: "Política nacional",
+    economia: "Economía",
+    sociedad: "Sociedad",
+    internacional: "Internacional",
+    ciencia_tecnologia: "Ciencia y tecnología",
+    opinion: "Opinión",
+    actualidad: "Actualidad",
+  };
+
+  const mainContent = document.getElementById("main-content");
+  const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-view]"));
+  const viewSections = {
+    query: document.getElementById("view-query"),
+    daily: document.getElementById("view-daily"),
+    search: document.getElementById("view-search"),
+    media: document.getElementById("view-media"),
+  };
+
+  // Query view elements
   const form = document.getElementById("query-form");
   const questionInput = document.getElementById("question-input");
   const charCounter = document.getElementById("composer-hint");
@@ -39,7 +59,6 @@
   const mediaCheckboxes = document.getElementById("media-checkboxes");
   const clearFiltersBtn = document.getElementById("clear-filters-btn");
 
-  const mainContent = document.getElementById("main-content");
   const statusBanner = document.getElementById("status-banner");
   const resultsSection = document.getElementById("results-section");
 
@@ -70,6 +89,54 @@
   const sourcesCountBadge = document.getElementById("sources-count-badge");
   const sourcesList = document.getElementById("sources-list");
 
+  // Daily view elements
+  const dailyForm = document.getElementById("daily-form");
+  const dailyDateInput = document.getElementById("daily-date");
+  const dailyMediaSelect = document.getElementById("daily-media");
+  const dailyTopicSelect = document.getElementById("daily-topic");
+  const dailyLimitInput = document.getElementById("daily-limit");
+  const dailyRefreshBtn = document.getElementById("daily-refresh-btn");
+  const dailyStatus = document.getElementById("daily-status");
+  const dailyResults = document.getElementById("daily-results");
+
+  // Lexical search view elements
+  const lexicalSearchForm = document.getElementById("lexical-search-form");
+  const lexicalQInput = document.getElementById("lexical-q");
+  const lexicalMediaSelect = document.getElementById("lexical-media");
+  const lexicalTopicSelect = document.getElementById("lexical-topic");
+  const lexicalLimitInput = document.getElementById("lexical-limit");
+  const lexicalSubmitBtn = document.getElementById("lexical-submit-btn");
+  const searchStatus = document.getElementById("search-status");
+  const searchResults = document.getElementById("search-results");
+
+  // Media stats view elements
+  const mediaRefreshBtn = document.getElementById("media-refresh-btn");
+  const mediaSummaryKpis = document.getElementById("media-summary-kpis");
+  const mediaStatus = document.getElementById("media-status");
+  const mediaTableWrap = document.getElementById("media-table-wrap");
+  const mediaStatsTbody = document.getElementById("media-stats-tbody");
+
+  // Article detail modal elements
+  const articleModal = document.getElementById("article-modal");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+  const modalLoading = document.getElementById("modal-loading");
+  const modalError = document.getElementById("modal-error");
+  const modalContent = document.getElementById("modal-content");
+  const modalArticleMedia = document.getElementById("modal-article-media");
+  const modalArticleTopic = document.getElementById("modal-article-topic");
+  const modalArticleSection = document.getElementById("modal-article-section");
+  const modalArticleTitle = document.getElementById("modal-article-title");
+  const modalArticleMeta = document.getElementById("modal-article-meta");
+  const modalArticleDescription = document.getElementById("modal-article-description");
+  const modalArticleChips = document.getElementById("modal-article-chips");
+  const modalArticleFigure = document.getElementById("modal-article-figure");
+  const modalArticleImage = document.getElementById("modal-article-image");
+  const modalArticleBody = document.getElementById("modal-article-body");
+  const modalFactchecksSection = document.getElementById("modal-factchecks-section");
+  const modalFactchecksList = document.getElementById("modal-factchecks-list");
+  const modalArticleExternalLink = document.getElementById("modal-article-external-link");
+
+  // Muppet reporter
   const muppetStage = document.getElementById("muppet-stage");
   const muppetFrames = {
     closed: document.getElementById("muppet-closed"),
@@ -79,6 +146,11 @@
 
   let activeTypingTimer = null;
   let activeMouthTimer = null;
+  let mediaDisplayMap = new Map(
+    FALLBACK_OUTLETS.map((o) => [o.media, o.display_name])
+  );
+  let loadedViews = { daily: false, media: false };
+  let lastFocusedTrigger = null;
 
   const VERDICT_META = {
     true: {
@@ -127,6 +199,13 @@
     return div.innerHTML;
   }
 
+  function safeHttpUrl(url) {
+    if (!url || typeof url !== "string") return "#";
+    const trimmed = url.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return "#";
+  }
+
   function formatApiError(body, status) {
     if (!body || typeof body !== "object") {
       return `Error HTTP ${status}`;
@@ -143,6 +222,7 @@
           const loc = Array.isArray(item.loc) ? item.loc[item.loc.length - 1] : "";
           const fieldLabels = {
             question: "Pregunta",
+            q: "Búsqueda",
             top_articles: "Máximo de noticias",
             similarity_threshold: "Similitud mínima",
             date_from: "Fecha desde",
@@ -171,6 +251,64 @@
     });
   }
 
+  function formatNumberEs(num) {
+    if (num == null || Number.isNaN(Number(num))) return "—";
+    return Number(num).toLocaleString("es-ES");
+  }
+
+  function showBannerIn(el, kind, message, actionButton = null) {
+    el.className = `status-banner ${kind}`;
+    el.innerHTML = "";
+    if (kind === "loading") {
+      const spinner = document.createElement("span");
+      spinner.className = "spinner-ring";
+      spinner.setAttribute("aria-hidden", "true");
+      el.appendChild(spinner);
+    }
+    const textSpan = document.createElement("span");
+    textSpan.textContent = message;
+    el.appendChild(textSpan);
+    if (actionButton) {
+      el.appendChild(document.createElement("br"));
+      el.appendChild(actionButton);
+    }
+    el.classList.remove("hidden");
+  }
+
+  function hideBanner(el) {
+    el.classList.add("hidden");
+    el.textContent = "";
+  }
+
+  // View switching
+  function switchView(viewName) {
+    Object.entries(viewSections).forEach(([key, sec]) => {
+      if (sec) sec.classList.toggle("hidden", key !== viewName);
+    });
+    navButtons.forEach((btn) => {
+      const active = btn.dataset.view === viewName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    if (viewName !== "query") {
+      stopMuppetAndTyping({ hideStage: true });
+    }
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    if (viewName === "daily" && !loadedViews.daily) {
+      loadDailyNews();
+    } else if (viewName === "media" && !loadedViews.media) {
+      loadMediaStatsView();
+    }
+  }
+
+  navButtons.forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
+  // Query composer helpers
   function updateCounter() {
     charCounter.textContent = `${questionInput.value.length} / 1000`;
   }
@@ -221,9 +359,17 @@
     setPanelOpen(filtersPanel, filtersToggle, false);
   }
 
-  function renderMediaCheckboxes(outlets) {
+  function renderMediaControls(outlets) {
     mediaCheckboxes.innerHTML = "";
+    const previousLexicalMedia = lexicalMediaSelect.value;
+    const previousDailyMedia = dailyMediaSelect.value;
+    lexicalMediaSelect.innerHTML = '<option value="">Todos los medios</option>';
+    dailyMediaSelect.innerHTML = '<option value="">Todos los medios</option>';
+
     outlets.forEach((outlet) => {
+      const displayName = outlet.display_name || outlet.media;
+      mediaDisplayMap.set(outlet.media, displayName);
+
       const label = document.createElement("label");
       label.className = "media-check-item";
       const input = document.createElement("input");
@@ -232,55 +378,55 @@
       input.value = outlet.media;
       input.addEventListener("change", updateActiveFiltersCount);
       const span = document.createElement("span");
-      span.textContent = outlet.display_name || outlet.media;
+      span.textContent = displayName;
       label.appendChild(input);
       label.appendChild(span);
       mediaCheckboxes.appendChild(label);
+
+      const lexicalOpt = document.createElement("option");
+      lexicalOpt.value = outlet.media;
+      lexicalOpt.textContent = displayName;
+      lexicalMediaSelect.appendChild(lexicalOpt);
+
+      const dailyOpt = document.createElement("option");
+      dailyOpt.value = outlet.media;
+      dailyOpt.textContent = displayName;
+      dailyMediaSelect.appendChild(dailyOpt);
     });
+
+    if (previousLexicalMedia) {
+      lexicalMediaSelect.value = previousLexicalMedia;
+    }
+    if (previousDailyMedia) {
+      dailyMediaSelect.value = previousDailyMedia;
+    }
+  }
+
+  async function fetchMediaCatalogData() {
+    const resp = await fetch("/api/v1/news/media");
+    const body = await resp.json();
+    if (!resp.ok) {
+      throw new Error(formatApiError(body, resp.status));
+    }
+    return Array.isArray(body) ? body : [];
   }
 
   async function loadMediaCatalog() {
     try {
-      const resp = await fetch("/api/v1/news/media");
-      if (!resp.ok) throw new Error("catalog error");
-      const rows = await resp.json();
-      if (Array.isArray(rows) && rows.length > 0) {
-        renderMediaCheckboxes(rows);
+      const rows = await fetchMediaCatalogData();
+      if (rows.length > 0) {
+        renderMediaControls(rows);
         return;
       }
     } catch {
       // Fallback to static outlet list when Postgres catalog is unavailable.
     }
-    renderMediaCheckboxes(FALLBACK_OUTLETS);
+    renderMediaControls(FALLBACK_OUTLETS);
   }
 
-  function showStatus(kind, message, actionButton = null) {
-    statusBanner.className = `status-banner ${kind}`;
-    statusBanner.innerHTML = "";
-    if (kind === "loading") {
-      const spinner = document.createElement("span");
-      spinner.className = "spinner-ring";
-      spinner.setAttribute("aria-hidden", "true");
-      statusBanner.appendChild(spinner);
-    }
-    const textSpan = document.createElement("span");
-    textSpan.textContent = message;
-    statusBanner.appendChild(textSpan);
-    if (actionButton) {
-      statusBanner.appendChild(document.createElement("br"));
-      statusBanner.appendChild(actionButton);
-    }
-    statusBanner.classList.remove("hidden");
-  }
-
-  function hideStatus() {
-    statusBanner.classList.add("hidden");
-    statusBanner.textContent = "";
-  }
-
-  function stripMarkdownToPlain(text) {
+  function stripMarkdownToPlain(text, { trim = true } = {}) {
     if (!text) return "";
-    return String(text)
+    const cleaned = String(text)
       .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/^#{1,6}\s+/gm, "")
@@ -291,8 +437,8 @@
       .replace(/(^|\s)\*([^*\n]+)\*(?=$|[\s.,;:!?])/g, "$1$2")
       .replace(/(^|\s)_([^_\n]+)_(?=$|[\s.,;:!?])/g, "$1$2")
       .replace(/`([^`\n]+)`/g, "$1")
-      .replace(/\*\*/g, "")
-      .trim();
+      .replace(/\*\*/g, "");
+    return trim ? cleaned.trim() : cleaned;
   }
 
   function formatConsensusWithCitations(text) {
@@ -365,7 +511,6 @@
       truthValue.textContent = `${pct.toFixed(1)}%`;
       truthProgressbar.classList.remove("hidden");
       truthProgressbar.setAttribute("aria-valuenow", String(Math.round(pct)));
-      // Color the consensus alignment bar neutrally/consistently so "100% aligns with debunk" doesn't clash with "Falso".
       const barTone =
         fc.overall_verdict === "false" || fc.overall_verdict === "mostly_false"
           ? ""
@@ -409,7 +554,7 @@
 
     const left = document.createElement("div");
     const a = document.createElement("a");
-    a.href = link.url;
+    a.href = safeHttpUrl(link.url);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.textContent = link.title || link.url;
@@ -589,7 +734,7 @@
         .slice(0, 3)
         .map(
           (url, i) =>
-            `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Enlace ${
+            `<a href="${escapeHtml(safeHttpUrl(url))}" target="_blank" rel="noopener noreferrer">Enlace ${
               i + 1
             }</a>`
         )
@@ -651,7 +796,7 @@
             <span class="news-sim">${simPct.toFixed(1)}%</span>
           </div>
           <h3 class="news-headline">
-            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">
+            <a href="${escapeHtml(safeHttpUrl(src.url))}" target="_blank" rel="noopener noreferrer">
               ${escapeHtml(src.title)}
             </a>
           </h3>
@@ -659,9 +804,18 @@
         <p class="news-snippet">${escapeHtml(shortSnippet)}</p>
         <div class="news-card-footer">
           <span>${escapeHtml(authors)} · ${escapeHtml(dateStr)}</span>
-          <a class="news-link" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">
-            Leer noticia →
-          </a>
+          <div class="news-card-actions">
+            <button type="button" class="secondary-btn" data-article-id="${escapeHtml(
+              src.article_id
+            )}">
+              Ver ficha
+            </button>
+            <a class="news-link" href="${escapeHtml(
+              safeHttpUrl(src.url)
+            )}" target="_blank" rel="noopener noreferrer">
+              Medio →
+            </a>
+          </div>
         </div>
       `;
       sourcesList.appendChild(card);
@@ -671,7 +825,7 @@
   async function executeQuery(overrideThreshold = null) {
     const question = questionInput.value.trim();
     if (question.length < 3) {
-      showStatus("error", "Escribe una pregunta de al menos 3 caracteres.");
+      showBannerIn(statusBanner, "error", "Escribe una pregunta de al menos 3 caracteres.");
       questionInput.focus();
       return;
     }
@@ -687,7 +841,8 @@
 
     const rawTopArticles = Number(topArticlesInput.value || 25);
     if (!Number.isFinite(rawTopArticles) || rawTopArticles < 1 || rawTopArticles > 200) {
-      showStatus(
+      showBannerIn(
+        statusBanner,
         "error",
         "El máximo de noticias a analizar debe estar entre 1 y 200."
       );
@@ -714,7 +869,8 @@
     mainContent.classList.add("has-activity");
     resultsSection.classList.add("hidden");
     truthProgressFill.style.width = "0%";
-    showStatus(
+    showBannerIn(
+      statusBanner,
       "loading",
       `Buscando noticias (>= ${thresholdPct}%), resumiendo consenso y contrastando con Google Fact Check…`
     );
@@ -739,7 +895,8 @@
           retryBtn.textContent = "Reintentar con 60% de similitud";
           retryBtn.addEventListener("click", () => executeQuery(60));
         }
-        showStatus(
+        showBannerIn(
+          statusBanner,
           "empty",
           `${body.consensus_summary} (ninguna noticia relevante superó el ${thresholdPct}%).`,
           retryBtn
@@ -747,7 +904,7 @@
         return;
       }
 
-      hideStatus();
+      hideBanner(statusBanner);
       renderVerdictBlock(body);
       renderRealityBlock(body.fact_check || {});
       renderConsensusBlock(body);
@@ -755,7 +912,8 @@
       renderSources(body.sources || []);
       resultsSection.classList.remove("hidden");
     } catch (err) {
-      showStatus(
+      showBannerIn(
+        statusBanner,
         "error",
         `No se pudo completar la consulta: ${err instanceof Error ? err.message : String(err)}`
       );
@@ -764,6 +922,487 @@
     }
   }
 
+  function formatLexicalSnippet(rawSnippet) {
+    if (!rawSnippet) return "";
+    const parts = String(rawSnippet).split(/(<b>[\s\S]*?<\/b>)/gi);
+    const htmlParts = parts
+      .map((part) => {
+        if (!part) return "";
+        const boldMatch = part.match(/^<b>([\s\S]*?)<\/b>$/i);
+        if (boldMatch) {
+          const cleanTerm = stripMarkdownToPlain(
+            boldMatch[1].replace(/<[^>]+>/g, " "),
+            { trim: false }
+          )
+            .replace(/\s+/g, " ")
+            .trim();
+          if (!cleanTerm) return "";
+          return `<mark class="search-hit">${escapeHtml(cleanTerm)}</mark>`;
+        }
+        const cleanText = stripMarkdownToPlain(
+          part.replace(/<[^>]+>/g, " "),
+          { trim: false }
+        ).replace(/\s+/g, " ");
+        return escapeHtml(cleanText);
+      })
+      .filter(Boolean);
+    return htmlParts.join("").trim();
+  }
+
+  // Daily News view (GET /api/v1/news/daily)
+  function renderNewsArticleCard(
+    item,
+    { snippet = null, badgeText = null, badgeTitle = "" } = {}
+  ) {
+    const mediaName = mediaDisplayMap.get(item.media) || item.media;
+    const topicLabel = TOPIC_LABELS[item.topic] || item.topic || "";
+    const dateLabel = formatDateEs(item.published_at_utc || item.published_date);
+    const snippetHtml = snippet ? formatLexicalSnippet(snippet) : "";
+
+    const card = document.createElement("article");
+    card.className = "news-card";
+    card.innerHTML = `
+      <div>
+        <div class="news-card-meta">
+          <span class="news-outlet" title="${escapeHtml(mediaName)}">${escapeHtml(mediaName)}</span>
+          ${
+            badgeText
+              ? `<span class="news-sim"${
+                  badgeTitle ? ` title="${escapeHtml(badgeTitle)}"` : ""
+                }>${escapeHtml(badgeText)}</span>`
+              : topicLabel
+              ? `<span class="topic-pill">${escapeHtml(topicLabel)}</span>`
+              : ""
+          }
+        </div>
+        <h3 class="news-headline">
+          <a href="${escapeHtml(safeHttpUrl(item.url))}" target="_blank" rel="noopener noreferrer">
+            ${escapeHtml(item.title)}
+          </a>
+        </h3>
+      </div>
+      ${
+        snippetHtml
+          ? `<p class="news-snippet">${snippetHtml}</p>`
+          : ""
+      }
+      <div class="news-card-footer">
+        <span>${escapeHtml(dateLabel)} · ${formatNumberEs(item.word_count)} palabras</span>
+        <div class="news-card-actions">
+          <button type="button" class="secondary-btn" data-article-id="${escapeHtml(
+            item.article_id
+          )}">
+            Ver ficha
+          </button>
+          <a class="news-link" href="${escapeHtml(
+            safeHttpUrl(item.url)
+          )}" target="_blank" rel="noopener noreferrer">
+            Leer →
+          </a>
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
+  async function loadDailyNews() {
+    loadedViews.daily = true;
+    dailyRefreshBtn.disabled = true;
+    dailyResults.innerHTML = "";
+    showBannerIn(dailyStatus, "loading", "Cargando noticias del día desde PostgreSQL…");
+
+    const selectedMedia = dailyMediaSelect.value;
+    const selectedTopic = dailyTopicSelect.value;
+    const rawLimit = Number(dailyLimitInput.value || 30);
+    const effectiveLimit =
+      Number.isFinite(rawLimit) && rawLimit >= 1 && rawLimit <= 200
+        ? Math.round(rawLimit)
+        : 30;
+
+    const params = new URLSearchParams();
+    if (dailyDateInput.value) params.set("target_date", dailyDateInput.value);
+    if (selectedMedia) params.set("media", selectedMedia);
+    if (selectedTopic) params.set("topic", selectedTopic);
+    params.set("limit", String(effectiveLimit));
+
+    try {
+      const resp = await fetch(`/api/v1/news/daily?${params.toString()}`);
+      const body = await resp.json();
+      if (!resp.ok) {
+        throw new Error(formatApiError(body, resp.status));
+      }
+      let rows = Array.isArray(body) ? body : [];
+      const backendIgnoredFilter =
+        (selectedMedia && rows.some((r) => r.media !== selectedMedia)) ||
+        (selectedTopic && rows.some((r) => r.topic !== selectedTopic));
+      if (backendIgnoredFilter && effectiveLimit < 200) {
+        const fallbackParams = new URLSearchParams(params);
+        fallbackParams.set("limit", "200");
+        const fallbackResp = await fetch(
+          `/api/v1/news/daily?${fallbackParams.toString()}`
+        );
+        if (fallbackResp.ok) {
+          const fallbackBody = await fallbackResp.json();
+          if (Array.isArray(fallbackBody)) rows = fallbackBody;
+        }
+      }
+      const filteredRows = rows
+        .filter((r) => {
+          if (selectedMedia && r.media !== selectedMedia) return false;
+          if (selectedTopic && r.topic !== selectedTopic) return false;
+          return true;
+        })
+        .slice(0, effectiveLimit);
+
+      if (filteredRows.length === 0) {
+        showBannerIn(
+          dailyStatus,
+          "empty",
+          "No se encontraron noticias para los filtros seleccionados."
+        );
+        return;
+      }
+      hideBanner(dailyStatus);
+      filteredRows.forEach((item) => {
+        dailyResults.appendChild(renderNewsArticleCard(item));
+      });
+    } catch (err) {
+      showBannerIn(
+        dailyStatus,
+        "error",
+        `No se pudieron cargar las noticias diarias: ${
+          err instanceof Error ? err.message : String(err)
+        }`
+      );
+    } finally {
+      dailyRefreshBtn.disabled = false;
+    }
+  }
+
+  // Lexical Search view (GET /api/v1/news/search?q=...)
+  async function runLexicalSearch() {
+    const q = lexicalQInput.value.trim();
+    if (q.length < 2) {
+      showBannerIn(searchStatus, "error", "Introduce al menos 2 caracteres para buscar.");
+      lexicalQInput.focus();
+      return;
+    }
+
+    lexicalSubmitBtn.disabled = true;
+    searchResults.innerHTML = "";
+    showBannerIn(searchStatus, "loading", `Buscando «${q}» en PostgreSQL…`);
+
+    const params = new URLSearchParams({ q });
+    if (lexicalMediaSelect.value) params.set("media", lexicalMediaSelect.value);
+    if (lexicalTopicSelect.value) params.set("topic", lexicalTopicSelect.value);
+    const limitVal = Number(lexicalLimitInput.value || 15);
+    if (Number.isFinite(limitVal) && limitVal >= 1 && limitVal <= 50) {
+      params.set("limit", String(Math.round(limitVal)));
+    }
+
+    try {
+      const resp = await fetch(`/api/v1/news/search?${params.toString()}`);
+      const body = await resp.json();
+      if (!resp.ok) {
+        throw new Error(formatApiError(body, resp.status));
+      }
+      if (!Array.isArray(body) || body.length === 0) {
+        showBannerIn(
+          searchStatus,
+          "empty",
+          `No hubo coincidencias léxicas para «${q}» en PostgreSQL.`
+        );
+        return;
+      }
+      hideBanner(searchStatus);
+      body.forEach((item) => {
+        const rankLabel =
+          typeof item.rank === "number"
+            ? `Relevancia ${item.rank.toFixed(2)}`
+            : null;
+        searchResults.appendChild(
+          renderNewsArticleCard(item, {
+            snippet: item.snippet,
+            badgeText: rankLabel,
+            badgeTitle:
+              "Puntuación de relevancia léxica en PostgreSQL (ts_rank_cd)",
+          })
+        );
+      });
+    } catch (err) {
+      showBannerIn(
+        searchStatus,
+        "error",
+        `Error en la búsqueda léxica: ${err instanceof Error ? err.message : String(err)}`
+      );
+    } finally {
+      lexicalSubmitBtn.disabled = false;
+    }
+  }
+
+  // Media Stats view (GET /api/v1/news/media)
+  async function loadMediaStatsView() {
+    loadedViews.media = true;
+    mediaRefreshBtn.disabled = true;
+    mediaSummaryKpis.classList.add("hidden");
+    mediaTableWrap.classList.add("hidden");
+    mediaStatsTbody.innerHTML = "";
+    showBannerIn(mediaStatus, "loading", "Consultando estadísticas por medio en PostgreSQL…");
+
+    try {
+      const rows = await fetchMediaCatalogData();
+      if (!rows.length) {
+        showBannerIn(mediaStatus, "empty", "No hay medios registrados en PostgreSQL.");
+        return;
+      }
+
+      renderMediaControls(rows);
+      hideBanner(mediaStatus);
+
+      const totalArticles = rows.reduce((acc, r) => acc + (Number(r.articles) || 0), 0);
+      const totalWords = rows.reduce((acc, r) => acc + (Number(r.total_words) || 0), 0);
+      const avgWordsOverall = totalArticles > 0 ? Math.round(totalWords / totalArticles) : 0;
+
+      mediaSummaryKpis.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Medios activos</div>
+          <div class="kpi-value">${formatNumberEs(rows.length)}</div>
+        </div>
+        <div class="kpi-card accent-tropical">
+          <div class="kpi-label">Artículos indexados</div>
+          <div class="kpi-value">${formatNumberEs(totalArticles)}</div>
+        </div>
+        <div class="kpi-card accent-saffron">
+          <div class="kpi-label">Palabras totales</div>
+          <div class="kpi-value">${formatNumberEs(totalWords)}</div>
+        </div>
+        <div class="kpi-card accent-slate">
+          <div class="kpi-label">Media palabras / artículo</div>
+          <div class="kpi-value">${formatNumberEs(avgWordsOverall)}</div>
+        </div>
+      `;
+      mediaSummaryKpis.classList.remove("hidden");
+
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const range =
+          row.oldest_date || row.newest_date
+            ? `${formatDateEs(row.oldest_date)} — ${formatDateEs(row.newest_date)}`
+            : "Sin fechas";
+        tr.innerHTML = `
+          <td>
+            <div class="media-outlet-cell">
+              <strong>${escapeHtml(row.display_name || row.media)}</strong>
+            </div>
+          </td>
+          <td class="num-col"><strong>${formatNumberEs(row.articles)}</strong></td>
+          <td class="num-col">${formatNumberEs(row.total_words)}</td>
+          <td class="num-col">${
+            row.avg_words != null ? formatNumberEs(Math.round(Number(row.avg_words))) : "—"
+          }</td>
+          <td class="date-range-col">${escapeHtml(range)}</td>
+          <td class="actions-col">
+            <button
+              type="button"
+              class="secondary-btn icon-action-btn"
+              data-filter-media="${escapeHtml(row.media)}"
+              aria-label="Buscar noticias en ${escapeHtml(row.display_name || row.media)}"
+              title="Buscar en ${escapeHtml(row.display_name || row.media)}"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </td>
+        `;
+        mediaStatsTbody.appendChild(tr);
+      });
+      mediaTableWrap.classList.remove("hidden");
+    } catch (err) {
+      showBannerIn(
+        mediaStatus,
+        "error",
+        `No se pudo cargar el catálogo de medios: ${
+          err instanceof Error ? err.message : String(err)
+        }`
+      );
+    } finally {
+      mediaRefreshBtn.disabled = false;
+    }
+  }
+
+  // Article detail modal (GET /api/v1/news/articles/{article_id})
+  function closeArticleModal() {
+    if (typeof articleModal.close === "function" && articleModal.open) {
+      articleModal.close();
+    } else {
+      articleModal.removeAttribute("open");
+    }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
+  }
+
+  async function openArticleModal(articleId, triggerEl = null) {
+    if (!articleId) return;
+    lastFocusedTrigger = triggerEl;
+
+    modalContent.classList.add("hidden");
+    modalError.classList.add("hidden");
+    modalLoading.classList.remove("hidden");
+    modalArticleMedia.textContent = "Cargando…";
+    modalArticleTopic.textContent = "";
+    modalArticleSection.classList.add("hidden");
+
+    if (typeof articleModal.showModal === "function") {
+      if (!articleModal.open) articleModal.showModal();
+    } else {
+      articleModal.setAttribute("open", "true");
+    }
+
+    try {
+      const resp = await fetch(`/api/v1/news/articles/${encodeURIComponent(articleId)}`);
+      const body = await resp.json();
+      if (!resp.ok) {
+        throw new Error(formatApiError(body, resp.status));
+      }
+
+      modalArticleMedia.textContent = body.media_display_name || body.media;
+      modalArticleTopic.textContent = body.topic_display_name || body.topic || "Actualidad";
+      if (body.section) {
+        modalArticleSection.textContent = body.section;
+        modalArticleSection.classList.remove("hidden");
+      } else {
+        modalArticleSection.classList.add("hidden");
+      }
+
+      modalArticleTitle.textContent = body.title || "Sin título";
+      modalArticleMeta.textContent = `${formatDateEs(
+        body.published_at_utc || body.published_date
+      )} · ${formatNumberEs(body.word_count)} palabras · Idioma: ${body.language || "es"}`;
+
+      if (body.description) {
+        modalArticleDescription.textContent = body.description;
+        modalArticleDescription.classList.remove("hidden");
+      } else {
+        modalArticleDescription.classList.add("hidden");
+      }
+
+      modalArticleChips.innerHTML = "";
+      (body.authors || []).forEach((author) => {
+        const span = document.createElement("span");
+        span.className = "chip chip-author";
+        span.textContent = `Autor: ${author}`;
+        modalArticleChips.appendChild(span);
+      });
+      (body.tags || []).forEach((tag) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = `#${tag}`;
+        modalArticleChips.appendChild(span);
+      });
+
+      const imgUrl = safeHttpUrl(body.image_url);
+      if (imgUrl !== "#") {
+        modalArticleImage.src = imgUrl;
+        modalArticleImage.alt = body.title || "Imagen del artículo";
+        modalArticleFigure.classList.remove("hidden");
+      } else {
+        modalArticleFigure.classList.add("hidden");
+        modalArticleImage.removeAttribute("src");
+      }
+
+      modalArticleBody.textContent = body.body || "Sin contenido disponible.";
+
+      modalFactchecksList.innerHTML = "";
+      const fcs = Array.isArray(body.fact_checks) ? body.fact_checks : [];
+      if (fcs.length === 0) {
+        modalFactchecksSection.classList.add("hidden");
+      } else {
+        modalFactchecksSection.classList.remove("hidden");
+        fcs.forEach((fc) => {
+          const vMeta = VERDICT_META[fc.verdict] || VERDICT_META.unverified;
+          const div = document.createElement("div");
+          div.className = "modal-fc-item";
+          const evLinks = (fc.evidence_urls || [])
+            .map(
+              (u, idx) =>
+                `<a href="${escapeHtml(safeHttpUrl(u))}" target="_blank" rel="noopener noreferrer">Fuente ${
+                  idx + 1
+                }</a>`
+            )
+            .join(" · ");
+          div.innerHTML = `
+            <div class="block-header-line">
+              <strong>${escapeHtml(fc.claim_text)}</strong>
+              <span class="verdict-tag ${vMeta.cls}">${escapeHtml(
+            fc.verdict || vMeta.label
+          )}</span>
+            </div>
+            ${fc.explanation ? `<p class="prose-note">${escapeHtml(fc.explanation)}</p>` : ""}
+            <p class="meta-line">
+              ${escapeHtml(fc.source_api || "fact-check")} · ${formatDateEs(fc.checked_at)}
+              ${fc.confidence != null ? ` · Confianza: ${(fc.confidence * 100).toFixed(0)}%` : ""}
+              ${evLinks ? ` · ${evLinks}` : ""}
+            </p>
+          `;
+          modalFactchecksList.appendChild(div);
+        });
+      }
+
+      modalArticleExternalLink.href = safeHttpUrl(body.url);
+
+      modalLoading.classList.add("hidden");
+      modalContent.classList.remove("hidden");
+    } catch (err) {
+      modalLoading.classList.add("hidden");
+      showBannerIn(
+        modalError,
+        "error",
+        `No se pudo cargar el detalle del artículo: ${
+          err instanceof Error ? err.message : String(err)
+        }`
+      );
+    }
+  }
+
+  // Event delegation for "Ver ficha" buttons across all views
+  document.addEventListener("click", (event) => {
+    const articleBtn = event.target.closest("button[data-article-id]");
+    if (articleBtn) {
+      openArticleModal(articleBtn.getAttribute("data-article-id"), articleBtn);
+      return;
+    }
+
+    const filterMediaBtn = event.target.closest("button[data-filter-media]");
+    if (filterMediaBtn) {
+      const slug = filterMediaBtn.getAttribute("data-filter-media");
+      lexicalMediaSelect.value = slug || "";
+      switchView("search");
+      lexicalQInput.focus();
+    }
+  });
+
+  modalCloseBtn.addEventListener("click", closeArticleModal);
+  articleModal.addEventListener("click", (event) => {
+    if (event.target === articleModal) {
+      closeArticleModal();
+    }
+  });
+
+  // Query form & panels listeners
   questionInput.addEventListener("input", updateCounter);
   questionInput.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
@@ -835,6 +1474,21 @@
     event.preventDefault();
     executeQuery();
   });
+
+  dailyForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    loadDailyNews();
+  });
+  dailyDateInput.addEventListener("change", loadDailyNews);
+  dailyMediaSelect.addEventListener("change", loadDailyNews);
+  dailyTopicSelect.addEventListener("change", loadDailyNews);
+
+  lexicalSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    runLexicalSearch();
+  });
+
+  mediaRefreshBtn.addEventListener("click", loadMediaStatsView);
 
   updateCounter();
   updateThresholdUI();

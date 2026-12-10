@@ -724,9 +724,28 @@ class FastAPIEndpointTests(unittest.TestCase):
         self.assertIn('id="settings-toggle"', home.text)
         self.assertIn('id="filters-toggle"', home.text)
         self.assertIn('id="muppet-stage"', home.text)
+        self.assertIn('id="nav-daily-btn"', home.text)
+        self.assertIn('id="daily-media"', home.text)
+        self.assertIn('id="daily-topic"', home.text)
+        self.assertIn('id="nav-search-btn"', home.text)
+        self.assertIn('id="nav-media-btn"', home.text)
+        self.assertNotIn('id="nav-health-btn"', home.text)
+        self.assertIn('id="article-modal"', home.text)
         self.assertIn("/static/app.js", home.text)
         self.assertEqual(css.status_code, 200)
+        for token in ("#084c61", "#db504a", "#e3b505", "#4f6d7a", "#56a3a6"):
+            self.assertIn(token, css.text)
         self.assertEqual(js.status_code, 200)
+        for endpoint in (
+            "/api/v1/query",
+            "/api/v1/news/daily",
+            "/api/v1/news/media",
+            "/api/v1/news/search",
+            "/api/v1/news/articles/",
+        ):
+            self.assertIn(endpoint, js.text)
+        self.assertIn("formatLexicalSnippet", js.text)
+        self.assertIn("search-hit", css.text)
         self.assertEqual(img_closed.status_code, 200)
         self.assertEqual(img_half.status_code, 200)
         self.assertEqual(img_open.status_code, 200)
@@ -783,13 +802,16 @@ class FastAPIEndpointTests(unittest.TestCase):
                             "published_at_utc": datetime(2026, 11, 30, 10, 0, tzinfo=timezone.utc),
                         }
                     ],
-                ):
-                    daily_resp = client.get("/api/v1/news/daily")
+                ) as mock_daily:
+                    daily_resp = client.get("/api/v1/news/daily?media=elpais&topic=economia")
                 with patch("api.routers.news.get_article_detail", return_value=None):
                     missing_resp = client.get("/api/v1/news/articles/nonexistent")
 
         self.assertEqual(daily_resp.status_code, 200)
         self.assertEqual(daily_resp.json()[0]["article_id"], "art_1")
+        mock_daily.assert_called_once()
+        self.assertEqual(mock_daily.call_args.kwargs["media_slug"], "elpais")
+        self.assertEqual(mock_daily.call_args.kwargs["topic_slug"], "economia")
         self.assertEqual(missing_resp.status_code, 404)
 
 
