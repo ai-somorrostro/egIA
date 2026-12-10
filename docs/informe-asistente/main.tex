@@ -56,9 +56,10 @@ Desde el punto de vista técnico, Egia combina cuatro tareas de procesamiento de
 \begin{table}[htbp]
     \centering
     \footnotesize
+    \renewcommand{\arraystretch}{1.28}
     \caption{Decisiones técnicas adoptadas y alternativas descartadas en Egia.}
     \label{tab:decisiones}
-    \begin{tabularx}{\textwidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X @{}}
         \toprule
         \textbf{Decisión} & \textbf{Alternativa descartada} & \textbf{Motivo técnico y operativo} \\
         \midrule
@@ -67,7 +68,7 @@ Desde el punto de vista técnico, Egia combina cuatro tareas de procesamiento de
         Despliegue local (vLLM) & API de LLM externo & Mantiene consultas y datos internos dentro de la infraestructura propia. \\
         Segmentación por Markdown & Corte fijo por tokens & Aprovecha la estructura de cabeceras y párrafos sin partir ideas a mitad. \\
         Nemotron 3.5 8B (1024\,dim.) & Harrier 27B o 4096\,dim. & Mejor equilibrio entre calidad, latencia (18,5\,ms/consulta) y tamaño de índice. \\
-        Qwen 2.5 1.5B (Q6\_K) & Modelos de 4B--8B o 360M & Convive en la misma GPU que el embedding (2,04\,GiB) sin truncar respuestas. \\
+        Qwen3 8B (Q6\_K) & Qwen3 BF16, Qwen 2.5 1.5B, Granite 8B o SmolLM2 & Mayor calidad en RAG (2,73/3,00/3,00) y encaje al 40\,\% de GPU (9,90\,GiB pesos; 5,19\,GiB KV). \\
         PostgreSQL + Elasticsearch & Base única para todo & Separa integridad relacional y \emph{fact-checks} de la búsqueda vectorial. \\
         \bottomrule
     \end{tabularx}
@@ -82,10 +83,10 @@ La arquitectura de Egia separa la ingesta de noticias del bucle conversacional d
     \item \textbf{Limpieza y almacenamiento relacional:} Se elimina el ruido HTML y de navegación, se normalizan los metadatos y se descartan duplicados con Polars antes de guardar noticias, autores, etiquetas y verificaciones en PostgreSQL 16.
     \item \textbf{Segmentación por secciones:} Cada artículo limpio se divide respetando cabeceras Markdown y párrafos en fragmentos de unas 300 palabras con un ligero solapamiento entre fragmentos consecutivos, incorporando el título y la sección en la versión vectorizada para no perder contexto.
     \item \textbf{Vectorización e indexación:} Los fragmentos se codifican con \textbf{Nemotron 3.5 8B} (recortados a 1024 dimensiones y normalizados) y se indexan en Elasticsearch 9.5.5 con enlace directo a su artículo, URL, medio y fecha editorial.
-    \item \textbf{Respuesta con Qwen 2.5 1.5B y trazabilidad:} Ante una pregunta, el asistente busca primero en el índice local; si no halla cobertura, avisa al usuario (\emph{«Buscando en internet»}) y lanza la captura bajo demanda antes de reintentar. Con los fragmentos recuperados, \textbf{Qwen 2.5 1.5B} (desplegado en local con vLLM compartiendo GPU con el modelo de embeddings) redacta la respuesta en español ciñéndose a la evidencia, consulta la API de \emph{fact-checking} y cita medio, enlace y fecha editorial verificada (nunca la fecha de captura). Si sigue sin haber soporte, se abstiene explícitamente y pide fuente al usuario. Además, se prevé un informe diario con resumen de actualidad y una sección social (\emph{«burrada del día»}).
+    \item \textbf{Respuesta con Qwen3 8B Q6\_K y trazabilidad:} Ante una pregunta, el asistente busca primero en el índice local; si no halla cobertura, avisa al usuario (\emph{«Buscando en internet»}) y lanza la captura bajo demanda antes de reintentar. Con los fragmentos recuperados, \textbf{Qwen3 8B Q6\_K} (seleccionado para despliegue local en vLLM compartiendo GPU con el modelo de embeddings, con servicio de redacción pendiente de implementar) redacta la respuesta en español ciñéndose a la evidencia, consulta la API de \emph{fact-checking} y cita medio, enlace y fecha editorial verificada (nunca la fecha de captura). Si sigue sin haber soporte, se abstiene explícitamente y pide fuente al usuario. Además, se prevé un informe diario con resumen de actualidad y una sección social (\emph{«burrada del día»}).
 \end{enumerate}
 
-Esta estructura garantiza \textbf{explicabilidad por diseño}: cada respuesta puede auditarse hasta el fragmento literal, el artículo y la fecha editorial que la sustentan, o comprobar por qué el sistema decidió abstenerse. Cabe señalar que el bucle conversacional del agente y la API final se encuentran en fase de integración sobre el \emph{pipeline} y los modelos ya validados.
+Esta estructura garantiza \textbf{explicabilidad por diseño}: cada respuesta puede auditarse hasta el fragmento literal, el artículo y la fecha editorial que la sustentan, o comprobar por qué el sistema decidió abstenerse, alineándose con los deberes de transparencia exigidos a los asistentes conversacionales. Cabe señalar que el bucle conversacional del agente y la API final se encuentran en fase de integración sobre el \emph{pipeline} y los modelos ya validados.
 
 \section{Evaluación del sistema}
 
@@ -113,47 +114,51 @@ Se compararon cuatro modelos locales sobre la GPU A800 de 40\,GiB: \texttt{nomic
 
 \textbf{Nemotron 3.5 8B} ofreció el mejor equilibrio: obtuvo la mayor calidad global (\texttt{nDCG@10 = 0,876}, \texttt{MRR = 1,000}) con la consulta más rápida (18,5\,ms) y la mitad de VRAM que Harrier 27B. Al aplicar el umbral calibrado sobre las 5 consultas de calibración, mantuvo además la mejor recuperación (\texttt{Recall@5 = 0,434}), aunque la exigüidad del conjunto de calibración sigue provocando cierta abstención conservadora.
 
-\subsection*{Selección del LLM generador: Qwen 2.5 1.5B}
-Para elegir el generador local capaz de convivir en la misma A800 con Nemotron 3.5 8B (50\,\% de VRAM para embeddings y 40\,\% para el LLM), se evaluaron cuatro candidatos en vLLM con contexto de 8\,192 tokens: \texttt{SmolLM2-360M} (BF16), \texttt{Qwen2.5-1.5B-Instruct} (Q6\_K GGUF), \texttt{Granite-4.2-8B} (BF16) y \texttt{Nemotron-3.5-Bolt-E4B} (Q4\_K\_M GGUF).
+\subsection*{Selección del LLM generador: Qwen3 8B Q6\_K}
+La selección del generador local capaz de convivir en la misma A800 con Nemotron 3.5 8B (50\,\% de VRAM para embeddings y 40\,\% para el LLM, contexto de 8\,192 tokens en vLLM 0.34.0) se realizó en dos fases. En un cribado inicial con cuatro candidatos (\texttt{SmolLM2-360M} BF16, \texttt{Qwen2.5-1.5B-Instruct} Q6\_K, \texttt{Granite-4.2-8B} BF16 y \texttt{Nemotron-3.5-Bolt-E4B} Q4\_K\_M), Granite quedó descartado al 40\,\% de GPU por falta de caché KV ($-1,55$\,GiB) y Bolt falló por incompatibilidad de \texttt{vllm-gguf-plugin} con \texttt{gemma4\_text}. En un piloto ampliado posterior de 44 casos controlados con el servicio de embeddings activo, \textbf{Qwen 2.5 1.5B} superó a SmolLM2 (0,36\,s de latencia media, 0/28 cortes frente a 6/28 y 14/14 abstenciones en contextos vacíos), pero no quedó validado para producción por cometer errores graves de atribución y lectura de cifras, omitir advertencias de evidencia parcial y no respetar el formato de cita \texttt{[P-\dots]}.
+
+Para superar estas limitaciones de calidad sin exceder el presupuesto del 40\,\% de VRAM, se ejecutó una segunda comparativa RAG sobre 15 preguntas congeladas (5 fragmentos por consulta de \texttt{egia-articles-chunks}, salida máxima de 512 tokens), evaluada de forma anónima por \textbf{Granite-3.3-8B-Instruct BF16} (escala de 1 a 3 en fundamentación, cobertura y claridad) entre las variantes de Qwen 2.5 1.5B y Qwen3 8B (Tabla~\ref{tab:eval-llm}).
 
 \begin{table}[htbp]
     \centering
     \footnotesize
-    \caption{Comparativa de candidatos LLM en vLLM (coexistencia con 40\,\% de GPU).}
+    \caption{Comparativa RAG de variantes Qwen en vLLM 0.34.0 (15 consultas congeladas; juez Granite 3.3 8B).}
     \label{tab:eval-llm}
-    \begin{tabularx}{\textwidth}{@{} l r r c >{\raggedright\arraybackslash}X @{}}
+    \begin{tabularx}{\textwidth}{@{} l c c r r >{\raggedright\arraybackslash}X @{}}
         \toprule
-        \textbf{Modelo} & \textbf{Pesos (GiB)} & \textbf{Latencia (s)} & \textbf{Cortes} & \textbf{Resultado en pruebas} \\
+        \textbf{Modelo} & \textbf{Fund./Cob./Clar.} & \textbf{Lat. (med./p95)} & \textbf{Pesos} & \textbf{KV 0,4} & \textbf{Encaje al 40\,\%} \\
         \midrule
-        Granite-4.2-8B & 16,42 & --- & --- & Descartado: sin memoria para caché KV al 40\,\%. \\
-        Nemotron-Bolt-E4B & --- & --- & --- & Descartado: fallo de plugin GGUF en vLLM. \\
-        SmolLM2-360M & 0,68 & 0,39 & 6/28 & Peor calidad; repitió preguntas sin responder (9/14). \\
-        \textbf{Qwen 2.5 1.5B} & \textbf{2,04} & \textbf{0,36} & \textbf{0/28} & \textbf{Seleccionado}: mejor calidad y abstención (14/14). \\
+        Qwen2.5-1.5B Q6\_K & 2,53 / 2,80 / 2,73 & 1,55 / 2,50\,s & 2,04\,GiB & 12,96\,GiB & Sí (458\,752 tok.) \\
+        Qwen2.5-1.5B BF16 & 2,53 / 2,73 / 2,87 & 1,11 / 2,36\,s & 2,98\,GiB & 12,08\,GiB & Sí (432\,128 tok.) \\
+        Qwen3-8B BF16 & 2,60 / 2,87 / 3,00 & 3,11 / 7,68\,s & 15,27\,GiB & --- & No ($-0,84$\,GiB KV) \\
+        \textbf{Qwen3-8B Q6\_K} & \textbf{2,73 / 3,00 / 3,00} & \textbf{7,36 / 12,41\,s} & \textbf{9,90\,GiB} & \textbf{5,19\,GiB} & \textbf{Elegido} (31\,744 tok.) \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-En la prueba inicial sobre 15 consultas con recuperación real (puntuación provisional de 1 a 3 emitida por Gemma 3 12B), \textbf{Qwen 2.5 1.5B} superó a SmolLM2 en fundamentación (2,13 frente a 1,73), cobertura (2,13 frente a 1,73) y claridad (2,80 frente a 2,07), dejando 12,96\,GiB libres de caché KV. En un piloto ampliado de 44 casos controlados coexistiendo secuencialmente con el servicio de embeddings activo, respondió en \textbf{0,36\,s} de media (p95 de 0,70\,s), no cortó ninguna de las 28 respuestas de evaluación y reconoció la falta de datos en los 14 casos sin contexto. No obstante, ningún candidato respetó de forma automática el formato de cita entre corchetes y Qwen 2.5 cometió errores puntuales de atribución y lectura de cifras, por lo que su integración requerirá instrucciones estrictas de citado y validación \emph{end-to-end} antes de pasar a producción.
+\textbf{Qwen3-8B Q6\_K GGUF} (\texttt{Qwen/Qwen3-8B-GGUF}, rev.\ \texttt{7c41481}) obtuvo la mejor puntuación provisional en las tres dimensiones (\textbf{2,73 / 3,00 / 3,00}) y, a diferencia de su versión BF16, logró arrancar al 40\,\% de GPU dejando \textbf{5,19\,GiB} de caché KV (31\,744 tokens; 24,93\,GiB al 90\,\%), a costa de una mayor latencia (\textbf{7,36\,s} media y \textbf{12,41\,s} p95) frente a Qwen 2.5 1.5B. No obstante, la selección mantiene limitaciones que deben cerrarse antes de pasar a producción: los ensayos al 40\,\% con Qwen3 se ejecutaron sin el servicio de embeddings activo en paralelo, falta prueba de coexistencia real bajo carga, Qwen3 se evaluó con muestreo distinto a Qwen 2.5 (\texttt{temp=0,7} sin \texttt{presence\_penalty=1,5}) y con advertencias de tipos de pesos GGUF en vLLM cuyo impacto no está verificado, y el juez único (Granite 3.3 8B) no está calibrado frente a referencias humanas.
 
 \section{Riesgos, privacidad, aspectos legales y seguridad}
 
 \begin{itemize}
-    \item \textbf{Privacidad:} Toda la ingesta, indexación e inferencia se ejecutan en infraestructura propia, sin enviar noticias ni consultas a nubes externas. Si en el futuro se conecta una API externa de \emph{fact-checking}, las consultas deberán minimizarse o anonimizarse.
-    \item \textbf{Seguridad operativa:} Los servicios de Docker se enlazan a red local (\texttt{127.0.0.1}), las credenciales residen exclusivamente en variables de entorno (\texttt{.env}, excluido de Git) y Elasticsearch contempla TLS y autenticación. Los servidores de inferencia locales deben permanecer aislados tras red interna o un \emph{proxy} autenticado antes de exponerse a usuarios.
-    \item \textbf{Licencias y propiedad intelectual:} Los modelos elegidos cuentan con licencias abiertas compatibles: \textbf{Apache-2.0} en Qwen 2.5 1.5B (y en Nomic/F2LLM), MIT en Harrier, y \textbf{OpenMDW-1.1} en Nemotron 3.5 8B (con atribución obligatoria en redistribución). Los artículos capturados se usan solo para consulta interna y generación de resúmenes breves con enlace al medio original, sin republicar textos completos.
-    \item \textbf{Riesgos técnicos:} Se identifican cuatro riesgos principales: (1) exceso de abstención si los umbrales de búsqueda se calibran con pocos ejemplos; (2) errores de atribución, confusión de cifras o falta de citas explícitas en un modelo compacto como Qwen 2.5 1.5B; (3) desfases de cobertura entre las descargas programadas (10:00 y 17:00) o ante noticias solo en vídeo; y (4) errores temporales si se muestra la fecha de captura en lugar de la editorial.
+    \item \textbf{Privacidad y protección de datos (RGPD y LOPDGDD):} Toda la ingesta, indexación e inferencia se ejecutan en infraestructura propia, aplicando privacidad desde el diseño (art.\,25 del Reglamento (UE) 2016/679) al evitar envíos a nubes externas. Dado que las noticias, los perfiles de redes sociales (\emph{«burrada del día»}) y los registros de consultas contienen datos personales, el despliegue requiere minimización y limitación del plazo de conservación, garantías de exactitud ante posibles errores de atribución y anonimización de peticiones si en el futuro se consulta una API externa de \emph{fact-checking}.
+    \item \textbf{Seguridad operativa:} En coherencia con las medidas técnicas del art.\,32 del RGPD, los servicios de Docker se enlazan a red local (\texttt{127.0.0.1}), las credenciales residen exclusivamente en variables de entorno (\texttt{.env}, excluido de Git) y Elasticsearch contempla TLS y autenticación. Los servidores de inferencia locales deben permanecer aislados tras red interna o un \emph{proxy} autenticado antes de exponerse a usuarios.
+    \item \textbf{Reglamento de IA de la UE (Reglamento (UE) 2024/1689):} Como asistente documental de consulta y apoyo al \emph{fact-checking} sin decisiones vinculantes sobre derechos, Egia no se clasifica como sistema de alto riesgo del Anexo III, pero queda sujeto a las obligaciones de transparencia del \textbf{art.\,50} (aplicables desde el 2 de agosto de 2026): informar claramente al usuario de que interactúa con una IA (art.\,50.1) y etiquetar los textos informativos de interés público salvo revisión humana con responsabilidad editorial (art.\,50.4). El uso de modelos abiertos sin riesgo sistémico (\textbf{Qwen3 8B} y \textbf{Nemotron 3.5}) se acoge a la exención del art.\,53.2 para proveedores de modelos base, sin eximir al desplegador de la transparencia ni de la alfabetización en IA (art.\,4).
+    \item \textbf{Medios digitales, propiedad intelectual y \emph{scraping} (Directiva (UE) 2019/790 y RDL 24/2021):} Los modelos cuentan con licencias abiertas compatibles: \textbf{Apache-2.0} en Qwen3 8B Q6\_K (y Qwen 2.5/Nomic/F2LLM), MIT en Harrier, y \textbf{OpenMDW-1.1} en Nemotron 3.5 8B (con atribución obligatoria). Respecto a los 14 medios digitales, la excepción de minería de textos y datos (art.\,4 de la Directiva; art.\,67 del RDL 24/2021) exige respetar las reservas expresas legibles por máquina (\texttt{robots.txt} o cabeceras \emph{opt-out}). Asimismo, el derecho afín de editores de prensa (art.\,15 de la Directiva; art.\,129\,bis del TRLPI, vigente dos años) excluye hipervínculos y extractos muy breves, por lo que Egia limita el almacenamiento a indexación interna y devuelve resúmenes propios con enlace al medio original sin republicar artículos completos.
+    \item \textbf{Riesgos técnicos:} Se identifican cuatro riesgos principales: (1) exceso de abstención si los umbrales de búsqueda se calibran con pocos ejemplos; (2) mayor latencia en Qwen3 8B Q6\_K (7,36\,s de media y 12,41\,s p95), coexistencia concurrente bajo carga aún no probada con el embedding activo y posible impacto de la cuantización GGUF sin \texttt{presence\_penalty} ajustado; (3) desfases de cobertura entre las descargas programadas (10:00 y 17:00) o ante noticias solo en vídeo; y (4) errores temporales si se muestra la fecha de captura en lugar de la editorial.
 \end{itemize}
 
 \section{Sesgos e IA responsable}
 
-\textbf{Fuentes potenciales de sesgo:} El corpus actual se restringe a 14 medios digitales generalistas (excluyendo secciones como deportes o cultura), con foco en español y gallego y menor presencia de otras lenguas cooficiales. Asimismo, la futura sección diaria \emph{«burrada del día»} basada en cuentas de redes sociales introduce riesgo de sesgo editorial o político si no se fijan criterios objetivos y simétricos. Por último, la evaluación actual se apoya en juicios automáticos de modelos LLM en lugar de un estándar humano amplio, lo que puede trasladar sesgos del propio modelo evaluador.
+\textbf{Fuentes potenciales de sesgo:} El corpus actual se restringe a 14 medios digitales generalistas (excluyendo deportes o cultura), con foco en español y gallego y menor presencia de otras lenguas cooficiales. Asimismo, la futura sección diaria \emph{«burrada del día»} basada en redes sociales introduce riesgo de sesgo editorial o político si no se fijan criterios objetivos y simétricos. Por último, la evaluación actual se apoya en juicios automáticos de LLM sin un estándar humano amplio, lo que puede trasladar sesgos del modelo evaluador.
 
 \textbf{Medidas de IA responsable implantadas y previstas:}
 \begin{itemize}
     \item \textbf{Trazabilidad a fuente:} Cada respuesta se vincula al fragmento, medio, URL y fecha editorial de origen para que cualquier usuario pueda verificarla.
     \item \textbf{Abstención explícita:} Ante falta de evidencia en el índice local, el diseño prioriza declarar que no dispone de datos antes que completar información de memoria.
     \item \textbf{Separación experimental:} Calibración y evaluación se mantienen aisladas por acontecimiento, distinguiendo siempre entre etiquetas humanas y revisiones automáticas.
-    \item \textbf{Supervisión humana (\emph{Human-in-the-Loop}):} Egia actúa como herramienta de apoyo documental y nunca como árbitro autónomo; dado que Qwen 2.5 1.5B puede cometer errores puntuales de atribución, las verificaciones críticas y el informe diario requieren revisión humana previa.
+    \item \textbf{Transparencia y respeto editorial:} Se prevé el aviso explícito de interacción con IA (art.\,50 del AI Act) y la verificación técnica de directivas \texttt{robots.txt} y reservas \emph{opt-out} en la captura de prensa.
+    \item \textbf{Supervisión humana (\emph{Human-in-the-Loop}):} Egia actúa como herramienta de apoyo documental y nunca como árbitro autónomo; dado que la evaluación de Qwen3 8B Q6\_K se apoya en un juez automático sin calibrar y falta validación integral (\emph{end-to-end}), las verificaciones críticas y el informe diario requieren revisión humana previa, cumpliendo además la excepción editorial del art.\,50.4 del AI Act.
 \end{itemize}
 
 \end{document}
