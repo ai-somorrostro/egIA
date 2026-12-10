@@ -1,0 +1,195 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage[margin=1.7cm, top=1.45cm, bottom=1.55cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.03}
+\setlength{\parskip}{0.26em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.18em, topsep=0.2em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=0.22em, topsep=0.2em, parsep=0pt}
+\captionsetup{skip=4pt, font=small}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Egia: diseño del \emph{pipeline} de adquisición, procesamiento y almacenamiento\par}
+    \vspace{0.3em}
+    {\small Documento técnico del proyecto \emph{egIA} · Sistemas de Big Data\par}
+    \vspace{0.15em}
+    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · 10 de diciembre de 2026\par}
+\end{center}
+\vspace{0.25em}
+\hrule
+\vspace{0.55em}
+
+\section{Análisis de fuentes, formatos y flujo de datos}
+
+El \emph{pipeline} de datos de \textbf{egIA} automatiza la captura de noticias en prensa digital española y gallega, su limpieza en tiempo real mediante mensajería distribuida y su transformación tabular antes de persistir el corpus en dos almacenes complementarios: \textbf{PostgreSQL 16} (para análisis SQL estructurado y auditoría) y \textbf{Elasticsearch 9.5.5} (para búsqueda semántica en el asistente conversacional).
+
+En la última consolidación del sistema (10 de diciembre de 2026), el corpus reúne \textbf{7.903 artículos únicos} (\textbf{4.692.413 palabras}; media de \textbf{593,75 palabras por noticia}) procedentes de \textbf{14 medios digitales}: \emph{La Razón} (1.548), \emph{20minutos} (1.068), \emph{OKDIARIO} (765), \emph{Antena 3} (644), \emph{elDiario.es} (564), \emph{El Correo} (561), \emph{Público} (504), \emph{Telecinco} (446), \emph{El Mundo} (439), \emph{G24} (422), \emph{EITB} (332), \emph{El País} (313), \emph{RTVE} (272) y \emph{Cuatro} (25), clasificados en siete áreas temáticas (\emph{política nacional}: 3.853, \emph{sociedad}: 1.335, \emph{economía}: 1.147, \emph{internacional}: 499, \emph{actualidad}: 472, \emph{ciencia y tecnología}: 340 y \emph{opinión}: 257). La Tabla~\ref{tab:fuentes} sintetiza las etapas del flujo.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.18}
+    \caption{Fuentes de datos, formatos, frecuencia de actualización y destinos del \emph{pipeline} egIA.}
+    \label{tab:fuentes}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Fuente / Etapa} & \textbf{Formato} & \textbf{Frecuencia} & \textbf{Descripción y destino} \\
+        \midrule
+        Prensa digital (14 medios) & Páginas web $\rightarrow$ Markdown con metadatos & Dos veces al día (10:00 y 17:00) y bajo demanda & Extracción de 50 portadas y secciones editoriales hacia almacenamiento local. \\
+        Archivos históricos locales & Markdown (solo lectura) & En cada consolidación tabular & Carga opcional de noticias previas sin modificar los ficheros originales. \\
+        Mensajería en tiempo real (Kafka) & Eventos JSON & Continuo (\emph{streaming}) & Desacopla la descarga del limpiado de artículos mediante colas de crudos y limpios. \\
+        Capa analítica (Polars) & Parquet comprimido y resumen JSON & Tras cada ejecución programada & Dataset unificado, tipado y deduplicado listo para carga masiva. \\
+        Destinos y verificación externa & Relacional (PostgreSQL) y vectorial (Elasticsearch) & Al cierre del flujo y durante consultas & PostgreSQL guarda noticias, autores, etiquetas y verificaciones externas; Elasticsearch indexa fragmentos vectorizados. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Arquitectura del \emph{pipeline} y flujo de datos}
+
+La Figura~\ref{fig:pipeline} muestra el recorrido completo de los datos. La orquestación recae en \textbf{Prefect 3}, que coordina cada etapa como una tarea independiente con reintentos automáticos ante fallos puntuales de red o servicios, combinando la limpieza en tiempo real de \textbf{Kafka} con una reconciliación final que evita pérdida de noticias.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        node distance=0.45cm and 0.36cm,
+        box/.style={
+            draw=black!75, fill=gray!6, rounded corners=2.5pt,
+            text width=2.45cm, minimum height=1.50cm,
+            align=center, inner sep=4pt, line width=0.6pt
+        },
+        destbox/.style={
+            draw=black!75, fill=gray!6, rounded corners=2.5pt,
+            text width=2.65cm, minimum height=1.18cm,
+            align=center, inner sep=4pt, line width=0.6pt
+        },
+        sidebox/.style={
+            draw=black!65, fill=white, rounded corners=2.5pt,
+            text width=2.45cm, minimum height=0.88cm,
+            align=center, inner sep=3.5pt, line width=0.55pt
+        },
+        orch/.style={
+            draw=black!75, fill=gray!10, rounded corners=2.5pt,
+            text width=8.35cm, minimum height=0.92cm,
+            align=center, inner sep=4.5pt, line width=0.65pt
+        },
+        arr/.style={-{Stealth[length=2mm]}, line width=0.65pt, color=black!85},
+        darr/.style={-{Stealth[length=2mm]}, line width=0.55pt, dashed, color=black!65}
+    ]
+        % Flujo principal horizontal (de izquierda a derecha)
+        \node[box] (src1) {\textbf{Fuentes Web}\\[2pt]14 medios digitales\\(50 secciones)\\[2pt]{\tiny Carga diaria}};
+        \node[box, right=of src1] (ing) {\textbf{1. Captura}\\[2pt]Firecrawl v2\\[2pt]Enlaces $\rightarrow$ Markdown\\con metadatos};
+        \node[box, right=of ing] (kaf) {\textbf{2. Tiempo real}\\[2pt]Kafka KRaft\\[2pt]Crudos $\rightarrow$ Limpieza\\$\rightarrow$ Limpios};
+        \node[box, right=of kaf] (pol) {\textbf{3. Procesamiento}\\[2pt]Polars\\[2pt]Fechas UTC, filtros,\\deduplicación y Parquet};
+
+        % Destinos finales a la derecha con separación amplia
+        \node[destbox, right=0.52cm of pol, yshift=0.76cm] (pg) {\textbf{4a. PostgreSQL 16}\\[2pt]Modelo relacional,\\búsqueda SQL y auditoría};
+        \node[destbox, below=0.40cm of pg] (es) {\textbf{4b. Elasticsearch}\\[2pt]Fragmentos y vectores\\semánticos (1024 dim.)};
+
+        % Entradas y servicios complementarios (en extremos izquierdo y derecho)
+        \node[sidebox, below=0.48cm of src1] (src2) {\textbf{Histórico local}\\[1pt]Lectura opcional\\sin alterar originales};
+        \node[sidebox, below=0.40cm of es] (src3) {\textbf{Google Fact Check}\\[1pt]Verificación externa\\bajo consulta};
+
+        % Orquestación Prefect centrada estrictamente bajo columnas 2-4 (ing..pol)
+        \node[orch, below=1.62cm of kaf] (pref) {
+            \textbf{Orquestación Prefect 3 · Ejecución programada (10:00 y 17:00)}\\[2pt]
+            Captura $\rightarrow$ Kafka $\rightarrow$ Reconciliación $\rightarrow$ Polars $\rightarrow$ PostgreSQL $\rightarrow$ Elasticsearch
+        };
+
+        % Flechas principales
+        \draw[arr] (src1) -- (ing);
+        \draw[arr] (ing) -- (kaf);
+        \draw[arr] (kaf) -- (pol);
+        \draw[arr] (pol.east) -- ++(0.24,0) |- (pg.west);
+        \draw[arr] (pol.east) -- ++(0.24,0) |- (es.west);
+
+        % Histórico local -> Polars por el canal horizontal limpio sobre Prefect
+        \draw[arr] (src2.east) -- ++(0.28,0) |- ([yshift=-0.32cm]pol.south west) -- (pol.south west);
+
+        % Prefect -> etapas orquestadas (canales verticales despejados)
+        \draw[darr] (pref.north -| ing.south) -- (ing.south);
+        \draw[darr] (pref.north -| kaf.south) -- (kaf.south);
+        \draw[darr] (pref.north -| pol.south) -- (pol.south);
+        \draw[darr] ([yshift=0.14cm]pref.east) -- ++(0.24,0) |- (es.west);
+
+        % Google Fact Check -> PostgreSQL rodeando limpiamente por la derecha
+        \draw[darr] (src3.east) -- ++(0.28,0) |- (pg.east);
+    \end{tikzpicture}
+    \caption{Flujo de ingesta, procesamiento en tiempo real con Kafka, transformación con Polars y destinos de egIA.}
+    \label{fig:pipeline}
+\end{figure}
+
+\newpage
+
+\section{Transformaciones, orquestación y garantías operativas}
+
+Cada artículo atraviesa tres fases de transformación antes de quedar disponible para consultas SQL y búsqueda semántica:
+
+\begin{enumerate}
+    \item \textbf{Limpieza editorial del texto:} un procesador específico de Markdown elimina avisos de privacidad y \emph{cookies}, menús de navegación, enlaces promocionales, botones de redes sociales, bloques de comentarios y páginas no informativas (errores 404, avisos legales o cámaras web). También descarta textos de menos de 25 palabras, separa entradas independientes en coberturas en directo y evita duplicados por identificador, titular y contenido.
+    \item \textbf{Normalización y deduplicación tabular con Polars:} los artículos limpios se cargan en un flujo perezoso con esquema tipado estricto. Se unifican las fechas heterogéneas de los distintos medios a tiempo universal (UTC), se calculan métricas derivadas (número de palabras, caracteres, párrafos, autores y etiquetas), se filtran restos no editoriales y se aplica una deduplicación determinista por identificador, enlace web y pareja medio--titular antes de generar el dataset analítico en formato Parquet comprimido.
+    \item \textbf{Segmentación jerárquica y vectorización:} para la búsqueda semántica, cada noticia se divide respetando sus cabeceras y párrafos en fragmentos de unas 300 palabras con un ligero solapamiento entre fragmentos consecutivos. Cada fragmento incorpora su título y sección para conservar contexto, se vectoriza localmente con \textbf{Nemotron 3.5 8B} (recortado a 1024 dimensiones y normalizado) y se indexa en Elasticsearch.
+\end{enumerate}
+
+La Tabla~\ref{tab:garantias} resume los mecanismos de tolerancia a fallos e idempotencia aplicados en cada capa del sistema.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.14}
+    \caption{Mecanismos de escritura, idempotencia y gestión de errores por componente.}
+    \label{tab:garantias}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Componente} & \textbf{Mecanismo de persistencia e idempotencia} & \textbf{Control de errores y tolerancia a fallos} \\
+        \midrule
+        Prefect 3 & Flujo dividido en seis tareas independientes con horario fijo diario y ejecución bajo demanda. & Reintentos automáticos con espera progresiva en captura, mensajería, transformación y carga en bases de datos. \\
+        Kafka KRaft & Productor de noticias capturadas y consumidor continuo hacia el flujo de artículos limpios. & Confirmación estricta de entrega en productor, confirmación manual de lectura en consumidor y reconciliación posterior. \\
+        PostgreSQL 16 & Carga masiva mediante tablas temporales y actualización sin duplicados sobre claves únicas. & Transacción atómica por lote completo, resolución de colisiones de URL o titular y registro de auditoría por ejecución. \\
+        Elasticsearch 9.5.5 & Comprobación previa de artículos ya indexados e inserción en lotes con identificador determinista. & Conexión tolerante a fallos sobre el clúster de tres nodos; reintento automático si algún fragmento falla al indexar. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Justificación de decisiones de diseño}
+
+Las tecnologías seleccionadas responden directamente a la naturaleza de los datos de prensa y a los requisitos de fiabilidad del proyecto (Tabla~\ref{tab:decisiones}).
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.14}
+    \caption{Decisiones técnicas adoptadas y su justificación frente a alternativas.}
+    \label{tab:decisiones}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Característica de los datos} & \textbf{Decisión adoptada} & \textbf{Justificación técnica y alternativa descartada} \\
+        \midrule
+        Portales web heterogéneos con JavaScript y sin APIs uniformes. & Captura centralizada con Firecrawl v2 en dos fases. & Evita mantener catorce extractores HTML frágiles; el formato Markdown unificado conserva estructura para el RAG. \\
+        Picos de descarga simultánea de cientos de noticias. & Desacoplamiento en tiempo real con Kafka KRaft. & Permite procesar cada artículo conforme llega sin bloquear la captura y facilita añadir futuros consumidores. \\
+        Fechas dispares, listas anidadas y noticias duplicadas entre portadas. & Transformación con Polars y exportación a Parquet. & Plan de ejecución optimizado con tipado estricto, mucho más rápido y compacto en disco que CSV o \emph{pandas}. \\
+        Necesidad de ejecuciones periódicas resistentes a caídas parciales. & Orquestación en Prefect 3 con tareas idempotentes. & Permite reintentar solo la etapa fallida (por ejemplo, caída temporal de una base de datos) sin repetir el proceso entero. \\
+        Consultas SQL exactas frente a búsqueda por significado. & Arquitectura dual: PostgreSQL + Elasticsearch. & PostgreSQL aporta integridad referencial, auditoría y consultas relacionales; Elasticsearch escala la búsqueda vectorial. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+El \emph{pipeline} completo puede desplegarse de forma reproducible mediante contenedores Docker o ejecutarse bajo demanda para validar nuevas fuentes e integraciones.
+
+\end{document}
