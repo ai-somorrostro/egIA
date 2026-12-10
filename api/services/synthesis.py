@@ -35,25 +35,37 @@ class SynthesisResult:
 
 def build_consensus_messages(question: str, sources: list[SourceArticle]) -> list[dict[str, str]]:
     """Build chat messages presenting recovered sources with citation labels."""
+    media_names = list(dict.fromkeys(src.media_display_name for src in sources if src.media_display_name))
     passage_blocks: list[str] = []
+    char_budget = 12000
+    used_chars = 0
+
     for src in sources:
         authors_text = ", ".join(src.authors) if src.authors else "Autor no especificado"
         date_text = src.published_at or "Fecha desconocida"
         excerpts = "\n\n".join(chunk.chunk_text for chunk in src.chunks if chunk.chunk_text)
-        passage_blocks.append(
+        block = (
             f"[{src.citation_id}] Medio: {src.media_display_name} ({src.media}) | "
+            f"Similitud: {round(((1.0 + max(-1.0, min(1.0, src.score))) / 2.0) * 100.0, 1)}% | "
             f"Autores: {authors_text} | Fecha: {date_text}\n"
             f"Titular: {src.title}\n"
             f"URL: {src.url}\n"
             f"Contenido:\n{excerpts}"
         )
+        if passage_blocks and used_chars + len(block) > char_budget:
+            break
+        passage_blocks.append(block)
+        used_chars += len(block)
 
+    media_header = ", ".join(media_names) if media_names else "Medios varios"
     user_content = (
         f"Pregunta del usuario: {question.strip()}\n\n"
-        f"Noticias recuperadas ({len(sources)} fuentes):\n\n"
+        f"Medios y periódicos que cubren la noticia ({len(media_names)} medios, {len(sources)} artículos): "
+        f"{media_header}\n\n"
+        f"Noticias recuperadas:\n\n"
         + "\n\n---\n\n".join(passage_blocks)
-        + "\n\nRedacta una respuesta concisa explicando cuál es la información más "
-        "común compartida por las noticias recuperadas y cita las fuentes con [P1], [P2], etc."
+        + "\n\nRedacta una respuesta concisa explicando cuál es el consenso común "
+        "compartido por los distintos periódicos y medios digitales, y cita las fuentes con [P1], [P2], etc."
     )
     return [
         {"role": "system", "content": CONSENSUS_SYSTEM_PROMPT},
@@ -81,6 +93,10 @@ def build_extractive_consensus(question: str, sources: list[SourceArticle]) -> s
     )
 
 
+class ToolCallingUnsupportedError(RuntimeError):
+    """Raised when the LLM server rejects OpenAI ``tools`` parameters."""
+
+
 class LLMChatClient:
     """Thin resilient client for ``/v1/chat/completions`` (vLLM / llama.cpp)."""
 
@@ -98,14 +114,16 @@ class LLMChatClient:
             headers["Authorization"] = f"Bearer {self.config.api_key}"
         return headers
 
-    def complete(
+    def complete_message(
         self,
-        messages: list[dict[str, str]],
+        messages: list[dict[str, Any]],
         *,
+        tools: list[dict[str, Any]] | None = None,
+        tool_choice: str | dict[str, Any] | None = None,
         max_tokens: int | None = None,
         temperature: float | None = None,
         max_retries: int = 2,
-    ) -> str:
+    ) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "model": self.config.model,
             "messages": messages,
@@ -113,6 +131,11 @@ class LLMChatClient:
             "temperature": self.config.temperature if temperature is None else temperature,
             "seed": self.config.seed,
         }
+        if tools:
+            payload["tools"] = tools
+            if tool_choice is not None:
+                payload["tool_choice"] = tool_choice
+
         last_exc: Exception | None = None
         for attempt in range(1, max_retries + 1):
             try:
@@ -122,14 +145,24 @@ class LLMChatClient:
                     headers=self._headers(),
                     timeout=self.config.timeout_seconds,
                 )
+                if tools and resp.status_code in {400, 404, 422}:
+                    raise ToolCallingUnsupportedError(
+                        f"LLM server rejected tool-calling payload (HTTP {resp.status_code})"
+                    )
                 if resp.status_code in {429, 502, 503, 504}:
                     raise RuntimeError(f"Transient LLM HTTP {resp.status_code}")
                 resp.raise_for_status()
                 data = resp.json()
-                content = data["choices"][0]["message"]["content"]
-                if not isinstance(content, str) or not content.strip():
+                message = data["choices"][0]["message"]
+                if not isinstance(message, dict):
+                    raise RuntimeError("LLM returned invalid message object")
+                content = message.get("content")
+                tool_calls = message.get("tool_calls")
+                if not tool_calls and (not isinstance(content, str) or not content.strip()):
                     raise RuntimeError("LLM returned empty completion text")
-                return content.strip()
+                return message
+            except ToolCallingUnsupportedError:
+                raise
             except (requests.RequestException, RuntimeError, KeyError, IndexError, TypeError, ValueError) as exc:
                 last_exc = exc
                 if attempt >= max_retries:
@@ -137,6 +170,25 @@ class LLMChatClient:
                 time.sleep(0.5 * attempt)
 
         raise RuntimeError(f"LLM completion failed: {last_exc}") from last_exc
+
+    def complete(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+        max_retries: int = 2,
+    ) -> str:
+        message = self.complete_message(
+            messages,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            max_retries=max_retries,
+        )
+        content = message.get("content")
+        if not isinstance(content, str) or not content.strip():
+            raise RuntimeError("LLM returned empty completion text")
+        return content.strip()
 
 
 class NewsConsensusSynthesizer:

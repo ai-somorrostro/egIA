@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verificador de noticias</title>
+    <meta
+      name="description"
+      content="Busca noticias en lenguaje natural, compara lo que publican los medios y contrástalo con Google Fact Check."
+    />
+    <link rel="stylesheet" href="/static/styles.css?v=20261210f" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+    <main id="main-content" class="container page-shell" tabindex="-1">
+      <section class="composer-wrap" aria-labelledby="composer-heading">
+        <h1 id="composer-heading" class="composer-title">
+          ¿Qué noticia o afirmación quieres comprobar?
+        </h1>
+
+        <form id="query-form" class="composer-box" novalidate>
+          <label for="question-input" class="sr-only">
+            Escribe tu pregunta en lenguaje natural
+          </label>
+          <textarea
+            id="question-input"
+            name="question"
+            rows="3"
+            minlength="3"
+            maxlength="1000"
+            required
+            aria-describedby="composer-hint"
+            placeholder="Escribe una pregunta o afirmación (por ejemplo: ¿Es cierto que la viruela del mono se propagó por el colectivo LGTBI?)"
+          ></textarea>
+
+          <div class="composer-toolbar">
+            <div class="toolbar-actions">
+              <button
+                type="button"
+                id="settings-toggle"
+                class="icon-btn"
+                aria-label="Ajustes de búsqueda"
+                aria-expanded="false"
+                aria-controls="settings-panel"
+                title="Ajustes"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                  ></path>
+                </svg>
+                <span>Ajustes</span>
+                <span id="settings-summary-pill" class="mini-tag">70%</span>
+              </button>
+
+              <button
+                type="button"
+                id="filters-toggle"
+                class="icon-btn"
+                aria-label="Filtros de medios, temática y fechas"
+                aria-expanded="false"
+                aria-controls="filters-panel"
+                title="Filtros"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Filtros</span>
+                <span id="filters-count-pill" class="mini-tag hidden">0</span>
+              </button>
+            </div>
+
+            <div class="toolbar-submit">
+              <span id="composer-hint" class="char-counter" aria-live="off">0 / 1000</span>
+              <button type="submit" id="submit-btn" class="submit-btn">
+                Consultar
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="settings-panel"
+            class="popover-panel hidden"
+            role="region"
+            aria-label="Ajustes de búsqueda"
+          >
+            <div class="panel-header">
+              <h2>Ajustes de búsqueda</h2>
+              <button type="button" class="text-btn" data-close-panel="settings-panel">
+                Cerrar
+              </button>
+            </div>
+
+            <div class="panel-grid">
+              <div class="control-block">
+                <label for="similarity-range" class="control-label">
+                  Similitud mínima en Elasticsearch:
+                  <output id="similarity-output" for="similarity-range">70%</output>
+                </label>
+                <input
+                  id="similarity-range"
+                  name="similarity_threshold"
+                  type="range"
+                  min="50"
+                  max="95"
+                  step="5"
+                  value="70"
+                />
+                <p class="control-help">
+                  Por defecto 70%. Bájalo si buscas temas poco cubiertos o súbelo para coincidencias más estrictas.
+                </p>
+              </div>
+
+              <div class="control-block">
+                <label for="top-articles" class="control-label">
+                  Máximo de noticias a analizar
+                </label>
+                <input
+                  id="top-articles"
+                  name="top_articles"
+                  type="number"
+                  min="1"
+                  max="200"
+                  value="25"
+                />
+                <label class="check-line">
+                  <input
+                    id="include-fact-check"
+                    name="include_fact_check"
+                    type="checkbox"
+                    checked
+                  />
+                  <span>Contrastar con la herramienta de Google Fact Check</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="filters-panel"
+            class="popover-panel hidden"
+            role="region"
+            aria-label="Filtros de noticias"
+          >
+            <div class="panel-header">
+              <h2>Filtrar fuentes</h2>
+              <div class="panel-header-actions">
+                <button type="button" id="clear-filters-btn" class="text-btn">
+                  Limpiar filtros
+                </button>
+                <button type="button" class="text-btn" data-close-panel="filters-panel">
+                  Cerrar
+                </button>
+              </div>
+            </div>
+
+            <div class="filters-layout">
+              <div class="control-block">
+                <label for="topic-select" class="control-label">Temática</label>
+                <select id="topic-select" name="topic">
+                  <option value="">Todas las temáticas</option>
+                  <option value="politica_nacional">Política nacional</option>
+                  <option value="economia">Economía</option>
+                  <option value="sociedad">Sociedad</option>
+                  <option value="internacional">Internacional</option>
+                  <option value="ciencia_tecnologia">Ciencia y tecnología</option>
+                  <option value="cultura">Cultura</option>
+                  <option value="deportes">Deportes</option>
+                  <option value="actualidad">Actualidad</option>
+                </select>
+              </div>
+
+              <div class="control-block">
+                <label for="date-from" class="control-label">Desde</label>
+                <input id="date-from" name="date_from" type="date" />
+              </div>
+
+              <div class="control-block">
+                <label for="date-to" class="control-label">Hasta</label>
+                <input id="date-to" name="date_to" type="date" />
+              </div>
+            </div>
+
+            <fieldset class="media-fieldset">
+              <legend class="control-label">Periódicos y medios digitales</legend>
+              <div id="media-checkboxes" class="media-checks-grid"></div>
+            </fieldset>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="status-banner"
+        class="status-banner hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></section>
+
+      <section
+        id="results-section"
+        class="dossier hidden"
+        aria-label="Resultado del análisis"
+      >
+        <div class="dossier-main-grid">
+          <article class="dossier-block consensus-block" aria-labelledby="consensus-heading">
+            <div class="block-header-line">
+              <h2 id="consensus-heading" class="section-title">Consenso común entre los medios</h2>
+              <span id="synthesis-mode-badge" class="meta-pill"></span>
+            </div>
+            <div id="consensus-text" class="prose-copy"></div>
+
+            <div class="outlets-strip">
+              <h3 class="subsection-title">Medios que cubren esta noticia</h3>
+              <ul id="media-outlets-list" class="outlets-inline-list"></ul>
+            </div>
+          </article>
+
+          <div class="dossier-right-col">
+            <article id="veracity-block" class="dossier-block veracity-block" aria-labelledby="veracity-heading">
+              <div class="block-eyebrow" id="veracity-heading">Veredicto de la afirmación</div>
+              <div class="verdict-headline-row">
+                <p id="verdict-headline" class="verdict-headline">—</p>
+                <span id="overall-verdict-badge" class="verdict-tag">Sin verificar</span>
+              </div>
+
+              <div id="alignment-box" class="alignment-box">
+                <div class="alignment-row">
+                  <span class="alignment-label">Coincidencia de la prensa con la realidad</span>
+                  <strong id="truth-percentage-value" class="alignment-pct">—</strong>
+                </div>
+                <div
+                  id="truth-progressbar"
+                  class="meter-track"
+                  role="progressbar"
+                  aria-label="Coincidencia del consenso de prensa con el Fact Check"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <div id="truth-progress-fill" class="meter-fill"></div>
+                </div>
+                <p id="veracity-comparison" class="prose-note"></p>
+              </div>
+
+              <p id="timings-meta" class="meta-line"></p>
+            </article>
+
+            <article class="dossier-block reality-block" aria-labelledby="reality-heading">
+              <div class="block-header-line">
+                <span class="block-eyebrow" id="reality-heading">Verificación · Google Fact Check</span>
+                <span id="tool-badge" class="meta-pill hidden"></span>
+              </div>
+              <p id="reality-preview-text" class="prose-note reality-preview"></p>
+
+              <details id="fact-check-details" class="factcheck-details">
+                <summary id="fact-check-summary-btn">
+                  Ver análisis detallado, enlaces y comparativa
+                </summary>
+
+                <div class="factcheck-body">
+                  <p id="reality-summary-text" class="prose-copy"></p>
+                  <ul id="fact-check-links-list" class="fact-links"></ul>
+
+                  <div id="ranking-section" class="ranking-subblock hidden">
+                    <h3 class="subsection-title">Cercanía de cada periódico a la verificación</h3>
+                    <div class="table-scroll">
+                      <table class="data-table compact-table">
+                        <caption class="sr-only">
+                          Porcentaje de cercanía de cada periódico respecto a la respuesta de Google Fact Check
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Periódico</th>
+                            <th scope="col" class="num-col">Cercanía</th>
+                            <th scope="col">Nivel</th>
+                          </tr>
+                        </thead>
+                        <tbody id="ranking-table-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+
+        <article class="dossier-block sources-block" aria-labelledby="sources-heading">
+          <div class="block-header-line">
+            <h2 id="sources-heading" class="section-title">Noticias consultadas</h2>
+            <span id="sources-count-badge" class="meta-pill">0 artículos</span>
+          </div>
+          <div id="sources-list" class="news-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <div id="muppet-stage" class="muppet-stage hidden" aria-hidden="true">
+      <img
+        id="muppet-closed"
+        class="muppet-frame active"
+        src="/img/Reportero%20t%C3%ADtere%20con%20micr%C3%B3fono%20azul.png"
+        alt=""
+      />
+      <img
+        id="muppet-half"
+        class="muppet-frame"
+        src="/img/reportero_boca_mas_cerrada_transparente.png"
+        alt=""
+      />
+      <img
+        id="muppet-open"
+        class="muppet-frame"
+        src="/img/Reportero%20Muppet%20Hablando%20con%20Micr%C3%B3fono.png"
+        alt=""
+      />
+    </div>
+
+    <script src="/static/app.js?v=20261210f" defer></script>
+  </body>
+</html>

@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from api.config import APISettings
 from api.dependencies import AppContainer
@@ -21,6 +24,13 @@ def create_app(
     container: AppContainer | None = None,
 ) -> FastAPI:
     """Build and configure the FastAPI instance."""
+    if container is None and settings is None:
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv(override=False)
+        except ImportError:
+            pass
     resolved_settings = container.settings if container is not None else (settings or APISettings.from_env())
 
     @asynccontextmanager
@@ -56,6 +66,22 @@ def create_app(
     app.include_router(health_router)
     app.include_router(query_router)
     app.include_router(news_router)
+
+    static_dir = Path(__file__).resolve().parent / "static"
+    if static_dir.is_dir():
+        app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+
+        @app.get("/", include_in_schema=False)
+        def web_portal() -> FileResponse:
+            return FileResponse(
+                static_dir / "index.html",
+                headers={"Cache-Control": "no-cache"},
+            )
+
+    img_dir = Path(__file__).resolve().parents[1] / "img"
+    if img_dir.is_dir():
+        app.mount("/img", StaticFiles(directory=str(img_dir)), name="img")
+
     return app
 
 

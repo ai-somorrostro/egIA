@@ -70,21 +70,22 @@ class LLMConfig:
 class RAGConfig:
     """Retrieval and consensus-building parameters for Elasticsearch kNN."""
 
-    top_k_chunks: int = 20
-    top_articles: int = 6
+    top_k_chunks: int = 100
+    top_articles: int = 25
     max_chunks_per_article: int = 2
-    similarity_threshold: float = 0.45
+    # Cosine 0.40 corresponds to 70% normalized Elasticsearch similarity ((1 + cos) / 2 = 0.70).
+    similarity_threshold: float = 0.40
     prefer_media_diversity: bool = True
 
     @classmethod
     def from_env(cls) -> RAGConfig:
         return cls(
-            top_k_chunks=max(1, int(os.getenv("RAG_TOP_K_CHUNKS") or "20")),
-            top_articles=max(1, int(os.getenv("RAG_TOP_ARTICLES") or "6")),
+            top_k_chunks=max(1, int(os.getenv("RAG_TOP_K_CHUNKS") or "100")),
+            top_articles=max(1, int(os.getenv("RAG_TOP_ARTICLES") or "25")),
             max_chunks_per_article=max(
                 1, int(os.getenv("RAG_MAX_CHUNKS_PER_ARTICLE") or "2")
             ),
-            similarity_threshold=float(os.getenv("RAG_SIMILARITY_THRESHOLD") or "0.45"),
+            similarity_threshold=float(os.getenv("RAG_SIMILARITY_THRESHOLD") or "0.40"),
             prefer_media_diversity=_parse_bool(
                 os.getenv("RAG_PREFER_MEDIA_DIVERSITY"), True
             ),
