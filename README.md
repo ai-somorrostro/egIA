@@ -8,12 +8,12 @@
 
 1. **Ingesta automática (Prefect + Firecrawl + Kafka + Polars)**:
    - Recolecta noticias de **14 medios españoles** configurados (`20minutos`, `antena3`, `diario_publico`, `eitb`, `elcorreo`, `eldiario`, `elmundo`, `elpais`, `g24`, `lacuatro`, `larazon`, `okdiario`, `rtve`, `telecinco`) dos veces al día (**10:00** y **17:00** `Europe/Madrid`).
-   - Limpia y normaliza el Markdown para RAG, deduplica en Polars, persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**.
+   - Limpia y normaliza el Markdown para RAG, deduplica en Polars, persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**. Firecrawl se usa solo en esta fase de ingesta, orquestada por Prefect; el LLM no puede invocarlo.
 2. **Resolución de consultas (FastAPI + Nemotron 3.5 + Qwen3-8B + Google Fact Check)**:
    - Convierte la pregunta en lenguaje natural a un embedding con `nvidia/Nemotron-3.5-Embed-8B-BF16` (`vLLM`).
    - Busca por similitud coseno kNN en Elasticsearch (umbral por defecto del **70%** normalizado, `0.40` coseno, con filtro léxico para descartar falsos positivos fronterizos) y enriquece autores y metadatos desde PostgreSQL.
    - Redacta el **consenso común entre los periódicos** con `Qwen/Qwen3-8B-GGUF` (`Q6_K`), con respaldo extractivo si el LLM no está disponible.
-   - Invoca la herramienta de agente `google_fact_check_search` ([agent/tools/google_fact_check.py](agent/tools/google_fact_check.py) y [agent/loop.py](agent/loop.py)), filtra semánticamente los *claims* devueltos frente a la pregunta, calcula el porcentaje de coincidencia del consenso, extrae el resumen y los enlaces de verificación, genera una **tabla porcentual de cercanía por medio** y persiste el resultado en PostgreSQL.
+   - Invoca la herramienta de agente `google_fact_check_search` ([agent/tools/google_fact_check.py](agent/tools/google_fact_check.py) y [agent/loop.py](agent/loop.py)), que es la **única herramienta invocable por el LLM**. El filtrado semántico de los *claims*, el cálculo del porcentaje de coincidencia del consenso, la extracción de resumen y enlaces, la **tabla porcentual de cercanía por medio** y la persistencia en PostgreSQL se implementan en [`api/services/fact_check.py`](api/services/fact_check.py).
 3. **Portal web accesible**:
    - Servido directamente desde FastAPI en `/` ([api/static/](api/static/)) con búsqueda en lenguaje natural, ajustes de similitud/volumen, filtros por medio/temática/fechas, veredicto visual, bloque de Fact Check desplegable (`<details>`), tarjetas de noticias consultadas y locución animada sincronizada con la escritura del consenso.
 
@@ -31,6 +31,15 @@ flowchart LR
     RANK --> U
 ```
 
+### Ecosistema ELK (monitorización y logs)
+
+- **Elasticsearch**: clúster `egia` de tres nodos; guarda los chunks vectoriales (`egia-articles-chunks*`) y los índices de monitorización. HTTP en `9200`, transporte interno en `9300`, con seguridad X-Pack (TLS y autenticación).
+- **Logstash**: recibe las métricas de Metricbeat por Beats (`5044`) y las preguntas del chatbot por HTTP (`5050`), y las indexa en `metricbeat-egia-*` y `egia-chatbot-logs-*`.
+- **Kibana**: interfaz en `5601` para explorar índices, dashboards y Stack Monitoring.
+- **Metricbeat (Beats)**: agente que recoge métricas del host (CPU, memoria, red, procesos) y las envía a Logstash/Elasticsearch.
+
+Las credenciales, rutas de certificados y huellas TLS no se versionan: se pasan por variables de entorno (`ES_PASSWORD`, `ES_SSL_ASSERT_FINGERPRINT`, `LOGSTASH_URL`) o se configuran únicamente en el host desplegado.
+
 ---
 
 ## Modelos seleccionados
@@ -38,7 +47,7 @@ flowchart LR
 | Función | Modelo | Servicio / notas |
 | --- | --- | --- |
 | Embeddings | `nvidia/Nemotron-3.5-Embed-8B-BF16` | Servicio `vllm` (`8000`), vectores normalizados a 1024d |
-| Redacción y contraste | `Qwen/Qwen3-8B-GGUF` (`Qwen3-8B-Q6_K.gguf`) | Servicio `vllm-llm` (`8001` en host / `8000` interno), `enable_thinking: false` |
+| Redacción y contraste | `Qwen/Qwen3-8B-GGUF` (`Qwen3-8B-Q6_K.gguf`) | Servicio `vllm-llm` (`8001` en host / `8000` interno), `enable_thinking: false`. Requiere `LLM_MODEL=Qwen/Qwen3-8B-GGUF` en `.env`/Compose; sin esa variable el código usa `Qwen/Qwen2.5-1.5B-Instruct` (`api/config.py:13`). |
 
 La justificación y límites de esta selección se detallan en [docs/models/modelos-seleccionados.md](docs/models/modelos-seleccionados.md) y los informes de [docs/benchmarks/](docs/benchmarks/).
 
@@ -53,7 +62,7 @@ egIA/
 │   ├── routers/        # Endpoints /health, /api/v1/query y /api/v1/news/*
 │   ├── services/       # retrieval.py, synthesis.py, fact_check.py, pipeline.py
 │   └── static/         # Interfaz web HTML/CSS/JS
-├── docker/             # Dockerfiles de api, llm, pipeline, ingest, postgres, agent y evaluation
+├── docker/             # Dockerfiles operativos: api, llm, pipeline y postgres (ingest, agent y evaluation son stubs vacíos)
 ├── docs/               # Diseño (ES/PG), selección de modelos, benchmarks e informe
 ├── evaluation/         # Dataset y benchmarks reproducibles de embeddings y síntesis
 ├── img/                # Recursos gráficos del reportero animado servidos en /img
@@ -117,7 +126,7 @@ curl -s http://127.0.0.1:8080/api/v1/health
 ## Endpoints principales de la API
 
 - `GET /` — Portal web interactivo.
-- `GET /health` y `GET /api/v1/health` — Estado de `elasticsearch`, `embeddings_vllm`, `llm_synthesis`, `postgres` y `google_fact_check`.
+- `GET /health` y `GET /api/v1/health` — Informa de `elasticsearch`, `embeddings_vllm`, `llm_synthesis`, `postgres` y `google_fact_check`; el `status` global solo depende de `elasticsearch` y `embeddings_vllm`, y `google_fact_check` se marca `ok` si la clave API está configurada (sin consultar Google).
 - `POST /api/v1/query` — Ejecuta el flujo completo (embedding -> kNN Elasticsearch -> consenso LLM -> Google Fact Check + ranking de medios).
 - `GET /api/v1/news/daily` — Listado de noticias del día desde PostgreSQL.
 - `GET /api/v1/news/media` — Catálogo y estadísticas por periódico/medio.
