@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import logging
+import os
+import urllib.request
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 
 from api.dependencies import get_pipeline_service
 from api.schemas import QueryRequest, QueryResponse
@@ -12,7 +15,25 @@ from api.services.pipeline import QueryPipelineService
 
 logger = logging.getLogger("egia.api.query")
 
+LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://192.168.136.210:5050")
+
 router = APIRouter(prefix="/api/v1", tags=["query"])
+
+
+def _send_question_to_logstash(payload_data: dict) -> None:
+    """Send the chatbot query payload to Logstash without blocking the response."""
+    try:
+        body = json.dumps({**payload_data, "source": "egia-api"}).encode("utf-8")
+        req = urllib.request.Request(
+            LOGSTASH_URL,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=2.0):
+            pass
+    except Exception as exc:
+        logger.warning("Failed to send chatbot query to Logstash: %s", exc)
 
 
 @router.post(
@@ -22,8 +43,13 @@ router = APIRouter(prefix="/api/v1", tags=["query"])
 )
 def query_news(
     payload: QueryRequest,
+    background_tasks: BackgroundTasks,
     pipeline: QueryPipelineService = Depends(get_pipeline_service),
 ) -> QueryResponse:
+    background_tasks.add_task(
+        _send_question_to_logstash,
+        payload.model_dump(mode="json"),
+    )
     try:
         return pipeline.handle_query(payload)
     except RuntimeError as exc:
