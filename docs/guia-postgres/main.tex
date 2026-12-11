@@ -1,0 +1,346 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage[margin=1.50cm, top=1.25cm, bottom=1.30cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.multipart}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codeborder}{HTML}{CBD5E1}
+\definecolor{kwcolor}{HTML}{1E3A8A}
+\definecolor{strcolor}{HTML}{166534}
+\definecolor{cmtcolor}{HTML}{64748B}
+
+\lstset{
+    language=SQL,
+    basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont,
+    columns=flexible,
+    keepspaces=true,
+    keywordstyle=\bfseries\color{kwcolor},
+    stringstyle=\color{strcolor},
+    commentstyle=\itshape\color{cmtcolor},
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=3pt,
+    belowskip=3pt,
+    xleftmargin=2pt,
+    xrightmargin=2pt,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+}
+
+\linespread{1.03}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.25em, itemsep=0.14em, topsep=0.18em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.35em, itemsep=0.14em, topsep=0.18em, parsep=0pt}
+\captionsetup{skip=3pt, font=small}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Egia: diseño de la base de datos relacional en PostgreSQL 16\par}
+    \vspace{0.28em}
+    {\small Documento técnico del proyecto \emph{egIA} · Sistemas de Big Data\par}
+    \vspace{0.15em}
+    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · 11 de diciembre de 2026\par}
+\end{center}
+\vspace{0.2em}
+\hrule
+\vspace{0.45em}
+
+\section{Arquitectura de almacenamiento, despliegue e integridad}
+
+Dentro de la arquitectura del proyecto \textbf{egIA}, \textbf{PostgreSQL 16} actúa como el almacén relacional autoritativo para conservar las noticias estructuradas, los catálogos editoriales, los autores y etiquetas, las verificaciones factuales (\emph{fact-checking}) y el registro histórico de cargas.
+
+\begin{itemize}
+    \item \textbf{Estructura e inicialización:} la base de datos \texttt{egia} (desplegada sobre \texttt{postgres:16-alpine} en el nodo \texttt{kibana}, puerto \texttt{5432}, con almacenamiento persistente) incorpora la extensión \texttt{pg\_trgm} para búsquedas por similitud, \textbf{10 tablas relacionales}, catálogos iniciales de \textbf{14 medios de comunicación} y \textbf{7 áreas temáticas}, \textbf{11 índices explícitos}, una columna calculada de búsqueda en español y un disparador (\emph{trigger}) de actualización temporal.
+    \item \textbf{Carga transaccional sin duplicados:} las inserciones masivas se ejecutan dentro de transacciones atómicas mediante tablas temporales y sentencias \texttt{COPY} seguidas de \texttt{INSERT ... ON CONFLICT DO UPDATE}, evitando duplicados si una noticia reaparece en distintas portadas o ejecuciones.
+\end{itemize}
+
+\section{Modelo Entidad--Relación, cardinalidades e integridad referencial}
+
+La Figura~\ref{fig:er} muestra las 10 tablas del esquema, sus claves y sus relaciones. La tabla central \texttt{articles} se vincula mediante relaciones \texttt{1:N} con los catálogos maestros (\texttt{media\_sources} y \texttt{topics}), las URLs de origen (\texttt{article\_source\_urls}) y las verificaciones (\texttt{fact\_checks}), y mediante relaciones \texttt{N:M} con autores (\texttt{authors}) y etiquetas (\texttt{tags}). La tabla \texttt{pipeline\_runs} registra métricas independientes de auditoría por cada lote cargado.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        tbl/.style={
+            draw=black!75, fill=gray!5, rounded corners=2pt,
+            text width=3.55cm, align=left, inner sep=4pt, line width=0.6pt
+        },
+        rel/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, color=black!80},
+        card/.style={font=\tiny\bfseries, fill=white, inner sep=1pt}
+    ]
+        % Fila superior: catálogos y auditoría
+        \node[tbl] (media) at (0, 3.85) {
+            \textbf{media\_sources}\\[1pt]
+            \underline{PK} \texttt{media\_id} \tiny{(SMALLINT)}\\
+            \tiny{\texttt{UK slug, display\_name, base\_domain, default\_language, is\_active}}
+        };
+        \node[tbl] (topics) at (5.6, 3.85) {
+            \textbf{topics}\\[1pt]
+            \underline{PK} \texttt{topic\_id} \tiny{(SMALLINT)}\\
+            \tiny{\texttt{UK slug, display\_name}}
+        };
+        \node[tbl, text width=3.95cm] (runs) at (11.8, 3.85) {
+            \textbf{pipeline\_runs} \tiny{(auditoría)}\\
+            \underline{PK} \texttt{run\_id} \tiny{(BIGINT)}\\
+            \tiny{\texttt{ran\_at\_utc, input\_rows, filtered\_rows, deduplicated\_rows, output\_rows, upserted\_rows, duration\_ms, summary\_json}}
+        };
+
+        % Centro: tabla principal articles
+        \node[tbl, text width=6.1cm, fill=gray!10] (art) at (4.1, 0.85) {
+            \textbf{articles} \tiny{(tabla central de noticias)}\\[1pt]
+            \underline{PK} \texttt{article\_id} \tiny{(VARCHAR(64))} · \texttt{UK url} · \texttt{UK (media\_id, title\_norm)}\\
+            \texttt{FK media\_id} $\rightarrow$ \texttt{media\_sources} · \texttt{FK topic\_id} $\rightarrow$ \texttt{topics}\\
+            \tiny{\texttt{section, title, title\_norm, description, language, image\_url, source\_origin, source\_path, body, published\_at\_utc, modified\_at\_utc, scraped\_at\_utc, cleaned\_at\_utc, published\_date, published\_year, published\_month, word\_count, char\_count, paragraph\_count, author\_count, tag\_count, has\_author, has\_tags, search\_vector (TSVECTOR), ingested\_at, updated\_at}}
+        };
+
+        % Derecha de articles: 1:N directas
+        \node[tbl, text width=4.4cm] (srcurls) at (11.8, 1.80) {
+            \textbf{article\_source\_urls}\\[1pt]
+            \underline{PK/FK} \texttt{article\_id} \tiny{(VARCHAR(64))}\\
+            \underline{PK} \texttt{global\_url} \tiny{(TEXT)}
+        };
+        \node[tbl, text width=4.4cm] (fc) at (11.8, -0.35) {
+            \textbf{fact\_checks}\\[1pt]
+            \underline{PK} \texttt{fact\_check\_id} \tiny{(BIGINT)}\\
+            \texttt{FK article\_id} \tiny{(NULLable)} · \tiny{\texttt{claim\_text, verdict, confidence, source\_api, explanation, evidence\_urls, checked\_at}}
+        };
+
+        % Fila inferior: N:M autores y etiquetas
+        \node[tbl, text width=3.45cm] (aa) at (0.1, -2.20) {
+            \textbf{article\_authors}\\[1pt]
+            \underline{PK/FK} \texttt{article\_id}\\
+            \underline{PK/FK} \texttt{author\_id}\\
+            \tiny{\texttt{author\_order (SMALLINT)}}
+        };
+        \node[tbl, text width=3.20cm] (au) at (0.1, -4.15) {
+            \textbf{authors}\\[1pt]
+            \underline{PK} \texttt{author\_id} \tiny{(INT)}\\
+            \tiny{\texttt{name, UK name\_norm}}
+        };
+
+        \node[tbl, text width=3.45cm] (atg) at (5.3, -2.20) {
+            \textbf{article\_tags}\\[1pt]
+            \underline{PK/FK} \texttt{article\_id}\\
+            \underline{PK/FK} \texttt{tag\_id}
+        };
+        \node[tbl, text width=3.20cm] (tg) at (5.3, -4.15) {
+            \textbf{tags}\\[1pt]
+            \underline{PK} \texttt{tag\_id} \tiny{(INT)}\\
+            \tiny{\texttt{name, UK slug}}
+        };
+
+        % Relaciones
+        \draw[rel] (media.south) -- node[card, right] {1:N} ([xshift=-1.4cm]art.north);
+        \draw[rel] (topics.south) -- node[card, right] {1:N} ([xshift=1.4cm]art.north);
+        \draw[rel] (art.east) -- ++(0.45,0) |- node[card, above, pos=0.75] {1:N} (srcurls.west);
+        \draw[rel] (art.east) -- ++(0.45,0) |- node[card, above, pos=0.75] {1:N} (fc.west);
+        \draw[rel] ([xshift=-1.7cm]art.south) -- ++(0,-0.35) -| node[card, left, pos=0.75] {1:N} (aa.north);
+        \draw[rel] (au.north) -- node[card, right] {1:N} (aa.south);
+        \draw[rel] ([xshift=1.2cm]art.south) -- ++(0,-0.35) -| node[card, right, pos=0.75] {1:N} (atg.north);
+        \draw[rel] (tg.north) -- node[card, right] {1:N} (atg.south);
+    \end{tikzpicture}
+    \caption{Diagrama Entidad--Relación del esquema PostgreSQL \texttt{egia} (10 tablas, claves y cardinalidades).}
+    \label{fig:er}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Integridad referencial:} las claves foráneas hacia catálogos (\texttt{media\_id}, \texttt{topic\_id}) aplican \texttt{ON UPDATE CASCADE ON DELETE RESTRICT} para impedir eliminar un medio o temática con noticias activas. Las tablas dependientes (\texttt{article\_authors}, \texttt{article\_tags}, \texttt{article\_source\_urls}) propagan \texttt{ON DELETE CASCADE}. En \texttt{fact\_checks}, \texttt{ON DELETE SET NULL} conserva el historial de verificaciones aunque se borre el artículo.
+\end{itemize}
+
+\newpage
+
+\section{Tablas, claves, tipos de datos y restricciones de integridad}
+
+La Tabla~\ref{tab:diccionario} detalla la estructura completa de las 10 tablas de PostgreSQL, incluyendo tipos de datos exactos, claves primarias/foráneas/únicas, reglas \texttt{CHECK} y mecanismos automáticos de mantenimiento.
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.14}
+    \caption{Diccionario completo de tablas, columnas, tipos de datos, claves y restricciones.}
+    \label{tab:diccionario}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Tabla} & \textbf{Columnas y tipos de datos} & \textbf{Claves (PK / FK / UK)} & \textbf{Restricciones CHECK y automatismos} \\
+        \midrule
+        \texttt{media\_sources} &
+        \texttt{media\_id SMALLINT IDENTITY}, \texttt{slug VARCHAR(64)}, \texttt{display\_name VARCHAR(128)}, \texttt{base\_domain VARCHAR(255)}, \texttt{default\_language VARCHAR(8)}, \texttt{is\_active BOOLEAN}, \texttt{created\_at TIMESTAMPTZ} &
+        \textbf{PK:} \texttt{media\_id}\newline
+        \textbf{UK:} \texttt{slug} &
+        \texttt{default\_language} $\sim$ \texttt{\^{}[a-z]\{2\}(-[a-z]\{2\})?\$}; \texttt{DEFAULT 'es'}, \texttt{TRUE}, \texttt{NOW()}. Sembrada con 14 medios. \\
+        \midrule
+        \texttt{topics} &
+        \texttt{topic\_id SMALLINT IDENTITY}, \texttt{slug VARCHAR(64)}, \texttt{display\_name VARCHAR(128)} &
+        \textbf{PK:} \texttt{topic\_id}\newline
+        \textbf{UK:} \texttt{slug} &
+        Sembrada con 7 temáticas normalizadas (\texttt{actualidad}, \texttt{politica\_nacional}, \texttt{internacional}, \texttt{economia}, \texttt{sociedad}, \texttt{ciencia\_tecnologia}, \texttt{opinion}). \\
+        \midrule
+        \texttt{articles} &
+        \texttt{article\_id VARCHAR(64)}, \texttt{media\_id SMALLINT}, \texttt{topic\_id SMALLINT}, \texttt{section VARCHAR(128)}, \texttt{title TEXT}, \texttt{title\_norm TEXT}, \texttt{description TEXT}, \texttt{url TEXT}, \texttt{language VARCHAR(8)}, \texttt{image\_url TEXT}, \texttt{source\_origin VARCHAR(16)}, \texttt{source\_path TEXT}, \texttt{body TEXT}, \texttt{published\_at\_utc / modified\_at\_utc / scraped\_at\_utc / cleaned\_at\_utc TIMESTAMPTZ}, \texttt{published\_date DATE}, \texttt{published\_year / published\_month SMALLINT}, \texttt{word\_count / char\_count / paragraph\_count INTEGER}, \texttt{author\_count / tag\_count SMALLINT}, \texttt{has\_author / has\_tags BOOLEAN}, \texttt{search\_vector TSVECTOR}, \texttt{ingested\_at / updated\_at TIMESTAMPTZ} &
+        \textbf{PK:} \texttt{article\_id}\newline
+        \textbf{FK:} \texttt{media\_id} (\texttt{media\_sources}), \texttt{topic\_id} (\texttt{topics})\newline
+        \textbf{UK:} \texttt{url}; \texttt{uq\_articles\_media\_\allowbreak title\_norm (media\_id, title\_norm)} &
+        \texttt{btrim(title)}, \texttt{title\_norm}, \texttt{body <> ''}; \texttt{url} $\sim$ \texttt{\^{}https?://}; \texttt{language} ISO; \texttt{source\_origin IN ('scraped', 'seed\_data')}; \texttt{published\_year BETWEEN 1990 AND 2100}; \texttt{published\_month BETWEEN 1 AND 12}; contadores $\ge 0$.\newline
+        \textbf{Columna generada \texttt{STORED}:} \texttt{search\_vector} ponderando \texttt{title} (\texttt{A}), \texttt{description} (\texttt{B}) y \texttt{body} (\texttt{C}) con diccionario \texttt{spanish}.\newline
+        \textbf{Trigger:} \texttt{trg\_articles\_updated\_at} actualiza \texttt{updated\_at} antes de cada \texttt{UPDATE}. \\
+        \midrule
+        \texttt{authors} &
+        \texttt{author\_id INTEGER IDENTITY}, \texttt{name VARCHAR(255)}, \texttt{name\_norm VARCHAR(255)} &
+        \textbf{PK:} \texttt{author\_id}\newline
+        \textbf{UK:} \texttt{name\_norm} &
+        \texttt{btrim(name) <> ''}. Unicidad garantizada sobre el nombre normalizado en minúsculas. \\
+        \midrule
+        \texttt{article\_authors} &
+        \texttt{article\_id VARCHAR(64)}, \texttt{author\_id INTEGER}, \texttt{author\_order SMALLINT} &
+        \textbf{PK:} \texttt{(article\_id, author\_id)}\newline
+        \textbf{FK:} \texttt{articles}, \texttt{authors} &
+        \texttt{author\_order >= 1} (\texttt{DEFAULT 1}); preserva el orden original de firma (\texttt{ON DELETE CASCADE}). \\
+        \midrule
+        \texttt{tags} &
+        \texttt{tag\_id INTEGER IDENTITY}, \texttt{name VARCHAR(255)}, \texttt{slug VARCHAR(255)} &
+        \textbf{PK:} \texttt{tag\_id}\newline
+        \textbf{UK:} \texttt{slug} &
+        \texttt{btrim(name) <> ''}. Unicidad controlada mediante identificador normalizado (\emph{slug}). \\
+        \midrule
+        \texttt{article\_tags} &
+        \texttt{article\_id VARCHAR(64)}, \texttt{tag\_id INTEGER} &
+        \textbf{PK:} \texttt{(article\_id, tag\_id)}\newline
+        \textbf{FK:} \texttt{articles}, \texttt{tags} &
+        Tabla puente \texttt{N:M} con borrado automático en cascada (\texttt{ON DELETE CASCADE}). \\
+        \midrule
+        \texttt{article\_source\_urls} &
+        \texttt{article\_id VARCHAR(64)}, \texttt{global\_url TEXT} &
+        \textbf{PK:} \texttt{(article\_id, global\_url)}\newline
+        \textbf{FK:} \texttt{articles} &
+        \texttt{global\_url} $\sim$ \texttt{\^{}https?://}. Trazabilidad de portadas y secciones donde se descubrió cada noticia. \\
+        \midrule
+        \texttt{fact\_checks} &
+        \texttt{fact\_check\_id BIGINT IDENTITY}, \texttt{article\_id VARCHAR(64)}, \texttt{claim\_text TEXT}, \texttt{verdict VARCHAR(32)}, \texttt{confidence NUMERIC(4,3)}, \texttt{source\_api VARCHAR(128)}, \texttt{explanation TEXT}, \texttt{evidence\_urls JSONB}, \texttt{checked\_at TIMESTAMPTZ} &
+        \textbf{PK:} \texttt{fact\_check\_id}\newline
+        \textbf{FK:} \texttt{article\_id} (\texttt{articles}, nullable, \texttt{ON DELETE SET NULL}) &
+        \texttt{btrim(claim\_text) <> ''}; \texttt{verdict IN ('true', 'mostly\_true', 'mixed', 'mostly\_false', 'false', 'unverified')}; \texttt{confidence} en \texttt{[0, 1]}; \texttt{evidence\_urls DEFAULT '[]'::jsonb}. \\
+        \midrule
+        \texttt{pipeline\_runs} &
+        \texttt{run\_id BIGINT IDENTITY}, \texttt{ran\_at\_utc TIMESTAMPTZ}, \texttt{source\_parquet TEXT}, \texttt{input\_rows / filtered\_rows / deduplicated\_rows / output\_rows / upserted\_rows / duration\_ms INTEGER}, \texttt{summary\_json JSONB}, \texttt{created\_at TIMESTAMPTZ} &
+        \textbf{PK:} \texttt{run\_id} &
+        Conteos de filas y \texttt{duration\_ms} validados con \texttt{>= 0}; guarda el resumen de cada carga en \texttt{summary\_json}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{Unicidad e invariantes:} la tabla \texttt{articles} impone tres barreras complementarias contra duplicados: clave primaria \texttt{article\_id}, enlace canónico único \texttt{url} y restricción compuesta \texttt{(media\_id, title\_norm)} para evitar noticias repetidas dentro del mismo medio.
+
+\newpage
+
+\section{Índices diseñados y optimización de acceso}
+
+Además de los índices implícitos que genera PostgreSQL sobre cada clave primaria (\texttt{PK}) y restricción única (\texttt{UK}), el esquema define \textbf{11 índices explícitos} adaptados a búsquedas textuales, filtros temporales y agregaciones (Tabla~\ref{tab:indices}).
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.04}
+    \caption{Índices explícitos del esquema PostgreSQL, tipo de estructura y propósito.}
+    \label{tab:indices}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Nombre del índice} & \textbf{Tabla} & \textbf{Tipo y definición} & \textbf{Propósito en consultas} \\
+        \midrule
+        \texttt{idx\_articles\_media\_published} & \texttt{articles} & B-tree \texttt{(media\_id, published\_at\_utc DESC NULLS LAST)} & Obtener noticias recientes filtradas por periódico. \\
+        \texttt{idx\_articles\_topic\_published} & \texttt{articles} & B-tree \texttt{(topic\_id, published\_at\_utc DESC NULLS LAST)} & Filtrado cronológico por área temática. \\
+        \texttt{idx\_articles\_published\_date} & \texttt{articles} & B-tree parcial \texttt{(published\_date DESC) WHERE ... IS NOT NULL} & Informes diarios y cálculo rápido de la fecha más reciente sin escanear valores nulos. \\
+        \texttt{idx\_articles\_origin\_published} & \texttt{articles} & B-tree \texttt{(source\_origin, published\_date DESC NULLS LAST)} & Segmentar noticias capturadas diariamente frente al histórico local. \\
+        \texttt{idx\_articles\_search\_vector} & \texttt{articles} & \texttt{GIN (search\_vector)} & Búsqueda léxica \emph{full-text} ponderada en español. \\
+        \texttt{idx\_articles\_title\_trgm} & \texttt{articles} & \texttt{GIN (title gin\_trgm\_ops)} & Búsqueda difusa por similitud de titulares mediante trigramas (\texttt{pg\_trgm}). \\
+        \texttt{idx\_article\_authors\_author} & \texttt{article\_authors} & B-tree \texttt{(author\_id, article\_id)} & Navegación inversa de autor a artículos y ranking de firmas. \\
+        \texttt{idx\_article\_tags\_tag} & \texttt{article\_tags} & B-tree \texttt{(tag\_id, article\_id)} & Navegación inversa y recuento de etiquetas más frecuentes. \\
+        \texttt{idx\_fact\_checks\_article} & \texttt{fact\_checks} & B-tree \texttt{(article\_id, checked\_at DESC)} & Consultar el historial de verificaciones de una noticia. \\
+        \texttt{idx\_fact\_checks\_verdict} & \texttt{fact\_checks} & B-tree \texttt{(verdict, checked\_at DESC)} & Filtrar y agrupar verificaciones por veredicto factual. \\
+        \texttt{idx\_pipeline\_runs\_ran\_at} & \texttt{pipeline\_runs} & B-tree \texttt{(ran\_at\_utc DESC)} & Auditar las últimas cargas ejecutadas sobre la base de datos. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Capacidades de consulta SQL y rendimiento verificado}
+
+La estructura relacional permite resolver directamente en SQL cuatro bloques de operaciones sin depender de motores externos:
+
+\begin{enumerate}
+    \item \textbf{Búsqueda \emph{full-text} y difusa en español:} localizar noticias ponderando titular, entradilla y cuerpo mediante el vector textual \texttt{search\_vector}, generando extractos resaltados y tolerando erratas en titulares mediante trigramas (\texttt{pg\_trgm}).
+    \item \textbf{Informes diarios y ficha relacional:} extraer las noticias del último día disponible filtradas por medio, temática o idioma, y reconstruir en una sola consulta cada artículo con sus autores ordenados (\texttt{ARRAY\_AGG}), etiquetas y portadas de origen.
+    \item \textbf{Consolidación editorial y rankings:} obtener volumen de noticias, total y media de palabras por periódico, etiquetas más frecuentes por tema y autores con mayor número de publicaciones.
+    \item \textbf{Verificaciones y auditoría:} almacenar afirmaciones contrastadas, veredictos, confianza y evidencias en \texttt{JSONB}, además de consultar conteos y duración de cada lote en \texttt{pipeline\_runs}.
+\end{enumerate}
+
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}[title={\scriptsize Consulta 1: búsqueda \emph{full-text} ponderada (GIN)}]
+WITH q AS (
+  SELECT websearch_to_tsquery('spanish', 'vivienda desalojo') AS tsq
+)
+SELECT a.article_id, m.slug AS media, a.title,
+       ts_rank_cd(a.search_vector, q.tsq) AS relevancia
+FROM articles a CROSS JOIN q
+JOIN media_sources m ON m.media_id = a.media_id
+WHERE a.search_vector @@ q.tsq
+ORDER BY relevancia DESC, a.published_at_utc DESC NULLS LAST
+LIMIT 10;
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}[title={\scriptsize Consulta 2: agregación por medio y \emph{fact-checks}}]
+SELECT m.slug, COUNT(a.article_id) AS articulos,
+       ROUND(AVG(a.word_count)::numeric, 1) AS media_pal,
+       COUNT(fc.fact_check_id) AS verificaciones
+FROM media_sources m
+JOIN articles a ON a.media_id = m.media_id
+LEFT JOIN fact_checks fc ON fc.article_id = a.article_id
+GROUP BY m.media_id, m.slug
+ORDER BY articulos DESC;
+\end{lstlisting}
+\end{minipage}
+
+\vspace{0.10em}
+La Tabla~\ref{tab:explain} recoge los tiempos medidos con \texttt{EXPLAIN (ANALYZE, BUFFERS)} sobre el lote inicial de validación (\textbf{1.182 artículos}, \textbf{264 autores}, \textbf{2.196 etiquetas}, \textbf{1.319} vínculos artículo--autor, \textbf{4.828} artículo--etiqueta y \textbf{1.539} URLs de origen):
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.04}
+    \caption{Rendimiento observado mediante \texttt{EXPLAIN (ANALYZE, BUFFERS)} sobre índices PostgreSQL.}
+    \label{tab:explain}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedleft\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Patrón de consulta evaluado} & \textbf{Tiempo} & \textbf{Plan de ejecución observado} \\
+        \midrule
+        Últimas noticias por medio & \texttt{0,171 ms} & \texttt{Bitmap Index Scan (idx\_articles\_media\_published)} \\
+        Informe diario (índice parcial) & \texttt{0,241 ms} & \texttt{Index Only Scan} + \texttt{Bitmap Index Scan (idx\_articles\_published\_date)} \\
+        Ranking de etiquetas frecuentes & \texttt{2,619 ms} & Agregación sobre \texttt{article\_tags} y \texttt{tags} \\
+        Similitud difusa de titulares & \texttt{7,110 ms} & \texttt{Bitmap Index Scan on idx\_articles\_title\_trgm} (\texttt{enable\_seqscan = off}) \\
+        Búsqueda léxica \emph{full-text} & \texttt{9,782 ms} & \texttt{Bitmap Index Scan on idx\_articles\_search\_vector} (\texttt{enable\_seqscan = off}) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\end{document}
