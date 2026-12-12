@@ -333,9 +333,9 @@ def build_title_slide(prs: Presentation) -> None:
     add_badge(
         slide,
         Inches(1.0),
-        Inches(1.15),
+        Inches(1.85),
         Inches(2.8),
-        Inches(0.42),
+        Inches(0.44),
         "PROYECTO egIA",
         fill=ACCENT_TINT,
         text_color=ACCENT,
@@ -344,21 +344,31 @@ def build_title_slide(prs: Presentation) -> None:
     add_textbox(
         slide,
         Inches(1.0),
-        Inches(1.85),
+        Inches(2.58),
         Inches(11.3),
-        Inches(1.90),
+        Inches(2.00),
         "egIA: prensa comparada con hechos verificados",
-        font_size=44,
+        font_size=46,
         bold=True,
         color=INK_DARK,
         margin_lr=0.0,
     )
+    add_rect(
+        slide,
+        Inches(1.0),
+        Inches(4.78),
+        Inches(2.4),
+        Inches(0.05),
+        fill=ACCENT,
+        border=None,
+        rounded=False,
+    )
     add_textbox(
         slide,
         Inches(1.0),
-        Inches(3.92),
+        Inches(5.05),
         Inches(10.5),
-        Inches(0.60),
+        Inches(0.65),
         "14 medios digitales  ·  IA local  ·  Google Fact Check",
         font_size=22,
         bold=False,
@@ -366,39 +376,10 @@ def build_title_slide(prs: Presentation) -> None:
         margin_lr=0.0,
     )
 
-    anchors = [
-        ("VISIÓN GENERAL", "Propósito y flujo de consulta"),
-        ("INFRAESTRUCTURA", "Nodos, Docker, vLLM y API"),
-        ("PIPELINE DE DATOS", "7 etapas de ingesta y RAG"),
-    ]
-    card_w = Inches(3.65)
-    gap = Inches(0.28)
-    for idx, (label, sub) in enumerate(anchors):
-        left = Inches(1.0) + idx * (card_w + gap)
-        card = add_rect(
-            slide,
-            left,
-            Inches(5.10),
-            card_w,
-            Inches(1.40),
-            fill=SURFACE_WHITE,
-            border=BORDER_LIGHT,
-        )
-        add_card_text(
-            card,
-            label,
-            sub,
-            title_size=15,
-            sub_size=18,
-            title_color=ACCENT,
-            sub_color=INK_DARK,
-            align=PP_ALIGN.LEFT,
-        )
-
     set_notes(
         slide,
         "Presentamos egIA: un asistente de verificación informativa sobre 14 medios digitales españoles y gallegos, con IA local y contraste en Google Fact Check.\n"
-        "Primero resumiré de qué va el proyecto y después pasaremos a la arquitectura técnica: nodos, Docker, modelos vLLM, API y pipeline de datos.",
+        "Primero resumiré de qué va el proyecto y después pasaremos a la arquitectura técnica: nodos, Docker, PostgreSQL y pipeline de datos.",
     )
 
 
@@ -481,7 +462,7 @@ def build_slide_2_project_overview(prs: Presentation) -> None:
         )
 
     kpis = [
-        ("8.183 artículos", "Corpus diario · 10:00 y 17:00"),
+        ("+9.000 artículos", "Corpus diario · 10:00 y 17:00"),
         ("100% local", "IA y datos en servidor propio"),
         ("Portal web (/)", "4 vistas + enlaces a fuentes"),
     ]
@@ -507,7 +488,7 @@ def build_slide_2_project_overview(prs: Presentation) -> None:
     set_notes(
         slide,
         "Explicar oralmente de qué va egIA apoyándose en este esquema:\n"
-        "- Problema: contrastar manualmente 14 medios digitales ante un rumor o noticia es lento; nuestro corpus ya suma 8.183 artículos (4,87M de palabras) actualizados a las 10:00 y 17:00.\n"
+        "- Problema: contrastar manualmente 14 medios digitales ante un rumor o noticia es lento; nuestro corpus ya supera los +9.000 artículos actualizados a las 10:00 y 17:00.\n"
         "- Flujo: el usuario pregunta en el portal (/), egIA busca cobertura similar, redacta el consenso común citando [P1] [P2] y contrasta con Google Fact Check generando un ranking por medio.\n"
         "- Diferencial y demo: privacidad 100% local en servidor propio y trazabilidad directa al medio original (4 vistas: Verificar, Noticias del día, Búsqueda léxica y Medios).",
     )
@@ -561,7 +542,7 @@ def build_section_divider(
     )
 
     tracks = [
-        ("INFRAESTRUCTURA Y API", left_label),
+        ("INFRAESTRUCTURA Y DATOS", left_label),
         ("PIPELINE DE DATOS", right_label),
     ]
     box_w = Inches(5.70)
@@ -608,7 +589,7 @@ def build_slide_4_global_arch(prs: Presentation) -> None:
 
     gpu_blocks = [
         ("Ingesta y proceso", "Firecrawl · Kafka · Prefect"),
-        ("Modelos vLLM", "Nemotron · Qwen3"),
+        ("Modelos vLLM", "Embeddings · LLM"),
         ("Portal y API", "FastAPI"),
     ]
     for idx, (bt, bs) in enumerate(gpu_blocks):
@@ -656,8 +637,8 @@ def build_slide_4_global_arch(prs: Presentation) -> None:
 
     set_notes(
         slide,
-        "La topología separa cómputo y almacenamiento: el nodo GPU (clusteregia, NVIDIA A800 de 40 GiB) ejecuta Docker Compose con scraping (50 URLs de 14 medios), pipeline, vLLM y FastAPI (:8080).\n"
-        "Elasticsearch 9.5.5 corre en un clúster dedicado de 3 nodos (node-1, node-2, node-3) sobre HTTPS 9200 / TLS 9300. El nodo kibana aloja PostgreSQL 16 (:5432) y Kibana (:5601); las consultas API se envían asíncronamente a Logstash (192.168.136.210:5050) y las verificaciones consultan Google Fact Check (claims:search).",
+        "La topología separa cómputo y almacenamiento: el nodo GPU (clusteregia) ejecuta Docker Compose con scraping (14 medios), pipeline, vLLM (con dos modelos locales: uno de embeddings y un LLM, cuyo detalle explicará mi compañero) y FastAPI (:8080).\n"
+        "Elasticsearch corre en un clúster dedicado de 3 nodos (node-1, node-2, node-3). El nodo kibana aloja PostgreSQL 16 (:5432) y Kibana (:5601); las consultas se registran asíncronamente en Logstash (:5050) y las verificaciones consultan Google Fact Check.",
     )
 
 
@@ -668,12 +649,23 @@ def build_slide_5_docker(prs: Presentation) -> None:
     add_slide_header(slide, "CONTENEDORES", "Trece contenedores en dos archivos Docker Compose")
 
     add_rect(slide, MARGIN_X, Inches(1.98), Inches(8.55), Inches(4.95), fill=SURFACE_WHITE, border=ACCENT, border_pt=1.5)
-    add_badge(slide, Inches(0.95), Inches(2.15), Inches(5.2), Inches(0.36), "docker-compose.yml · red bridge backend (12)", fill=ACCENT, text_color=WHITE, font_size=14)
+    compose_badge = "docker-compose.yml · 12 servicios + 3 volúmenes"
+    add_badge(
+        slide,
+        Inches(0.95),
+        Inches(2.15),
+        Inches(fit_badge_width(compose_badge, min_inches=5.4)),
+        Inches(0.36),
+        compose_badge,
+        fill=ACCENT,
+        text_color=WHITE,
+        font_size=14,
+    )
 
     groups = [
-        ("SCRAPING FIRECRAWL", ["firecrawl-api (:3002)", "playwright-service (:3000)", "redis  ·  rabbitmq", "nuq-postgres (cola interna)"]),
-        ("PIPELINE STREAMING", ["kafka (3.9.0 KRaft :9092)", "prefect-server (:4200)", "pipeline-scheduler", "pipeline-consumer"]),
-        ("MODELOS Y API", ["vllm (Nemotron :8000)", "vllm-llm (Qwen3 :8001)", "api (FastAPI :8080)", "volumes: hf, kafka, prefect"]),
+        ("SCRAPING FIRECRAWL (5)", ["firecrawl-api (:3002)", "playwright-service (:3000)", "redis  ·  rabbitmq", "nuq-postgres (cola interna)"]),
+        ("PIPELINE STREAMING (4)", ["kafka (3.9.0 KRaft :9092)", "prefect-server (:4200)", "pipeline-scheduler", "pipeline-consumer"]),
+        ("MODELOS Y API (3)", ["vllm (Embeddings :8000)", "vllm-llm (LLM :8001)", "api (FastAPI :8080)", "vol: hf · kafka · prefect"]),
     ]
     gw = Inches(2.58)
     gx0 = Inches(0.95)
@@ -683,8 +675,23 @@ def build_slide_5_docker(prs: Presentation) -> None:
         add_rect(slide, gx, Inches(2.70), gw, Inches(3.98), fill=BG_COLOR, border=BORDER_LIGHT)
         add_textbox(slide, gx + Inches(0.14), Inches(2.84), gw - Inches(0.28), Inches(0.36), gtitle, font_size=14, bold=True, color=ACCENT)
         for j, item in enumerate(items):
-            box = add_rect(slide, gx + Inches(0.14), Inches(3.32) + j * Inches(0.82), gw - Inches(0.28), Inches(0.66), fill=SURFACE_WHITE, border=BORDER_LIGHT)
-            add_card_text(box, item, title_size=14, title_font=FONT_MONO, title_color=INK_DARK)
+            is_vol = item.startswith("vol:")
+            box = add_rect(
+                slide,
+                gx + Inches(0.14),
+                Inches(3.32) + j * Inches(0.82),
+                gw - Inches(0.28),
+                Inches(0.66),
+                fill=SURFACE_MUTED if is_vol else SURFACE_WHITE,
+                border=BORDER_LIGHT,
+            )
+            add_card_text(
+                box,
+                item,
+                title_size=14,
+                title_font=FONT_MONO,
+                title_color=ACCENT_DARK if is_vol else INK_DARK,
+            )
 
     add_rect(slide, Inches(9.60), Inches(1.98), Inches(2.98), Inches(4.95), fill=ACCENT_TINT, border=ACCENT, border_pt=1.5)
     add_badge(slide, Inches(9.78), Inches(2.15), Inches(2.62), Inches(0.36), "docker/postgres (1)", fill=ACCENT_DARK, text_color=WHITE, font_size=14)
@@ -712,144 +719,94 @@ def build_slide_5_docker(prs: Presentation) -> None:
 
     set_notes(
         slide,
-        "El stack principal en docker-compose.yml levanta 12 servicios sobre la red bridge backend: 5 de Firecrawl, 4 de Kafka/Prefect, 2 contenedores vLLM con GPU y el servicio FastAPI.\n"
-        "Aparte, docker/postgres/docker-compose.yml despliega egia-postgres en el nodo kibana con network_mode: host e inicialización automática del esquema.",
+        "El stack principal en docker-compose.yml levanta 12 servicios sobre la red bridge backend (5 de Firecrawl, 4 de Kafka KRaft/Prefect y 3 de modelos/API) más 3 volúmenes nombrados persistentes: huggingface-cache (no redescargar modelos), kafka-data (topics/offsets) y prefect-data (historial).\n"
+        "Kafka en modo KRaft gestiona sus propios metadatos sin necesitar un contenedor ZooKeeper adicional.\n"
+        "El archivo docker/postgres/docker-compose.yml vive en el mismo repositorio Git por coherencia de infraestructura como código, pero se despliega en el nodo kibana con network_mode: host.",
     )
 
 
-def build_slide_6_vllm(prs: Presentation) -> None:
-    """Slide 6: Model serving (vLLM, GPU, VRAM)."""
+def build_slide_6_postgres(prs: Presentation) -> None:
+    """Slide 6: PostgreSQL 16 relational store alongside Elasticsearch."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_background(slide, BG_COLOR)
-    add_slide_header(slide, "MODELOS vLLM", "Dos modelos locales comparten cuarenta gigas VRAM")
+    add_slide_header(slide, "POSTGRESQL 16", "Fuente de verdad relacional junto a Elasticsearch")
 
-    bar_y = Inches(2.02)
-    bar_h = Inches(0.88)
-    w_emb = Inches(11.833 * 0.50)
-    w_llm = Inches(11.833 * 0.40)
-    w_free = Inches(11.833 * 0.10)
+    top_w = Inches(5.72)
+    top_h = Inches(1.42)
+    top_y = Inches(1.98)
+    top_gap = Inches(0.393)
 
-    b1 = add_rect(slide, MARGIN_X, bar_y, w_emb, bar_h, fill=ACCENT, border=None, rounded=False)
-    add_card_text(b1, "vllm · 0.50 GPU (~20 GiB)", "Nemotron-3.5-Embed-8B-BF16", title_size=18, sub_size=14, title_color=WHITE, sub_color=ACCENT_TINT)
-
-    b2 = add_rect(slide, MARGIN_X + w_emb, bar_y, w_llm, bar_h, fill=ACCENT_TINT, border=ACCENT, border_pt=1.5, rounded=False)
-    add_card_text(b2, "vllm-llm · 0.40 GPU (~16 GiB)", "Qwen3-8B-GGUF (Q6_K)", title_size=18, sub_size=14, title_color=ACCENT_DARK, sub_color=INK_MUTED)
-
-    b3 = add_rect(slide, MARGIN_X + w_emb + w_llm, bar_y, w_free, bar_h, fill=SURFACE_MUTED, border=BORDER_LIGHT, rounded=False)
-    add_card_text(b3, "0.10", "libre", title_size=15, sub_size=14, title_color=INK_MUTED)
-
-    cw = Inches(5.72)
-    ch = Inches(3.68)
-    cy = Inches(3.18)
-
-    add_rect(slide, MARGIN_X, cy, cw, ch, fill=SURFACE_WHITE, border=BORDER_LIGHT)
-    add_badge(slide, MARGIN_X + Inches(0.25), cy + Inches(0.20), Inches(2.6), Inches(0.34), "EMBEDDINGS · :8000", fill=ACCENT_TINT, text_color=ACCENT)
-    add_textbox(slide, MARGIN_X + Inches(0.25), cy + Inches(0.66), cw - Inches(0.50), Inches(0.45), "Nemotron-3.5-Embed-8B-BF16", font_size=20, bold=True, font_name=FONT_MONO)
-    specs_1 = [
-        "Pooling MEAN · BF16 · ctx 8192",
-        "1024 dims (truncado + L2)",
-        "17,3 GiB · 18,5 ms · nDCG 0,876",
-    ]
-    for idx, val in enumerate(specs_1):
-        row = add_rect(slide, MARGIN_X + Inches(0.25), cy + Inches(1.26) + idx * Inches(0.74), cw - Inches(0.50), Inches(0.60), fill=BG_COLOR, border=None)
-        add_card_text(row, val, title_size=16, title_color=INK_DARK, align=PP_ALIGN.LEFT)
-
-    x2 = MARGIN_X + cw + Inches(0.39)
-    add_rect(slide, x2, cy, cw, ch, fill=SURFACE_WHITE, border=BORDER_LIGHT)
-    add_badge(slide, x2 + Inches(0.25), cy + Inches(0.20), Inches(2.6), Inches(0.34), "REDACTOR · :8001", fill=ACCENT_TINT, text_color=ACCENT)
-    add_textbox(slide, x2 + Inches(0.25), cy + Inches(0.66), cw - Inches(0.50), Inches(0.45), "Qwen/Qwen3-8B-GGUF (Q6_K)", font_size=20, bold=True, font_name=FONT_MONO)
-    specs_2 = [
-        "vllm-gguf 0.0.5 · sin thinking",
-        "9,90 GiB pesos + 5,19 GiB KV",
-        "7,36 s media · 2,73 / 3,00 / 3,00",
-    ]
-    for idx, val in enumerate(specs_2):
-        row = add_rect(slide, x2 + Inches(0.25), cy + Inches(1.26) + idx * Inches(0.74), cw - Inches(0.50), Inches(0.60), fill=BG_COLOR, border=None)
-        add_card_text(row, val, title_size=16, title_color=INK_DARK, align=PP_ALIGN.LEFT)
-
-    set_notes(
-        slide,
-        "En la NVIDIA A800 de 40 GiB conviven dos servidores vLLM: Nemotron 3.5 8B BF16 reserva el 50% de VRAM (17,3 GiB pico en benchmark) y Qwen3-8B cuantizado en Q6_K reserva el 40% (9,90 GiB de pesos y 5,19 GiB de caché KV).\n"
-        "Qwen3 BF16 no cabía al 40% (-0,84 GiB de KV), por eso se eligió Q6_K. Nota honesta: la prueba al 40% se hizo sin carga concurrente con embeddings.",
+    es_card = add_rect(slide, MARGIN_X, top_y, top_w, top_h, fill=ACCENT_TINT, border=ACCENT, border_pt=1.5)
+    add_card_text(
+        es_card,
+        "Elasticsearch  ->  Vectores",
+        "Búsqueda semántica por significado entre fragmentos",
+        title_size=21,
+        sub_size=16,
+        title_color=ACCENT_DARK,
+        sub_color=INK_DARK,
     )
 
+    pg_card = add_rect(slide, MARGIN_X + top_w + top_gap, top_y, top_w, top_h, fill=ACCENT, border=None)
+    add_card_text(
+        pg_card,
+        "PostgreSQL 16  ->  Fuente de verdad",
+        "Artículos completos, relaciones, catálogos y búsqueda exacta",
+        title_size=21,
+        sub_size=16,
+        title_color=WHITE,
+        sub_color=ACCENT_TINT,
+    )
 
-def build_slide_7_api(prs: Presentation) -> None:
-    """Slide 7: API layer (endpoints, request flow, caching/history)."""
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    set_slide_background(slide, BG_COLOR)
-    add_slide_header(slide, "CAPA API", "FastAPI encadena vector, síntesis, agente y PostgreSQL")
-
-    add_badge(slide, MARGIN_X, Inches(1.92), Inches(fit_badge_width("FLUJO POST /api/v1/query", 3.2)), Inches(0.36), "FLUJO POST /api/v1/query", fill=ACCENT, text_color=WHITE)
-    flow_steps = [
-        ("1 · Embed", "Nemotron\n1024d"),
-        ("2 · kNN ES", "top 100 chunks\ncos >= 0.40"),
-        ("3 · Filtros", "Guarda léxica\n+ autores PG"),
-        ("4 · Síntesis", "Qwen3 [P1]\no extractivo"),
-        ("5 · Agente", "Tool Google\nFact Check"),
-        ("6 · Cierre", "Ranking +\nsave PostgreSQL"),
+    pillars = [
+        ("ESTRUCTURA", "10 tablas y catálogos", "Noticias completas, 14 medios,\n7 temáticas, autores y fact-checks"),
+        ("INTEGRIDAD", "Carga sin duplicados", "Sincronización atómica desde Parquet\ncon actualización ante conflictos"),
+        ("CONSULTA", "Búsqueda léxica", "Índices de texto en español (GIN)\ny similitud por trigramas (pg_trgm)"),
     ]
-    fw = Inches(1.75)
-    fh = Inches(1.90)
-    fgap = Inches(0.265)
-    fy = Inches(2.40)
-    fxs = [MARGIN_X + i * (fw + fgap) for i in range(6)]
-    for idx, (ft, fs) in enumerate(flow_steps):
-        box = add_rect(
+    cw = Inches(3.72)
+    ch = Inches(3.15)
+    cgap = Inches(0.336)
+    cy = Inches(3.70)
+    for idx, (badge, title, sub) in enumerate(pillars):
+        cx = MARGIN_X + idx * (cw + cgap)
+        add_rect(slide, cx, cy, cw, ch, fill=SURFACE_WHITE, border=BORDER_LIGHT)
+        add_badge(
             slide,
-            fxs[idx],
-            fy,
-            fw,
-            fh,
-            fill=ACCENT_TINT if idx in (1, 3, 4) else SURFACE_WHITE,
-            border=ACCENT if idx in (1, 3, 4) else BORDER_LIGHT,
+            cx + Inches(0.24),
+            cy + Inches(0.26),
+            Inches(fit_badge_width(badge, min_inches=1.6)),
+            Inches(0.36),
+            badge,
+            fill=ACCENT_TINT,
+            text_color=ACCENT,
         )
-        add_card_text(box, ft, fs, title_size=17, sub_size=14, sub_font=FONT_MONO)
-        if idx < 5:
-            add_arrow(slide, fxs[idx] + fw + Inches(0.03), fy + fh / 2, fxs[idx + 1] - Inches(0.03), fy + fh / 2, width_pt=2.0)
-
-    add_rect(slide, MARGIN_X, Inches(4.62), Inches(6.85), Inches(2.30), fill=SURFACE_WHITE, border=BORDER_LIGHT)
-    add_textbox(slide, MARGIN_X + Inches(0.22), Inches(4.75), Inches(6.4), Inches(0.36), "ENDPOINTS FASTAPI (:8080)", font_size=14, bold=True, color=ACCENT)
-    routes = [
-        "GET  /health  ·  /api/v1/health",
-        "POST /api/v1/query",
-        "GET  /api/v1/news/daily · /media · /search",
-        "GET  /api/v1/news/articles/{article_id}",
-    ]
-    add_textbox(
-        slide,
-        MARGIN_X + Inches(0.22),
-        Inches(5.18),
-        Inches(6.45),
-        Inches(1.60),
-        "\n".join(routes),
-        font_size=15,
-        font_name=FONT_MONO,
-        color=INK_DARK,
-    )
-
-    add_rect(slide, Inches(7.85), Inches(4.62), Inches(4.73), Inches(2.30), fill=SURFACE_MUTED, border=BORDER_LIGHT)
-    add_textbox(slide, Inches(8.07), Inches(4.75), Inches(4.3), Inches(0.36), "CACHÉ E HISTORIAL", font_size=14, bold=True, color=ACCENT)
-    hist_lines = [
-        "Sin caché de respuestas RAG",
-        "Log asíncrono -> Logstash (:5050)",
-        "Veredictos -> tabla fact_checks (PG)",
-    ]
-    add_textbox(
-        slide,
-        Inches(8.07),
-        Inches(5.20),
-        Inches(4.35),
-        Inches(1.55),
-        "\n".join(hist_lines),
-        font_size=18,
-        color=INK_DARK,
-    )
+        add_textbox(
+            slide,
+            cx + Inches(0.24),
+            cy + Inches(0.82),
+            cw - Inches(0.48),
+            Inches(0.76),
+            title,
+            font_size=22,
+            bold=True,
+            color=INK_DARK,
+            valign=MSO_ANCHOR.MIDDLE,
+        )
+        add_textbox(
+            slide,
+            cx + Inches(0.24),
+            cy + Inches(1.66),
+            cw - Inches(0.48),
+            Inches(1.25),
+            sub,
+            font_size=16,
+            color=INK_MUTED,
+        )
 
     set_notes(
         slide,
-        "Cada consulta POST /api/v1/query recorre 6 pasos: vectorización con Nemotron, kNN en Elasticsearch (umbral 0.40 coseno = 70% ES), filtro léxico para falsos positivos fronterizos más enriquecimiento de autores en PostgreSQL, síntesis con Qwen3 (con fallback extractivo), bucle de tool-calling a Google Fact Check y guardado del veredicto en fact_checks.\n"
-        "No hay caché de respuestas; las preguntas se registran en segundo plano en Logstash.",
+        "PostgreSQL 16 complementa a Elasticsearch: ES resuelve la búsqueda semántica por vectores y PostgreSQL actúa como fuente de verdad relacional (10 tablas con artículos, 14 medios, 7 temáticas, autores, etiquetas y fact-checks).\n"
+        "Evita duplicados con carga atómica COPY + actualización por conflicto y habilita la búsqueda léxica exacta en español.",
     )
 
 
@@ -932,23 +889,297 @@ def build_slide_8_pipeline_overview(prs: Presentation) -> None:
             add_arrow(slide, x + w + Inches(0.06), bot_y + h / 2, x + w + gap_x - Inches(0.06), bot_y + h / 2, width_pt=2.2)
 
     vol = add_rect(slide, MARGIN_X + 3 * (w + gap_x), bot_y, w, h, fill=ACCENT, border=None)
-    add_card_text(vol, "21.905 chunks", "8.183 artículos\n14 medios activos", title_size=24, sub_size=15, title_color=WHITE, sub_color=ACCENT_TINT)
+    add_card_text(vol, "+21.000 chunks", "+9.000 artículos\n14 medios activos", title_size=24, sub_size=15, title_color=WHITE, sub_color=ACCENT_TINT)
 
     set_notes(
         slide,
-        "Recorrido completo de datos en 7 etapas para explicar de viva voz:\n"
-        "01 Firecrawl v2 (2 fases sobre 50 URLs de 14 medios -> Markdown con frontmatter).\n"
-        "02 Kafka 3.9.0 KRaft (topics raw.articles y cleaned.articles, commit manual).\n"
-        "03 Prefect 3 (egia-daily-news-pipeline a las 10:00 y 17:00 Europe/Madrid, 6 tareas con reintentos y reconciliación).\n"
-        "04 Limpieza y Polars (clean_markdown.py + LazyFrame tipado -> articles.parquet zstd).\n"
-        "05 PostgreSQL 16 (COPY + upsert a 10 tablas, GIN español y pg_trgm).\n"
-        "06 Chunking jerárquico (300 palabras máx, 45 de solape, prefijo de titular).\n"
-        "07 Embeddings Nemotron (1024d L2 en lotes de 32) e indexado HNSW coseno en Elasticsearch (21.905 chunks).",
+        "Recorrido completo de datos en 7 etapas; a continuación veremos una diapositiva breve por cada etapa:\n"
+        "01 Firecrawl -> 02 Kafka -> 03 Prefect -> 04 Limpieza Polars -> 05 PostgreSQL -> 06 Chunking -> 07 Embeddings + ES.",
     )
 
 
+PIPELINE_STAGE_NAMES = [
+    ("01", "Firecrawl"),
+    ("02", "Kafka"),
+    ("03", "Prefect"),
+    ("04", "Polars"),
+    ("05", "PostgreSQL"),
+    ("06", "Chunking"),
+    ("07", "ES + Embed"),
+]
+
+
+def build_pipeline_stage_slide(
+    prs: Presentation,
+    *,
+    stage_idx: int,
+    headline: str,
+    input_title: str,
+    input_sub: str,
+    proc_title: str,
+    proc_sub: str,
+    output_title: str,
+    output_sub: str,
+    cards: list[tuple[str, str, str]],
+    notes: str,
+) -> None:
+    """Build a uniform, crisp slide for one stage (01..07) of the data pipeline."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_background(slide, BG_COLOR)
+    num, _ = PIPELINE_STAGE_NAMES[stage_idx]
+    add_slide_header(slide, f"ETAPA {num} / 07", headline, min_tag_width=2.0)
+
+    # Top flow strip: Entrada -> Proceso -> Salida
+    fw = Inches(3.52)
+    fh = Inches(1.52)
+    fgap = Inches(0.636)
+    fy = Inches(1.96)
+    flow_items = [
+        ("ENTRADA", input_title, input_sub, False),
+        ("PROCESO", proc_title, proc_sub, True),
+        ("SALIDA", output_title, output_sub, False),
+    ]
+    fxs = [MARGIN_X + i * (fw + fgap) for i in range(3)]
+    for idx, (kicker, title, sub, highlight) in enumerate(flow_items):
+        add_rect(
+            slide,
+            fxs[idx],
+            fy,
+            fw,
+            fh,
+            fill=ACCENT_TINT if highlight else SURFACE_WHITE,
+            border=ACCENT if highlight else BORDER_LIGHT,
+            border_pt=1.8 if highlight else 1.0,
+        )
+        add_badge(
+            slide,
+            fxs[idx] + Inches(0.18),
+            fy + Inches(0.16),
+            Inches(1.35),
+            Inches(0.30),
+            kicker,
+            fill=ACCENT if highlight else SURFACE_MUTED,
+            text_color=WHITE if highlight else ACCENT,
+            font_size=14,
+        )
+        add_textbox(
+            slide,
+            fxs[idx] + Inches(0.18),
+            fy + Inches(0.54),
+            fw - Inches(0.36),
+            Inches(0.42),
+            title,
+            font_size=18,
+            bold=True,
+            color=INK_DARK,
+        )
+        add_textbox(
+            slide,
+            fxs[idx] + Inches(0.18),
+            fy + Inches(0.96),
+            fw - Inches(0.36),
+            Inches(0.46),
+            sub,
+            font_size=14,
+            color=INK_MUTED,
+        )
+        if idx < 2:
+            add_arrow(
+                slide,
+                fxs[idx] + fw + Inches(0.06),
+                fy + fh / 2,
+                fxs[idx + 1] - Inches(0.06),
+                fy + fh / 2,
+                width_pt=2.4,
+            )
+
+    # Middle 3 detail cards
+    cw = Inches(3.72)
+    ch = Inches(2.26)
+    cgap = Inches(0.336)
+    cy = Inches(3.78)
+    for idx, (badge, title, sub) in enumerate(cards):
+        cx = MARGIN_X + idx * (cw + cgap)
+        add_rect(slide, cx, cy, cw, ch, fill=SURFACE_WHITE, border=BORDER_LIGHT)
+        add_badge(
+            slide,
+            cx + Inches(0.20),
+            cy + Inches(0.20),
+            Inches(fit_badge_width(badge, min_inches=1.5)),
+            Inches(0.32),
+            badge,
+            fill=ACCENT_TINT,
+            text_color=ACCENT,
+            font_size=14,
+        )
+        add_textbox(
+            slide,
+            cx + Inches(0.20),
+            cy + Inches(0.64),
+            cw - Inches(0.40),
+            Inches(0.56),
+            title,
+            font_size=19,
+            bold=True,
+            color=INK_DARK,
+            valign=MSO_ANCHOR.MIDDLE,
+        )
+        add_textbox(
+            slide,
+            cx + Inches(0.20),
+            cy + Inches(1.24),
+            cw - Inches(0.40),
+            Inches(0.86),
+            sub,
+            font_size=15,
+            color=INK_MUTED,
+        )
+
+    # Bottom 7-stage progress breadcrumb bar
+    bw = Inches(1.56)
+    bh = Inches(0.58)
+    bgap = Inches(0.152)
+    by = Inches(6.38)
+    for i, (s_num, s_name) in enumerate(PIPELINE_STAGE_NAMES):
+        bx = MARGIN_X + i * (bw + bgap)
+        is_curr = i == stage_idx
+        is_done = i < stage_idx
+        fill = ACCENT if is_curr else (ACCENT_TINT if is_done else SURFACE_WHITE)
+        border = ACCENT if (is_curr or is_done) else BORDER_LIGHT
+        tcolor = WHITE if is_curr else (ACCENT_DARK if is_done else INK_MUTED)
+        pill = add_rect(slide, bx, by, bw, bh, fill=fill, border=border, border_pt=1.5 if is_curr else 1.0)
+        add_card_text(
+            pill,
+            f"{s_num} · {s_name}",
+            title_size=14,
+            title_color=tcolor,
+        )
+
+    set_notes(slide, notes)
+
+
+def build_pipeline_stage_slides(prs: Presentation) -> None:
+    """Slides 8-14: One focused slide per pipeline stage (01..07)."""
+    stages_spec = [
+        dict(
+            stage_idx=0,
+            headline="Firecrawl descubre portadas y extrae noticias",
+            input_title="14 medios web",
+            input_sub="50 URLs configuradas en data/url.txt",
+            proc_title="Scraping en 2 fases",
+            proc_sub="Descubrimiento de enlaces + extracción",
+            output_title="Markdown + YAML",
+            output_sub="Artículos guardados en ingest/files/",
+            cards=[
+                ("FASE 1 · LINKS", "Filtro editorial", "Conserva noticias y descarta menús, tags o páginas legales"),
+                ("FASE 2 · TEXTO", "Contenido principal", "Extrae el cuerpo editorial y limpia avisos de cookies"),
+                ("CONTROL", "Sin re-descargas", "Registro seen_urls y estado diario para no repetir URLs"),
+            ],
+            notes="Etapa 01 (Firecrawl v2): lee las 50 URLs de 14 medios, filtra enlaces editoriales y descarga cada noticia limpia en Markdown con metadatos YAML.",
+        ),
+        dict(
+            stage_idx=1,
+            headline="Kafka desacopla descarga y limpieza en streaming",
+            input_title="Eventos brutos",
+            input_sub="Archivos .md recién descargados",
+            proc_title="Broker KRaft (3.9.0)",
+            proc_sub="Topics raw.articles y cleaned.articles",
+            output_title="Flujo continuo",
+            output_sub="Consumidor procesa sin bloquear scraping",
+            cards=[
+                ("ARQUITECTURA", "Modo KRaft", "Gestiona metadatos sin necesitar contenedor ZooKeeper"),
+                ("RESILIENCIA", "Cola desacoplada", "Absorbe picos de descarga sin frenar ni perder eventos"),
+                ("FIABILIDAD", "Commit manual", "Solo confirma el mensaje tras guardar el resultado limpio"),
+            ],
+            notes="Etapa 02 (Kafka KRaft): separa la descarga del procesado mediante topics raw.articles y cleaned.articles con confirmación manual tras escribir.",
+        ),
+        dict(
+            stage_idx=2,
+            headline="Prefect orquesta ejecuciones automáticas y reintentos",
+            input_title="Agenda diaria",
+            input_sub="Cron 10:00 y 17:00 (Europe/Madrid)",
+            proc_title="Flujo de 6 tareas",
+            proc_sub="egia-daily-news-pipeline en Prefect 3",
+            output_title="Lotes trazables",
+            output_sub="Historial, métricas y modo manual",
+            cards=[
+                ("PLANIFICACIÓN", "2 veces al día", "Actualización automática mañana y tarde más ejecución bajo demanda"),
+                ("TOLERANCIA", "Reintentos por tarea", "Si un paso falla puntualmente, reintenta sin tumbar todo"),
+                ("CIERRE", "Reconciliación", "Comprueba que ningún archivo pendiente se quede sin limpiar"),
+            ],
+            notes="Etapa 03 (Prefect 3): orquesta las 6 tareas del flujo diario a las 10:00 y 17:00 con reintentos automáticos y reconciliación idempotente.",
+        ),
+        dict(
+            stage_idx=3,
+            headline="Polars depura el texto y deduplica noticias",
+            input_title="Markdown limpio",
+            input_sub="Artículos en ingest/files/cleaned/",
+            proc_title="LazyFrame Polars",
+            proc_sub="Normalización, tipado y deduplicación",
+            output_title="articles.parquet",
+            output_sub="Tabla compacta comprimida en zstd",
+            cards=[
+                ("LIMPIEZA", "Cero ruido web", "Elimina enlaces rotos, pies repetitivos y cabeceras de portada"),
+                ("DEDUPLICACIÓN", "Reglas estrictas", "Filtra artículos cortos y elimina duplicados por ID y titular"),
+                ("RENDIMIENTO", "Tabla tipada rápida", "Genera resumen por medio y tema en pocos segundos"),
+            ],
+            notes="Etapa 04 (Limpieza + Polars): limpia el Markdown para RAG, tipa columnas, deduplica noticias y exporta articles.parquet comprimido en zstd.",
+        ),
+        dict(
+            stage_idx=4,
+            headline="PostgreSQL persiste el corpus relacional sin duplicados",
+            input_title="articles.parquet",
+            input_sub="Corpus diario normalizado y tipado",
+            proc_title="COPY + Upsert",
+            proc_sub="Carga atómica hacia nodo Kibana (:5432)",
+            output_title="10 tablas al día",
+            output_sub="+9.000 artículos y auditoría de lotes",
+            cards=[
+                ("MODELO", "Catálogos y N:M", "Relaciona noticias con 14 medios, 7 temas, autores y etiquetas"),
+                ("INTEGRIDAD", "Sin duplicados", "Si una noticia reaparece en portada actualiza la existente"),
+                ("BÚSQUEDA", "Índice léxico (GIN)", "Soporta consulta exacta en español y métricas del portal"),
+            ],
+            notes="Etapa 05 (PostgreSQL 16): persiste el corpus en 10 tablas en el nodo Kibana con carga atómica sin duplicados y registro en pipeline_runs.",
+        ),
+        dict(
+            stage_idx=5,
+            headline="Chunking divide artículos en fragmentos con contexto",
+            input_title="Texto completo",
+            input_sub="Cuerpo limpio + titular de cada noticia",
+            proc_title="Corte jerárquico",
+            proc_sub="Cabeceras, párrafos y solape controlado",
+            output_title="+21.000 chunks",
+            output_sub="Unidades manejables listas para vectorizar",
+            cards=[
+                ("TAMAÑO", "Máx. 300 palabras", "Mantiene fragmentos precisos para no diluir el significado"),
+                ("CONTINUIDAD", "45 palabras solape", "Evita cortar frases o ideas clave entre dos fragmentos"),
+                ("CONTEXTO", "Prefijo de titular", "Cada chunk incluye su titular antes de generar el vector"),
+            ],
+            notes="Etapa 06 (Chunking): divide cada noticia en fragmentos de hasta 300 palabras con 45 de solape y prefijo de titular para conservar contexto.",
+        ),
+        dict(
+            stage_idx=6,
+            headline="Embeddings y Elasticsearch habilitan búsqueda semántica",
+            input_title="+21.000 chunks",
+            input_sub="Fragmentos contextualizados en lotes de 32",
+            proc_title="vLLM + Indexado ES",
+            proc_sub="Vectores 1024d e índice HNSW en 3 nodos",
+            output_title="Búsqueda en ms",
+            output_sub="Base lista para los modelos y el portal",
+            cards=[
+                ("VECTORIZACIÓN", "Servicio vLLM", "El modelo de embeddings transforma cada fragmento en 1024 dims"),
+                ("CLÚSTER ES", "3 nodos HNSW", "Indexa con similitud coseno y seguridad TLS dedicada"),
+                ("RELEVO", "Todo conectado", "A partir de aquí entran modelos vLLM, evaluación y demo"),
+            ],
+            notes="Etapa 07 (Embeddings + ES): vectoriza los chunks por lotes en vLLM e indexa en el clúster Elasticsearch de 3 nodos (+21.000 chunks). Cierre y paso a los compañeros.",
+        ),
+    ]
+    for spec in stages_spec:
+        build_pipeline_stage_slide(prs, **spec)
+
+
 def build_presentation() -> Presentation:
-    """Assemble all 8 slides of the egIA deck."""
+    """Assemble the 14 slides of the user's part of the egIA deck."""
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
@@ -958,16 +1189,16 @@ def build_presentation() -> Presentation:
     build_section_divider(
         prs,
         "BLOQUE TÉCNICO",
-        "Arquitectura técnica: del titular al veredicto",
-        "Nodos, Docker, vLLM y API FastAPI",
-        "Pipeline de 7 etapas y almacenamiento",
-        "Pasamos ahora a la arquitectura técnica implementada: nodos, Docker Compose, modelos vLLM, API FastAPI y el pipeline de datos de 7 etapas.",
+        "Arquitectura técnica: infraestructura, datos y pipeline",
+        "Nodos, Docker Compose y PostgreSQL 16",
+        "Pipeline de 7 etapas paso a paso",
+        "Pasamos ahora a la arquitectura técnica: nodos, Docker Compose, PostgreSQL 16 y el recorrido detallado por las 7 etapas del pipeline.",
     )
     build_slide_4_global_arch(prs)
     build_slide_5_docker(prs)
-    build_slide_6_vllm(prs)
-    build_slide_7_api(prs)
+    build_slide_6_postgres(prs)
     build_slide_8_pipeline_overview(prs)
+    build_pipeline_stage_slides(prs)
 
     return prs
 
