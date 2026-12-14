@@ -3,6 +3,15 @@
 Descripción funcional del sistema **egIA** (fact-checking asistido por IA):
 ingesta de noticias, resolución de consultas y generación del informe diario.
 
+> **Documento histórico de requisitos**, no una descripción verificada del
+> comportamiento actual. La implementación actual usa ingesta programada o
+> manual, separada de las consultas: no lanza el scraper desde una pregunta
+> sin resultados. Devuelve un mensaje cuando no encuentra noticias, pero este
+> documento no acredita que exista un aviso automático a desarrolladores ni
+> la sección de redes sociales descrita abajo. El endpoint de noticias diarias
+> consulta PostgreSQL. Para el flujo vigente, consulta el
+> [README](../README.md) y la [guía de la API](api.md).
+
 ## 1. Ingesta de noticias (scraper)
 
 El scraper se ejecuta **2 veces al día** y recoge **todas las noticias de todos
