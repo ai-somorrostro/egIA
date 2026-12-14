@@ -135,10 +135,63 @@ docker compose exec pipeline-scheduler python -m pipeline.flows.ingest_and_clean
 
 El límite afecta a la extracción por medio, no garantiza un número de noticias:
 pueden influir la disponibilidad de fuentes, el filtrado y las noticias ya
-vistas. El flujo escribe datos locales, publica eventos y persiste/indexa los
-resultados. Comprueba su salida y los logs antes de volver a ejecutar. Los
-archivos generados se guardan bajo `ingest/files/` y `ingest/logs/`, montados
-desde el host; no los borres sin revisar su uso.
+vistas. El flujo escribe Markdown local, publica referencias a esos ficheros
+en Kafka y después limpia directamente los ficheros pendientes antes de
+ejecutar Polars. El consumer Kafka funciona en paralelo: su resultado no es un
+requisito para que Prefect continúe. El flujo genera el Parquet y sincroniza
+los resultados con PostgreSQL y Elasticsearch. Comprueba su salida y los logs
+antes de volver a ejecutarlo. Los archivos generados se guardan bajo
+`ingest/files/` y `ingest/logs/`, montados desde el host; no los borres sin
+revisar su uso.
+
+### Kafka y consumer
+
+Compose levanta un broker Kafka KRaft de un solo nodo, sin autenticación ni
+cifrado en la configuración incluida. El código crea los topics que faltan con
+una partición y factor de replicación 1; no cambia los que ya existen. Los
+nombres por defecto son `raw.articles` y
+`cleaned.articles`; se pueden cambiar con `KAFKA_RAW_TOPIC` y
+`KAFKA_CLEANED_TOPIC`. El consumer group por defecto es
+`egia-markdown-cleaner` (`KAFKA_CLEANER_GROUP`).
+
+Los mensajes no transportan el Markdown completo: contienen metadatos y rutas
+al fichero del host (`raw_path` y `relative_path`). El productor y el consumer
+necesitan por tanto ver el mismo volumen de `ingest/files/`. `pipeline-consumer`
+limpia los ficheros y publica un evento en `cleaned.articles`, pero hoy no hay
+otro consumer de ese topic. El flujo Prefect usa además `run_cleaning`
+directamente y no espera confirmación del consumer. No hay transacción Kafka
+que vincule la limpieza, la publicación del evento limpio y el commit del
+offset; no se debe asumir procesamiento exactamente una vez ni alta
+disponibilidad.
+El consumer y la reconciliación de Prefect comparten el directorio limpio y
+pueden intentar procesar el mismo fichero en paralelo; no hay un bloqueo
+interproceso que los serialice.
+
+El consumer confirma el offset después de encolar el evento limpio, sin esperar
+su confirmación de entrega; si se interrumpe antes del `flush`, ese evento puede
+no llegar al broker aunque el offset ya esté confirmado. Las excepciones al
+procesar no se confirman y el mensaje puede volver a leerse.
+
+Los errores de entrega detectados por el callback del productor se incluyen en
+el resumen de Kafka, pero la tarea devuelve ese resumen en vez de lanzar una
+excepción. Por ello, un error comunicado así no activa por sí mismo los
+reintentos de Prefect; el flujo prosigue con la reconciliación directa.
+
+Para comprobar topics y actividad desde el contenedor del broker:
+
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --describe --topic raw.articles
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --describe --topic cleaned.articles
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:29092 --list
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:29092 --describe --group egia-markdown-cleaner
+docker compose logs --tail=100 kafka pipeline-consumer pipeline-scheduler
+```
+
+La dirección anunciada para clientes del host es `localhost:${KAFKA_PORT:-9092}`
+y el puerto se publica en `BIND_HOST` (por defecto `127.0.0.1`). Para clientes
+desde otros equipos no basta con cambiar el bind: hay que configurar también
+un listener anunciado que sea alcanzable desde esos clientes.
 
 Comprobación de Elasticsearch desde el contenedor configurado:
 
