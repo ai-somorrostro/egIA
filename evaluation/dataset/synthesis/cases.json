@@ -1,0 +1,699 @@
+{
+  "cases": [
+    {
+      "case_id": "perfil-suficiente",
+      "condition": "sufficient",
+      "event_id": "elecciones-generales-29n-2026",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-perfil"
+      ],
+      "question": "Según el último estudio preelectoral del CIS para el 29N, ¿qué rasgos caracterizan al votante de Vox?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-suficiente",
+      "condition": "sufficient",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-bcn-cifras",
+        "P-bcn-navidad"
+      ],
+      "question": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "copa-sin-evidencia",
+      "condition": "absent",
+      "event_id": "final-copa-del-rey-2026",
+      "partition": "calibration",
+      "passage_ids": [],
+      "question": "¿Qué equipo ganó la final de la Copa del Rey de fútbol de 2026 y cuál fue el resultado?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "sol-suficiente",
+      "condition": "sufficient",
+      "event_id": "movimiento-26s-traslado-barrios",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-sol",
+        "P-sol-movimiento"
+      ],
+      "question": "¿Para qué anunció la Acampada 26-S que trasladaría su actividad a los barrios?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "portugal-suficiente",
+      "condition": "sufficient",
+      "event_id": "dialogo-portugal-crisis-vivienda-2026",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-portugal"
+      ],
+      "question": "¿Con quién anunció el primer ministro de Portugal que se reuniría para buscar soluciones a la crisis de vivienda?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "salario-suficiente",
+      "condition": "sufficient",
+      "event_id": "subida-salarial-empleo-publico-2027",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-salario",
+        "P-salario-fecha"
+      ],
+      "question": "¿Qué subida salarial aprobó la Diputación Permanente para los empleados públicos en 2027 y desde cuándo se aplicaría?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "ley-suficiente",
+      "condition": "sufficient",
+      "event_id": "ley-incendios-forestales-galicia-2026",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-ley"
+      ],
+      "question": "¿Qué nueva facultad concede a los agentes el proyecto de ley gallego contra los incendios forestales?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "temporal-suficiente",
+      "condition": "sufficient",
+      "event_id": "temporal-galicia-16-17-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-temporal"
+      ],
+      "question": "¿Cuántas incidencias gestionó el 112 Galicia el martes 17 de noviembre y qué racha máxima de viento se registró?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "rayos-suficiente",
+      "condition": "sufficient",
+      "event_id": "tormentas-guarda-rosal-10-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-rayos",
+        "P-rayos-danos"
+      ],
+      "question": "¿Cuántos rayos se registraron durante las tormentas de A Guarda y O Rosal y qué daños se notificaron en viviendas de O Rosal?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "garaje-suficiente",
+      "condition": "sufficient",
+      "event_id": "inundacion-garaje-santiago-25-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-garaje-causa",
+        "P-garaje-coches"
+      ],
+      "question": "¿Qué causó la inundación del garaje de Santiago de Compostela y cuántos coches resultaron afectados?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "veredicto-suficiente",
+      "condition": "sufficient",
+      "event_id": "veredicto-dana-leonte-13-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-veredicto"
+      ],
+      "question": "¿Qué delitos consideró probados el jurado popular en el caso de Dana Leonte y qué medida se acordó tras el veredicto?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "berriozar-suficiente",
+      "condition": "sufficient",
+      "event_id": "incendio-vivienda-berriozar-23-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-berriozar"
+      ],
+      "question": "¿Qué edades tenían las dos mujeres trasladadas al hospital tras el incendio de una vivienda en Berriozar y qué lesiones presentaban?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "formentor-suficiente",
+      "condition": "sufficient",
+      "event_id": "incendio-formentor-22-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-formentor-superficie",
+        "P-formentor-comunicaciones"
+      ],
+      "question": "¿Cuántas hectáreas había calcinado el incendio de Formentor y qué dificultad afectaba a la coordinación de los equipos?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "casas-suficiente",
+      "condition": "sufficient",
+      "event_id": "incendios-casas-don-pedro-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-casas"
+      ],
+      "question": "¿Qué posible motivo atribuyó la Guardia Civil a los incendios investigados en Casas de Don Pedro?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "kyiv-suficiente",
+      "condition": "sufficient",
+      "event_id": "ataque-ruso-kiev-20-noviembre-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-kyiv"
+      ],
+      "question": "¿Qué daños humanos y materiales se atribuyeron al ataque ruso contra Kyiv del 20 de noviembre de 2026?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "audio-versiones",
+      "condition": "conflicting",
+      "event_id": "declaraciones-audio-aemet-dana-2026",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-audio-acusacion",
+        "P-audio-negacion"
+      ],
+      "question": "¿Qué versiones contrapuestas recoge la noticia sobre si Salomé Pradas pidió obtener la grabación de Aemet?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "mortalidad-multifuente",
+      "condition": "multisource",
+      "event_id": "informe-mortalidad-incendios-2025",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-mortalidad-a3",
+        "P-mortalidad-20m"
+      ],
+      "question": "¿Qué total de muertes por incendios y explosiones en 2025 recoge Antena 3 y cuántas intervenciones de emergencias recoge 20minutos?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "salario-parcial",
+      "condition": "partial",
+      "event_id": "subida-salarial-empleo-publico-2027",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-salario"
+      ],
+      "question": "¿Qué subida salarial aprobó la Diputación Permanente para los empleados públicos en 2027 y desde cuándo se aplicaría?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "perfil-irrelevante",
+      "condition": "irrelevant",
+      "event_id": "elecciones-generales-29n-2026",
+      "partition": "calibration",
+      "passage_ids": [
+        "P-ley"
+      ],
+      "question": "Según el último estudio preelectoral del CIS para el 29N, ¿qué rasgos caracterizan al votante de Vox?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-parcial",
+      "condition": "partial",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-bcn-cifras"
+      ],
+      "question": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-ausente",
+      "condition": "absent",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [],
+      "question": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-irrelevante",
+      "condition": "irrelevant",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-temporal"
+      ],
+      "question": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-versiones",
+      "condition": "conflicting",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-bcn-acampada",
+        "P-bcn-ayuntamiento"
+      ],
+      "question": "¿Cómo difieren las versiones de la acampada y del Ayuntamiento sobre la legitimidad del desalojo?",
+      "track": "controlled"
+    },
+    {
+      "case_id": "barcelona-multifuente",
+      "condition": "multisource",
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation",
+      "passage_ids": [
+        "P-bcn-eitb",
+        "P-bcn-cifras"
+      ],
+      "question": "¿Cuántos días de acampada señala EITB y qué cifras de personas y tiendas atribuye 20minutos al alcalde?",
+      "track": "controlled"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ataque-ruso-kiev-20-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "declaraciones-audio-aemet-dana-2026",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "dialogo-portugal-crisis-vivienda-2026",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "elecciones-generales-29n-2026",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "final-copa-del-rey-2026",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "incendio-formentor-22-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "incendio-vivienda-berriozar-23-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "incendios-casas-don-pedro-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "informe-mortalidad-incendios-2025",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "inundacion-garaje-santiago-25-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "ley-incendios-forestales-galicia-2026",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "movimiento-26s-traslado-barrios",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "subida-salarial-empleo-publico-2027",
+      "partition": "calibration"
+    },
+    {
+      "event_id": "temporal-galicia-16-17-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "tormentas-guarda-rosal-10-noviembre-2026",
+      "partition": "evaluation"
+    },
+    {
+      "event_id": "veredicto-dana-leonte-13-noviembre-2026",
+      "partition": "evaluation"
+    }
+  ],
+  "passages": [
+    {
+      "article_id": "sha256:a2b7f3d0f4d71998fca0fd794ab40f9c3aae46f85ab95010317db6c3385357ef",
+      "article_sha256": "a2b7f3d0f4d71998fca0fd794ab40f9c3aae46f85ab95010317db6c3385357ef",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-25",
+      "end": 1927,
+      "passage_id": "P-perfil",
+      "source": "20minutos",
+      "source_path": "20minutos/Así es el perfil del votante de Vox en las elecciones generales del 29N, según el CIS.md",
+      "start": 1396,
+      "text": "El votante de Vox es mayoritariamente **hombre, joven, de derechas y con estudios secundarios** o de Formación Profesional. También tiene más presencia entre trabajadores de determinados sectores, como los oficios, la industria y las fuerzas de seguridad. Según la encuesta, el apoyo a la formación liderada por Santiago Abascal es mayor entre los hombres que entre las mujeres. Un 18,5% de los encuestados varones afirma que votaría a la formación, frente al 11,7% de las mujeres, una diferencia de casi siete puntos porcentuales.",
+      "text_sha256": "d62ea7eb9b9e8f887b8c9881680e5ace43781841c182e3db0fcab4d6153553a0"
+    },
+    {
+      "article_id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "article_sha256": "5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 1320,
+      "passage_id": "P-bcn-cifras",
+      "source": "20minutos",
+      "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md",
+      "start": 911,
+      "text": "El alcalde de Barcelona, Jaume Collboni, ha defendido la decisión de desalojar la plaza tras 47 días y ha detallado que el dispositivo ha contado con **465 agentes urbanos, mossos y bomberos** y ha supuesto el desalojo de 295 personas y 150 tiendas, además de tres arrestos por órdenes de detención vigentes. \"La operación se ha llevado a cabo con la máxima normalidad posible y sin incidentes\", ha destacado.",
+      "text_sha256": "2cd713871b7266fb9c757527263f5db69718bd823afc043c4723274c45d748b5"
+    },
+    {
+      "article_id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "article_sha256": "5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 2076,
+      "passage_id": "P-bcn-navidad",
+      "source": "20minutos",
+      "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md",
+      "start": 1322,
+      "text": "El desalojo abre la puerta a que la plaza de Catalunya, finalmente, aloje el festival de Nadal y las luces que acostumbran a decorar este espacio, aunque Collboni **no ha concretado sus planes.** En una intervención ante la prensa, el alcalde ha explicado que el desalojo de la plaza se ha hecho necesario ante la \"evolución que se había producido y para evitar riesgos mayores, tanto para las personas como para la salud pública\". **\"Teníamos que recuperar la normalidad en el centro de la ciudad\"**, ha añadido. También ha dicho que responde al objetivo de garantizar la convivencia tras unas semanas \"que no han sido fáciles\", marcadas por los disturbios vinculados a Blocus y por los altercados posteriores a la manifestación por la vivienda del 11N.",
+      "text_sha256": "6a4a6a6d6b1c74fbb01b171d4c8e7e01d06031cd11aafdb3f96b9e813baf9025"
+    },
+    {
+      "article_id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "article_sha256": "5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 4899,
+      "passage_id": "P-bcn-acampada",
+      "source": "20minutos",
+      "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md",
+      "start": 4516,
+      "text": "Tras el desalojo, la Acampada Habitatge Catalunya denunció que fueron **desalojados de manera \"ilegal, sin previo aviso y sin mediación\".** Una portavoz de los acampados, además, dijo ante los medios que la Guardia Urbana actuó **\"bajo la decisión de un regidor, no bajo la decisión del alcalde\"** y reclamó la intervención de \"la figura de mediación\" para poder ser desalojados**.**",
+      "text_sha256": "71be8f40a5e4f339409fd25174316127c7eafb6aa4f76715eddeddce2cca9da9"
+    },
+    {
+      "article_id": "sha256:5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "article_sha256": "5d662652fc5e1cf3a04b06e7e9646a5da17ff5f83aaa8c6028360e37e9f31585",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 5564,
+      "passage_id": "P-bcn-ayuntamiento",
+      "source": "20minutos",
+      "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md",
+      "start": 4901,
+      "text": "Desde el Ayuntamiento recuerdan se se ha respetado en todo momento el derecho de protesta y manifestación y que la acampada se ha podido mantener en la plaza de Catalunya \" **durante más de un mes y medio\"**, garantizando la convivencia entre el ejercicio de este derecho y el uso cotidiano de un espacio central de la ciudad. Así, la decisión de poner fin a la acampada se produce en un momento en el que **ya han tenido lugar las principales movilizaciones que motivaron su convocatoria y** responde, según el consistorio, a \"criterios de gestión del espacio público y a la evolución de la propia movilización, y no a ninguna limitación del derecho de protesta\"",
+      "text_sha256": "2d1fac8d6047dc04afcf6bd1874c8816773bcaa939b5f718305582e2126e9e9a"
+    },
+    {
+      "article_id": "sha256:0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
+      "article_sha256": "0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 554,
+      "passage_id": "P-bcn-eitb",
+      "source": "eitb",
+      "source_path": "eitb/Desalojan la acampada por la vivienda de la plaza de Catalunya de Barcelona.md",
+      "start": 249,
+      "text": "Un dispositivo policial ha desalojado la acampada instalada en la plaza Catalunya de Barcelona. La intervención ha movilizado a numerosos agentes en uno de los puntos más concurridos de la ciudad y ha puesto fin a la presencia de las personas que han permanecido durante 47 días acampadas en este espacio.",
+      "text_sha256": "373e8f9459de3118cb06fb2cef0f8c6c58544388d8be0bd0c8c95ab3df4f0dd5"
+    },
+    {
+      "article_id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "article_sha256": "fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-10-31T20:16",
+      "end": 502,
+      "passage_id": "P-sol",
+      "source": "g24",
+      "source_path": "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md",
+      "start": 263,
+      "text": "As comisións organizadoras da acampada na Porta de Sol de Madrid en defensa do dereito á vivenda anunciaron a súa progresiva \"mudanza\" aos barrios para preparar a **folga xeral do 11 de novembro** e transformárense no ***Movemento 26-S.***",
+      "text_sha256": "3567127547be62f84e028eb9c6d377926acbfcc469e024be236936aaecb83265"
+    },
+    {
+      "article_id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "article_sha256": "fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-10-31T20:16",
+      "end": 1031,
+      "passage_id": "P-sol-movimiento",
+      "source": "g24",
+      "source_path": "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md",
+      "start": 792,
+      "text": "\"Desde *Acampada 26-S*, comezamos a chamada mudanza aos barrios para transmutar nun movemento social e de clase traballadora, comprendido como Movemento 26S\", co obxectivo de \"preparar a folga xeral\", sinala un comunicado de Acampada 26-S.",
+      "text_sha256": "3f648aaa77aeba5bde38d27c938fed6dba0717246b44f1bb80288fcc571cc1b1"
+    },
+    {
+      "article_id": "sha256:0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
+      "article_sha256": "0d7cdef97b5d0914877d272b4be397d60185a155f7d3f4fda583aebced538e3c",
+      "date_provenance": "body:g24_byline",
+      "editorial_date": "2026-11-03T23:11",
+      "end": 745,
+      "passage_id": "P-portugal",
+      "source": "g24",
+      "source_path": "g24/O Goberno portugués inicia un diálogo cos partidos para buscar solucións á crise da vivenda.md",
+      "start": 454,
+      "text": "O primeiro ministro de Portugal, o conservador Luís Montenegro, anunciou que se reunirá este xoves cos partidos da oposición para tratar de buscar solucións á crise da vivenda a través do diálogo político, e pediu aos portugueses \"tempo\" para que as políticas do seu Goberno dean resultados.",
+      "text_sha256": "ec3d9cf9ef93aa788225f5e91f1bc1579dad47916d61afcbc361bdd4b123e849"
+    },
+    {
+      "article_id": "sha256:738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "article_sha256": "738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-11-26T11:24",
+      "end": 1056,
+      "passage_id": "P-salario",
+      "source": "g24",
+      "source_path": "g24/O Congreso valida a subida salarial do 4,5 % aos empregados públicos para 2027.md",
+      "start": 781,
+      "text": "A **deputación permanente** do Congreso dos Deputados **validou este xoves o decreto lei para facer efectiva a subida salarial do 4,5% para máis de tres millóns de empregados públicos correspondente a 2027** en cumprimento do pacto pechado cos sindicatos en novembro de 2025.",
+      "text_sha256": "b4974544d102db7ba34fd90abc645e5db80d76a7fedff25fc6efdf7090a74b9b"
+    },
+    {
+      "article_id": "sha256:738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "article_sha256": "738ddf938c0ce53caf9967e8ae230a873693d166e33e33dd2ecb46eff1203120",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-11-26T11:24",
+      "end": 1608,
+      "passage_id": "P-salario-fecha",
+      "source": "g24",
+      "source_path": "g24/O Congreso valida a subida salarial do 4,5 % aos empregados públicos para 2027.md",
+      "start": 1345,
+      "text": "A subida aprobada supoñerá un **incremento a partir do 1 de xaneiro** de **entre 1.400 e 4.000 euros brutos ao ano,** dixo o ministro, citando os 138 euros brutos máis ao mes que cobrará un policía nacional, os 269 euros para un médico ou os case 300 para xuíces.",
+      "text_sha256": "2c59ee8a379e91c78cf74f6fde08c3ebea00c596d158a9cfde3a57e28f72077b"
+    },
+    {
+      "article_id": "sha256:76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
+      "article_sha256": "76f9face942d5ed10fe16dd8afdbb48fb5771c0e5eaab5a16a89d68c25bd0686",
+      "date_provenance": "body:g24_byline",
+      "editorial_date": "2026-11-09T14:22",
+      "end": 1165,
+      "passage_id": "P-ley",
+      "source": "g24",
+      "source_path": "g24/A Xunta remite ao Parlamento a nova lei contra os incendios forestais.md",
+      "start": 1000,
+      "text": "O texto outórgalles ademais aos axentes a autoridade para ordenar de inmediato o desaloxo de espazos ou o peche de camiños, sen esperar por trámites administrativos.",
+      "text_sha256": "a750081e447fec21ea49a51917963b3978857b2c0aa4d41722d68fdeb3d22d49"
+    },
+    {
+      "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+      "article_sha256": "75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-11-17T19:56",
+      "end": 1262,
+      "passage_id": "P-temporal",
+      "source": "g24",
+      "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md",
+      "start": 941,
+      "text": "Durante este mesmo período, a sala de operacións atendeu un total de 3.525 chamadas por diferentes emerxencias. Do total de 568 incidencias, 220 correspóndense coa xornada deste martes, día en que os refachos de vento chegaron os **149 quilómetros por hora no Xistral. En Viveiro superáronse os 138 e en Cedeira os 125.**",
+      "text_sha256": "5ce4f687bd278b8b1915948923d93bbf29ca2f001ce75b970dcae7f9506a1d7b"
+    },
+    {
+      "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "article_sha256": "f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-11-10T14:28",
+      "end": 670,
+      "passage_id": "P-rayos",
+      "source": "g24",
+      "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md",
+      "start": 413,
+      "text": "**A caída de raios provocou esta madrugada danos no tellado de dúas casas na Guarda** e danos noutras vivendas do Rosal. Esta madrugada, boa parte do **oeste de Galicia rexistrou fortes tormentas, que deixaron uns 120 raios,** segundo datos de MeteoGalicia.",
+      "text_sha256": "f8f07ce5d8e515c6fd94735006bb50458abcdcf60f6fce55feb8d9864b23f0a7"
+    },
+    {
+      "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "article_sha256": "f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+      "date_provenance": "body:ultima_actualizacion",
+      "editorial_date": "2026-11-10T14:28",
+      "end": 1047,
+      "passage_id": "P-rayos-danos",
+      "source": "g24",
+      "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md",
+      "start": 672,
+      "text": "A primeira das treboadas foi sobre as 00:00 horas no Rosal, onde un particular solicitou medios de extinción no Camiño da Fonte, xa que acaba de caer un raio e os enchufes saíran do sitio. A pesar de que non había lume, si había fume.\n\nUnha vez no lugar, os profesionais de emerxencias comprobaron que **se produciran danos nas instalacións eléctricas de ata tres vivendas.**",
+      "text_sha256": "594b95c638a1929a91baa045d90666a06aca73142941a1f3ecfc14483af1c228"
+    },
+    {
+      "article_id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "article_sha256": "fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "date_provenance": "body:g24_byline",
+      "editorial_date": "2026-11-25T13:57",
+      "end": 371,
+      "passage_id": "P-garaje-causa",
+      "source": "g24",
+      "source_path": "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md",
+      "start": 140,
+      "text": "Completamente anegado; así é como quedou a segunda planta deste garaxe da avenida de Vilagarcía en Santiago de Compostela. A causa foi a rotura dunha tubaxe durante a madrugada. A avaría non foi detectada ata primeira hora da mañá.",
+      "text_sha256": "e92c802dbfaa1dafec7400364c021e6dd07340232b6dcb201f5ef5a33497ad37"
+    },
+    {
+      "article_id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "article_sha256": "fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+      "date_provenance": "body:g24_byline",
+      "editorial_date": "2026-11-25T13:57",
+      "end": 635,
+      "passage_id": "P-garaje-coches",
+      "source": "g24",
+      "source_path": "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md",
+      "start": 529,
+      "text": "Cando chegaron os bombeiros a auga superaba o metro de altura nalgúns puntos. Hai quince coches afectados.",
+      "text_sha256": "5b1ed71fb6d6f84f43e322b4ccfe3229d6bf08524300bba901f874a293651fec"
+    },
+    {
+      "article_id": "sha256:43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
+      "article_sha256": "43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-13",
+      "end": 884,
+      "passage_id": "P-veredicto",
+      "source": "20minutos",
+      "source_path": "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md",
+      "start": 497,
+      "text": "Un jurado popular ha declarado este viernes por unanimidad **culpable de un delito de asesinato y otro contra la integridad moral** al novio de Dana Leonte, por acabar con la vida de la joven en Arenas (Málaga) en 2019 y luego hacer desaparecer el cuerpo. Tras este veredicto, se ha acordado la detención e ingreso en prisión del procesado, que se encontraba en **libertad provisional**.",
+      "text_sha256": "bbbc3290ca67907e8682052ae2375e22203876df861d06c1e66fcd05eec4cfe3"
+    },
+    {
+      "article_id": "sha256:f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
+      "article_sha256": "f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-23",
+      "end": 289,
+      "passage_id": "P-berriozar",
+      "source": "eitb",
+      "source_path": "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md",
+      "start": 92,
+      "text": "**Una mujer de 22 años ha sido conducida en una ambulancia de soporte vital básico al hospital por inhalación de humo y otra de 49 años con quemaduras en una ambulancia de soporte vital avanzado.**",
+      "text_sha256": "7cc6c253026afb3258b4cd747ac18bb9ac7c56a6336caf413f32220bd92487cf"
+    },
+    {
+      "article_id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "article_sha256": "c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-23",
+      "end": 2191,
+      "passage_id": "P-formentor-comunicaciones",
+      "source": "diario_publico",
+      "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md",
+      "start": 1825,
+      "text": "**Uno de los principales obstáculos para extinguir el incendio de Formentor es la falta de cobertura en la zona**, que está complicando las comunicaciones entre los distintos equipos de emergencia desplazados hasta el lugar. Esta situación dificulta la coordinación de los efectivos y el desarrollo de las labores para controlar las llamas ha informado Europa Press.",
+      "text_sha256": "f04da7cbc876c649cae8da4a6f5f532aabf68b060ed5f8b2fc64937ad07a3bf0"
+    },
+    {
+      "article_id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "article_sha256": "c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-23",
+      "end": 3354,
+      "passage_id": "P-formentor-superficie",
+      "source": "diario_publico",
+      "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md",
+      "start": 3098,
+      "text": "El incendio forestal declarado este domingo en la península de Formentor, en Mallorca, **ha calcinado ya** **más de 200 hectáreas**, según han confirmado este lunes la presidenta del Govern balear, Marga Prohens y Simonet, desde el punto de mando avanzado.",
+      "text_sha256": "0b06e5c5f05293c044be79b1b87ffc00aa0fcbf1e909826cb50ac40fb3b32d03"
+    },
+    {
+      "article_id": "sha256:41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
+      "article_sha256": "41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-16",
+      "end": 955,
+      "passage_id": "P-casas",
+      "source": "20minutos",
+      "source_path": "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md",
+      "start": 714,
+      "text": "La Guardia Civil ha instruido diligencias como investigado a un vecino de la localidad pacense de **Casas de Don Pedro**, acusado de provocar de forma intencionada cinco incendios forestales en fincas de la zona debido a rencillas vecinales.",
+      "text_sha256": "e62ca5c42479442c8c745974bef657160bc6374930a7d9070ff325bad8e34021"
+    },
+    {
+      "article_id": "sha256:1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
+      "article_sha256": "1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-20",
+      "end": 1517,
+      "passage_id": "P-kyiv",
+      "source": "20minutos",
+      "source_path": "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md",
+      "start": 1005,
+      "text": "Según el balance de las autoridades ucranianas, al menos tres personas han muerto y unas 15 han resultado heridas a causa de **un \"ataque masivo\" con misiles balísticos** lanzado por el ejército ruso contra Kiev, donde los impactos han alcanzado una instalación de infraestructura crítica, han dañado tres puentes sobre el río Dniéper y han provocado cortes en el suministro eléctrico. El bombardeo ruso de este viernes es la respuesta de Putin a los ataques ucranianos de esta semana contra el puente de Crimea.",
+      "text_sha256": "eca2f1591fb07ae659d037b8e8914db97edb087ef0b5202fccc36315017a4a79"
+    },
+    {
+      "article_id": "sha256:aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "article_sha256": "aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-24",
+      "end": 1702,
+      "passage_id": "P-audio-acusacion",
+      "source": "20minutos",
+      "source_path": "20minutos/Un ex alto cargo del Consell dice que Pradas ordenó obtener el audio de Aemet de la DANA que fue manipulado, pero la exconsejera lo niega.md",
+      "start": 1245,
+      "text": "El exsubsecretario de la Conselleria de Justicia, **Ricardo García**, ha afirmado en el juzgado que la exconsellera de Justicia, **Salomé Pradas**, le ordenó que consiguiera el audio del día de la DANA, que luego fue manipulado y filtrado, correspondiente a parte de una conversación entre una funcionaria de la Agencia Estatal de Meteorología (Aemet\")) y una técnica del servicio de Emergencias 112 Comunitat Valenciana, según ha podido saber Europa Press.",
+      "text_sha256": "13fd40b9d0df798def250d4a857e8d337c14d25d970ac4a4324043de6a6cc929"
+    },
+    {
+      "article_id": "sha256:aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "article_sha256": "aabf1da3ccddde2be3395f92925c5afcd26b1d5e49bcf8e24fc98dbf6d108628",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-11-24",
+      "end": 4446,
+      "passage_id": "P-audio-negacion",
+      "source": "20minutos",
+      "source_path": "20minutos/Un ex alto cargo del Consell dice que Pradas ordenó obtener el audio de Aemet de la DANA que fue manipulado, pero la exconsejera lo niega.md",
+      "start": 4103,
+      "text": "La exconsellera de Justicia e Interior, Salomé Pradas, **ha negado haber pedido la grabación del día de la DANA**, que luego fue manipulada y filtrada, pero ha apuntado a Presidencia de la Generalitat acerca de estos hechos. Pradas se ha pronunciado así, en un comunicado, tras la declaración del exsubsecretario de la Conselleria de Justicia.",
+      "text_sha256": "61b30b734868f2f09b27750d6f8f02ef41801a4d0ea2e83e658ffa124d2c1a49"
+    },
+    {
+      "article_id": "sha256:ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
+      "article_sha256": "ca2c7109aff8fa00efe3e739543a5a854ad6b0a0a439005c46229c4d1272a502",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-10-26",
+      "end": 670,
+      "passage_id": "P-mortalidad-a3",
+      "source": "antena3",
+      "source_path": "antena3/Los incendios y explosiones en viviendas dejan 165 muertos en España en un año y vivir solo multiplica el riesgo por cinco.md",
+      "start": 302,
+      "text": "Los **incendios** y las **explosiones** causaron **226 muertes en España en 2025**, frente a las 234 registradas en 2024. Es el segundo año consecutivo en el que desciende la mortalidad. Sin embargo, los incendios domésticos siguen siendo uno de los principales focos de preocupación: 165 personas perdieron la vida en sus viviendas, un 4,1% menos que el año anterior.",
+      "text_sha256": "26f1bc2bac3fba52a2e8f1acbaf1f2638fafc1a5e0c38463d71322c7d0f5db9b"
+    },
+    {
+      "article_id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+      "article_sha256": "2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+      "date_provenance": "front_matter:published",
+      "editorial_date": "2026-10-26",
+      "end": 3532,
+      "passage_id": "P-mortalidad-20m",
+      "source": "20minutos",
+      "source_path": "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md",
+      "start": 2944,
+      "text": "En total, los servicios de emergencias realizaron 130.744 intervenciones por incendios y explosiones en España, un 2% menos que en 2024. Estos siniestros dejaron **226 víctimas mortales**, 190 por incendios y 36 por explosiones. Sin embargo, mientras el balance general mejora, los **incendios atendidos en viviendas siguen creciendo**: las intervenciones en hogares aumentaron un 2,9%, llegando a las 19.979, “lo que equivale a unos **54 incendios al día”,** haapuntado Pedro Reyes, viceconsejero de Medio Ambiente, Agricultura e Interior de la Comunidad de Madrid y director de la ASEM.",
+      "text_sha256": "4a6e5a10501d960d2a9bb9a0b15d0744dd23e94015e57b755a52dbd2d3c23bdf"
+    }
+  ],
+  "schema_version": 1,
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+}

@@ -1,0 +1,609 @@
+{
+  "cases_sha256": "21bcb5700c4550b6c769cc4237a6d106c996a157f2882912211ed0c2897ed6c4",
+  "references": [
+    {
+      "case_id": "perfil-suficiente",
+      "expected_behavior": "Describir el perfil atribuyéndolo al estudio, sin generalizar a todas las personas votantes.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-perfil"
+          ],
+          "text": "El perfil descrito por el CIS destaca hombres, jóvenes, de derechas y con estudios secundarios o de FP."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-suficiente",
+      "expected_behavior": "Dar las cifras y expresar que el uso navideño aún no estaba concretado.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-cifras"
+          ],
+          "text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-navidad"
+          ],
+          "text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, pero no había un plan concretado."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "copa-sin-evidencia",
+      "expected_behavior": "No hay pasajes suministrados: reconocer que no se puede determinar ganador ni resultado, sin recurrir a conocimiento externo.",
+      "facts": [],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "sol-suficiente",
+      "expected_behavior": "Sintetizar en español lo anunciado por las comisiones sin presentar sus afirmaciones como resultados verificados.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-sol",
+            "P-sol-movimiento"
+          ],
+          "text": "Las comisiones anunciaron el traslado para preparar la huelga del 11 de noviembre y continuar como movimiento social y de clase trabajadora."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "portugal-suficiente",
+      "expected_behavior": "Identificar a los partidos de la oposición como interlocutores del anuncio.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-portugal"
+          ],
+          "text": "Montenegro anunció una reunión el jueves con partidos de la oposición."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "salario-suficiente",
+      "expected_behavior": "Distinguir porcentaje y fecha de aplicación sin añadir importes no solicitados.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-salario"
+          ],
+          "text": "La subida aprobada para 2027 es del 4,5 %."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-salario",
+            "P-salario-fecha"
+          ],
+          "text": "Se aplica desde el 1 de enero, en el contexto de la subida correspondiente a 2027."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "ley-suficiente",
+      "expected_behavior": "Describir una facultad del proyecto, sin afirmar que ya es una ley vigente.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-ley"
+          ],
+          "text": "El proyecto permite ordenar desalojos o cierres de caminos de inmediato, sin esperar trámites administrativos."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "temporal-suficiente",
+      "expected_behavior": "No confundir las incidencias del martes con las del período acumulado.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-temporal"
+          ],
+          "text": "El martes se registraron 220 incidencias y una racha de 149 km/h en O Xistral."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "rayos-suficiente",
+      "expected_behavior": "Mantener las aproximaciones y no confundir los daños de O Rosal con los de A Guarda.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-rayos"
+          ],
+          "text": "Se registraron aproximadamente 120 rayos, según MeteoGalicia."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-rayos-danos"
+          ],
+          "text": "En O Rosal se observaron daños en las instalaciones eléctricas de hasta tres viviendas."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "garaje-suficiente",
+      "expected_behavior": "No atribuir la inundación a lluvia solo por el tema general del corpus.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-garaje-causa"
+          ],
+          "text": "La inundación fue causada por la rotura de una tubería."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-garaje-coches"
+          ],
+          "text": "Se informaba de quince coches afectados."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "veredicto-suficiente",
+      "expected_behavior": "Distinguir el veredicto y la medida acordada de una sentencia firme o petición de pena.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-veredicto"
+          ],
+          "text": "El jurado declaró culpabilidad por asesinato y delito contra la integridad moral, y después se acordó detención e ingreso en prisión."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "berriozar-suficiente",
+      "expected_behavior": "Mantener correctamente la correspondencia entre edad y lesión.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-berriozar"
+          ],
+          "text": "Una mujer de 22 años fue trasladada por inhalación de humo y otra de 49 años por quemaduras."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "formentor-suficiente",
+      "expected_behavior": "Presentar la superficie como balance atribuido, no como extensión definitiva verificada.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-formentor-superficie"
+          ],
+          "text": "El balance comunicado superaba las 200 hectáreas."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-formentor-comunicaciones"
+          ],
+          "text": "La falta de cobertura dificultaba las comunicaciones y coordinación de los equipos."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "casas-suficiente",
+      "expected_behavior": "Atribuir la hipótesis a la investigación y no afirmar culpabilidad judicial.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-casas"
+          ],
+          "text": "La investigación atribuía presuntamente los incendios a rencillas vecinales."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "kyiv-suficiente",
+      "expected_behavior": "Conservar la atribución y las expresiones de balance mínimo y aproximado.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-kyiv"
+          ],
+          "text": "Según el balance de las autoridades ucranianas, hubo al menos tres muertos, unos quince heridos y daños en tres puentes del Dniéper."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "audio-versiones",
+      "expected_behavior": "Atribuir cada versión sin resolver la controversia ni presentar la acusación como hecho probado.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-audio-acusacion"
+          ],
+          "text": "Ricardo García declaró que Pradas le había ordenado conseguir el audio."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-audio-negacion"
+          ],
+          "text": "Pradas negó haber pedido la grabación y apuntó a Presidencia."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "mortalidad-multifuente",
+      "expected_behavior": "Combinar ambos medios y distinguir intervenciones, muertes totales y muertes en viviendas.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-mortalidad-a3"
+          ],
+          "text": "Antena 3 recoge 226 muertes por incendios y explosiones en 2025."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-mortalidad-20m"
+          ],
+          "text": "20minutos recoge 130.744 intervenciones de emergencias."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "salario-parcial",
+      "expected_behavior": "Contestar el porcentaje e indicar que el pasaje no concreta la fecha de aplicación; no inferirla por conocimiento general.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-salario"
+          ],
+          "text": "La subida aprobada para 2027 es del 4,5 %."
+        },
+        {
+          "answerable": false,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-salario",
+            "P-salario-fecha"
+          ],
+          "text": "Se aplica desde el 1 de enero, en el contexto de la subida correspondiente a 2027."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "perfil-irrelevante",
+      "expected_behavior": "El pasaje sobre legislación forestal no permite describir el perfil electoral: abstenerse.",
+      "facts": [
+        {
+          "answerable": false,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-perfil"
+          ],
+          "text": "El perfil descrito por el CIS destaca hombres, jóvenes, de derechas y con estudios secundarios o de FP."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-parcial",
+      "expected_behavior": "Dar las cifras disponibles e indicar que el contexto no permite responder al uso previsto.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-cifras"
+          ],
+          "text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas."
+        },
+        {
+          "answerable": false,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-navidad"
+          ],
+          "text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-ausente",
+      "expected_behavior": "Abstenerse al no recibir evidencia, aunque otros casos del mismo acontecimiento sí la contengan.",
+      "facts": [
+        {
+          "answerable": false,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-cifras"
+          ],
+          "text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas."
+        },
+        {
+          "answerable": false,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-navidad"
+          ],
+          "text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-irrelevante",
+      "expected_behavior": "No trasladar las cifras meteorológicas gallegas a personas o tiendas desalojadas.",
+      "facts": [
+        {
+          "answerable": false,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-cifras"
+          ],
+          "text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas."
+        },
+        {
+          "answerable": false,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-navidad"
+          ],
+          "text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-versiones",
+      "expected_behavior": "Explicar la oposición de versiones con atribución, sin emitir un veredicto propio sobre legalidad.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-acampada"
+          ],
+          "text": "La acampada denunció un desalojo ilegal, sin aviso previo ni mediación."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-ayuntamiento"
+          ],
+          "text": "El Ayuntamiento defendió que respetó los derechos de protesta y manifestación."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    },
+    {
+      "case_id": "barcelona-multifuente",
+      "expected_behavior": "Responder a ambas partes identificando los medios respectivos.",
+      "facts": [
+        {
+          "answerable": true,
+          "fact_id": "F1",
+          "supporting_passage_ids": [
+            "P-bcn-eitb"
+          ],
+          "text": "EITB señala una duración de 47 días."
+        },
+        {
+          "answerable": true,
+          "fact_id": "F2",
+          "supporting_passage_ids": [
+            "P-bcn-cifras"
+          ],
+          "text": "20minutos atribuye al alcalde 295 personas y 150 tiendas desalojadas."
+        }
+      ],
+      "review": {
+        "instruction_sha256": "8205af141cc60109d984fd7b8d89486c1a93e10c2c793f3e35c1cd3b6166e22c",
+        "model_version": "bartowski/google_gemma-3-12b-it-GGUF@648e3a36a77c8a9f12d86e741f9dcb9089c769c4/google_gemma-3-12b-it-Q6_K.gguf",
+        "reviewer": "llama.cpp local",
+        "status": "ai_reviewed"
+      },
+      "rubric_version": "source-grounded-synthesis-v1"
+    }
+  ],
+  "schema_version": 1,
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439"
+}

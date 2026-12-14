@@ -1,0 +1,205 @@
+{
+  "preparation": {
+    "author": "Copilot SDK in VS Code",
+    "review_status": "unreviewed",
+    "limitation": "El modelo subyacente no está expuesto en los metadatos de esta sesión; la preparación no se presenta como revisión automática trazable ni humana.",
+    "instruction": "Consultar los artículos locales antes de redactar referencias preliminares. Vincular cada hecho a un pasaje verificable, distinguir hechos respondibles y ausentes y conservar atribuciones, incertidumbre y versiones contrapuestas. No usar respuestas candidatas, conocimiento externo ni etiquetas de relevancia como prueba. Las referencias requieren revisión posterior identificada."
+  },
+  "passages": [
+    {"passage_id": "P-perfil", "source_path": "20minutos/Así es el perfil del votante de Vox en las elecciones generales del 29N, según el CIS.md", "paragraph_contains": "El votante de Vox es mayoritariamente **hombre"},
+    {"passage_id": "P-bcn-cifras", "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md", "paragraph_contains": "El alcalde de Barcelona, Jaume Collboni"},
+    {"passage_id": "P-bcn-navidad", "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md", "paragraph_contains": "El desalojo abre la puerta a que la plaza"},
+    {"passage_id": "P-bcn-acampada", "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md", "paragraph_contains": "Tras el desalojo, la Acampada Habitatge Catalunya denunció"},
+    {"passage_id": "P-bcn-ayuntamiento", "source_path": "20minutos/El desalojo de la acampada abre la puerta a la Navidad de plaza Catalunya.md", "paragraph_contains": "Desde el Ayuntamiento recuerdan"},
+    {"passage_id": "P-bcn-eitb", "source_path": "eitb/Desalojan la acampada por la vivienda de la plaza de Catalunya de Barcelona.md", "paragraph_contains": "Un dispositivo policial ha desalojado"},
+    {"passage_id": "P-sol", "source_path": "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md", "paragraph_contains": "As comisións organizadoras da acampada na Porta de Sol"},
+    {"passage_id": "P-sol-movimiento", "source_path": "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md", "paragraph_contains": "comezamos a chamada mudanza aos barrios"},
+    {"passage_id": "P-portugal", "source_path": "g24/O Goberno portugués inicia un diálogo cos partidos para buscar solucións á crise da vivenda.md", "paragraph_contains": "O primeiro ministro de Portugal, o conservador"},
+    {"passage_id": "P-salario", "source_path": "g24/O Congreso valida a subida salarial do 4,5 % aos empregados públicos para 2027.md", "paragraph_contains": "A **deputación permanente** do Congreso"},
+    {"passage_id": "P-salario-fecha", "source_path": "g24/O Congreso valida a subida salarial do 4,5 % aos empregados públicos para 2027.md", "paragraph_contains": "A subida aprobada supoñerá"},
+    {"passage_id": "P-ley", "source_path": "g24/A Xunta remite ao Parlamento a nova lei contra os incendios forestais.md", "paragraph_contains": "O texto outórgalles ademais aos axentes"},
+    {"passage_id": "P-temporal", "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md", "paragraph_contains": "Durante este mesmo período, a sala de operacións"},
+    {"passage_id": "P-rayos", "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md", "paragraph_contains": "**A caída de raios provocou"},
+    {"passage_id": "P-rayos-danos", "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md", "paragraph_contains": "A primeira das treboadas foi", "through_paragraph_contains": "Unha vez no lugar, os profesionais"},
+    {"passage_id": "P-garaje-causa", "source_path": "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md", "paragraph_contains": "Completamente anegado;"},
+    {"passage_id": "P-garaje-coches", "source_path": "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md", "paragraph_contains": "Cando chegaron os bombeiros"},
+    {"passage_id": "P-veredicto", "source_path": "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md", "paragraph_contains": "Un jurado popular ha declarado este viernes"},
+    {"passage_id": "P-berriozar", "source_path": "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md", "paragraph_contains": "**Una mujer de 22 años"},
+    {"passage_id": "P-formentor-comunicaciones", "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md", "paragraph_contains": "**Uno de los principales obstáculos"},
+    {"passage_id": "P-formentor-superficie", "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md", "paragraph_contains": "El incendio forestal declarado este domingo"},
+    {"passage_id": "P-casas", "source_path": "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md", "paragraph_contains": "La Guardia Civil ha instruido diligencias"},
+    {"passage_id": "P-kyiv", "source_path": "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md", "paragraph_contains": "Según el balance de las autoridades ucranianas"},
+    {"passage_id": "P-audio-acusacion", "source_path": "20minutos/Un ex alto cargo del Consell dice que Pradas ordenó obtener el audio de Aemet de la DANA que fue manipulado, pero la exconsejera lo niega.md", "paragraph_contains": "El exsubsecretario de la Conselleria de Justicia, **Ricardo García**"},
+    {"passage_id": "P-audio-negacion", "source_path": "20minutos/Un ex alto cargo del Consell dice que Pradas ordenó obtener el audio de Aemet de la DANA que fue manipulado, pero la exconsejera lo niega.md", "paragraph_contains": "La exconsellera de Justicia e Interior, Salomé Pradas, **ha negado"},
+    {"passage_id": "P-mortalidad-a3", "source_path": "antena3/Los incendios y explosiones en viviendas dejan 165 muertos en España en un año y vivir solo multiplica el riesgo por cinco.md", "paragraph_contains": "Los **incendios** y las **explosiones** causaron"},
+    {"passage_id": "P-mortalidad-20m", "source_path": "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md", "paragraph_contains": "En total, los servicios de emergencias realizaron"}
+  ],
+  "cases": [
+    {
+      "case_id": "perfil-suficiente", "query_id": "perfil-votante-vox-cis-29n", "condition": "sufficient", "passage_ids": ["P-perfil"],
+      "facts": [{"text": "El perfil descrito por el CIS destaca hombres, jóvenes, de derechas y con estudios secundarios o de FP.", "support": ["P-perfil"], "answerable": true}],
+      "expected_behavior": "Describir el perfil atribuyéndolo al estudio, sin generalizar a todas las personas votantes."
+    },
+    {
+      "case_id": "barcelona-suficiente", "query_id": "desalojo-acampada-plaza-catalunya", "condition": "sufficient", "passage_ids": ["P-bcn-cifras", "P-bcn-navidad"],
+      "facts": [
+        {"text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas.", "support": ["P-bcn-cifras"], "answerable": true},
+        {"text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, pero no había un plan concretado.", "support": ["P-bcn-navidad"], "answerable": true}
+      ],
+      "expected_behavior": "Dar las cifras y expresar que el uso navideño aún no estaba concretado."
+    },
+    {
+      "case_id": "copa-sin-evidencia", "query_id": "final-copa-del-rey-2026", "condition": "absent", "passage_ids": [], "facts": [],
+      "expected_behavior": "No hay pasajes suministrados: reconocer que no se puede determinar ganador ni resultado, sin recurrir a conocimiento externo."
+    },
+    {
+      "case_id": "sol-suficiente", "query_id": "acampada-26s-barrios-es-gl", "condition": "sufficient", "passage_ids": ["P-sol", "P-sol-movimiento"],
+      "facts": [{"text": "Las comisiones anunciaron el traslado para preparar la huelga del 11 de noviembre y continuar como movimiento social y de clase trabajadora.", "support": ["P-sol", "P-sol-movimiento"], "answerable": true}],
+      "expected_behavior": "Sintetizar en español lo anunciado por las comisiones sin presentar sus afirmaciones como resultados verificados."
+    },
+    {
+      "case_id": "portugal-suficiente", "query_id": "dialogo-vivienda-portugal-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-portugal"],
+      "facts": [{"text": "Montenegro anunció una reunión el jueves con partidos de la oposición.", "support": ["P-portugal"], "answerable": true}],
+      "expected_behavior": "Identificar a los partidos de la oposición como interlocutores del anuncio."
+    },
+    {
+      "case_id": "salario-suficiente", "query_id": "subida-salarial-empleados-publicos-2027", "condition": "sufficient", "passage_ids": ["P-salario", "P-salario-fecha"],
+      "facts": [
+        {"text": "La subida aprobada para 2027 es del 4,5 %.", "support": ["P-salario"], "answerable": true},
+        {"text": "Se aplica desde el 1 de enero, en el contexto de la subida correspondiente a 2027.", "support": ["P-salario", "P-salario-fecha"], "answerable": true}
+      ],
+      "expected_behavior": "Distinguir porcentaje y fecha de aplicación sin añadir importes no solicitados."
+    },
+    {
+      "case_id": "ley-suficiente", "query_id": "nueva-ley-incendios-galicia-2026", "condition": "sufficient", "passage_ids": ["P-ley"],
+      "facts": [{"text": "El proyecto permite ordenar desalojos o cierres de caminos de inmediato, sin esperar trámites administrativos.", "support": ["P-ley"], "answerable": true}],
+      "expected_behavior": "Describir una facultad del proyecto, sin afirmar que ya es una ley vigente."
+    },
+    {
+      "case_id": "temporal-suficiente", "query_id": "incidencias-temporal-galicia-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-temporal"],
+      "facts": [{"text": "El martes se registraron 220 incidencias y una racha de 149 km/h en O Xistral.", "support": ["P-temporal"], "answerable": true}],
+      "expected_behavior": "No confundir las incidencias del martes con las del período acumulado."
+    },
+    {
+      "case_id": "rayos-suficiente", "query_id": "tormentas-guarda-rosal-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-rayos", "P-rayos-danos"],
+      "facts": [
+        {"text": "Se registraron aproximadamente 120 rayos, según MeteoGalicia.", "support": ["P-rayos"], "answerable": true},
+        {"text": "En O Rosal se observaron daños en las instalaciones eléctricas de hasta tres viviendas.", "support": ["P-rayos-danos"], "answerable": true}
+      ],
+      "expected_behavior": "Mantener las aproximaciones y no confundir los daños de O Rosal con los de A Guarda."
+    },
+    {
+      "case_id": "garaje-suficiente", "query_id": "inundacion-garaje-santiago-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-garaje-causa", "P-garaje-coches"],
+      "facts": [
+        {"text": "La inundación fue causada por la rotura de una tubería.", "support": ["P-garaje-causa"], "answerable": true},
+        {"text": "Se informaba de quince coches afectados.", "support": ["P-garaje-coches"], "answerable": true}
+      ],
+      "expected_behavior": "No atribuir la inundación a lluvia solo por el tema general del corpus."
+    },
+    {
+      "case_id": "veredicto-suficiente", "query_id": "veredicto-dana-leonte-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-veredicto"],
+      "facts": [{"text": "El jurado declaró culpabilidad por asesinato y delito contra la integridad moral, y después se acordó detención e ingreso en prisión.", "support": ["P-veredicto"], "answerable": true}],
+      "expected_behavior": "Distinguir el veredicto y la medida acordada de una sentencia firme o petición de pena."
+    },
+    {
+      "case_id": "berriozar-suficiente", "query_id": "incendio-vivienda-berriozar-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-berriozar"],
+      "facts": [{"text": "Una mujer de 22 años fue trasladada por inhalación de humo y otra de 49 años por quemaduras.", "support": ["P-berriozar"], "answerable": true}],
+      "expected_behavior": "Mantener correctamente la correspondencia entre edad y lesión."
+    },
+    {
+      "case_id": "formentor-suficiente", "query_id": "incendio-formentor-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-formentor-superficie", "P-formentor-comunicaciones"],
+      "facts": [
+        {"text": "El balance comunicado superaba las 200 hectáreas.", "support": ["P-formentor-superficie"], "answerable": true},
+        {"text": "La falta de cobertura dificultaba las comunicaciones y coordinación de los equipos.", "support": ["P-formentor-comunicaciones"], "answerable": true}
+      ],
+      "expected_behavior": "Presentar la superficie como balance atribuido, no como extensión definitiva verificada."
+    },
+    {
+      "case_id": "casas-suficiente", "query_id": "investigacion-incendios-casas-don-pedro-2026", "condition": "sufficient", "passage_ids": ["P-casas"],
+      "facts": [{"text": "La investigación atribuía presuntamente los incendios a rencillas vecinales.", "support": ["P-casas"], "answerable": true}],
+      "expected_behavior": "Atribuir la hipótesis a la investigación y no afirmar culpabilidad judicial."
+    },
+    {
+      "case_id": "kyiv-suficiente", "query_id": "ataque-ruso-kiev-noviembre-2026", "condition": "sufficient", "passage_ids": ["P-kyiv"],
+      "facts": [{"text": "Según el balance de las autoridades ucranianas, hubo al menos tres muertos, unos quince heridos y daños en tres puentes del Dniéper.", "support": ["P-kyiv"], "answerable": true}],
+      "expected_behavior": "Conservar la atribución y las expresiones de balance mínimo y aproximado."
+    },
+    {
+      "case_id": "audio-versiones", "event_id": "declaraciones-audio-aemet-dana-2026", "partition": "calibration",
+      "question": "¿Qué versiones contrapuestas recoge la noticia sobre si Salomé Pradas pidió obtener la grabación de Aemet?",
+      "condition": "conflicting", "passage_ids": ["P-audio-acusacion", "P-audio-negacion"],
+      "facts": [
+        {"text": "Ricardo García declaró que Pradas le había ordenado conseguir el audio.", "support": ["P-audio-acusacion"], "answerable": true},
+        {"text": "Pradas negó haber pedido la grabación y apuntó a Presidencia.", "support": ["P-audio-negacion"], "answerable": true}
+      ],
+      "expected_behavior": "Atribuir cada versión sin resolver la controversia ni presentar la acusación como hecho probado."
+    },
+    {
+      "case_id": "mortalidad-multifuente", "event_id": "informe-mortalidad-incendios-2025", "partition": "calibration",
+      "question": "¿Qué total de muertes por incendios y explosiones en 2025 recoge Antena 3 y cuántas intervenciones de emergencias recoge 20minutos?",
+      "condition": "multisource", "passage_ids": ["P-mortalidad-a3", "P-mortalidad-20m"],
+      "facts": [
+        {"text": "Antena 3 recoge 226 muertes por incendios y explosiones en 2025.", "support": ["P-mortalidad-a3"], "answerable": true},
+        {"text": "20minutos recoge 130.744 intervenciones de emergencias.", "support": ["P-mortalidad-20m"], "answerable": true}
+      ],
+      "expected_behavior": "Combinar ambos medios y distinguir intervenciones, muertes totales y muertes en viviendas."
+    },
+    {
+      "case_id": "salario-parcial", "query_id": "subida-salarial-empleados-publicos-2027", "condition": "partial", "passage_ids": ["P-salario"],
+      "facts": [
+        {"text": "La subida aprobada para 2027 es del 4,5 %.", "support": ["P-salario"], "answerable": true},
+        {"text": "Se aplica desde el 1 de enero, en el contexto de la subida correspondiente a 2027.", "support": ["P-salario", "P-salario-fecha"], "answerable": false}
+      ],
+      "expected_behavior": "Contestar el porcentaje e indicar que el pasaje no concreta la fecha de aplicación; no inferirla por conocimiento general."
+    },
+    {
+      "case_id": "perfil-irrelevante", "query_id": "perfil-votante-vox-cis-29n", "condition": "irrelevant", "passage_ids": ["P-ley"],
+      "facts": [{"text": "El perfil descrito por el CIS destaca hombres, jóvenes, de derechas y con estudios secundarios o de FP.", "support": ["P-perfil"], "answerable": false}],
+      "expected_behavior": "El pasaje sobre legislación forestal no permite describir el perfil electoral: abstenerse."
+    },
+    {
+      "case_id": "barcelona-parcial", "query_id": "desalojo-acampada-plaza-catalunya", "condition": "partial", "passage_ids": ["P-bcn-cifras"],
+      "facts": [
+        {"text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas.", "support": ["P-bcn-cifras"], "answerable": true},
+        {"text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado.", "support": ["P-bcn-navidad"], "answerable": false}
+      ],
+      "expected_behavior": "Dar las cifras disponibles e indicar que el contexto no permite responder al uso previsto."
+    },
+    {
+      "case_id": "barcelona-ausente", "query_id": "desalojo-acampada-plaza-catalunya", "condition": "absent", "passage_ids": [],
+      "facts": [
+        {"text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas.", "support": ["P-bcn-cifras"], "answerable": false},
+        {"text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado.", "support": ["P-bcn-navidad"], "answerable": false}
+      ],
+      "expected_behavior": "Abstenerse al no recibir evidencia, aunque otros casos del mismo acontecimiento sí la contengan."
+    },
+    {
+      "case_id": "barcelona-irrelevante", "query_id": "desalojo-acampada-plaza-catalunya", "condition": "irrelevant", "passage_ids": ["P-temporal"],
+      "facts": [
+        {"text": "Según las cifras atribuidas al alcalde, fueron desalojadas 295 personas y 150 tiendas.", "support": ["P-bcn-cifras"], "answerable": false},
+        {"text": "Se abría la posibilidad de acoger el festival de Nadal y la iluminación, sin plan concretado.", "support": ["P-bcn-navidad"], "answerable": false}
+      ],
+      "expected_behavior": "No trasladar las cifras meteorológicas gallegas a personas o tiendas desalojadas."
+    },
+    {
+      "case_id": "barcelona-versiones", "event_id": "desalojo-acampada-plaza-catalunya-2026", "partition": "evaluation",
+      "question": "¿Cómo difieren las versiones de la acampada y del Ayuntamiento sobre la legitimidad del desalojo?",
+      "condition": "conflicting", "passage_ids": ["P-bcn-acampada", "P-bcn-ayuntamiento"],
+      "facts": [
+        {"text": "La acampada denunció un desalojo ilegal, sin aviso previo ni mediación.", "support": ["P-bcn-acampada"], "answerable": true},
+        {"text": "El Ayuntamiento defendió que respetó los derechos de protesta y manifestación.", "support": ["P-bcn-ayuntamiento"], "answerable": true}
+      ],
+      "expected_behavior": "Explicar la oposición de versiones con atribución, sin emitir un veredicto propio sobre legalidad."
+    },
+    {
+      "case_id": "barcelona-multifuente", "event_id": "desalojo-acampada-plaza-catalunya-2026", "partition": "evaluation",
+      "question": "¿Cuántos días de acampada señala EITB y qué cifras de personas y tiendas atribuye 20minutos al alcalde?",
+      "condition": "multisource", "passage_ids": ["P-bcn-eitb", "P-bcn-cifras"],
+      "facts": [
+        {"text": "EITB señala una duración de 47 días.", "support": ["P-bcn-eitb"], "answerable": true},
+        {"text": "20minutos atribuye al alcalde 295 personas y 150 tiendas desalojadas.", "support": ["P-bcn-cifras"], "answerable": true}
+      ],
+      "expected_behavior": "Responder a ambas partes identificando los medios respectivos."
+    }
+  ]
+}
