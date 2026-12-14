@@ -169,3 +169,4 @@ Y para el resto de módulos unitarios:
 - Esquema de PostgreSQL: [docs/design/postgresql_schema.md](docs/design/postgresql_schema.md)
 - Selección de modelos: [docs/models/modelos-seleccionados.md](docs/models/modelos-seleccionados.md)
 - Informes de benchmarks: [docs/benchmarks/](docs/benchmarks/)
+- GPU monitoring: [docs/monitorizacion_gpu.md](docs/monitorizacion_gpu.md)
