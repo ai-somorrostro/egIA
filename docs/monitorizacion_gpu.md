@@ -1,6 +1,6 @@
 # GPU monitoring in Elasticsearch
 
-The `storage/elastic/gpu_metrics.py` collector runs `nvidia-smi` on `clusteregia` and writes one sample per GPU every minute to `egia-gpu-metrics`. It creates the index if needed. Fields include utilization, memory, temperature, power draw/limit, fan speed, and clock rates. Unsupported `nvidia-smi` values are stored as `null`.
+The `storage/elastic/gpu_metrics.py` collector runs `nvidia-smi` on `clusteregia` and writes one sample per GPU every 30 seconds to `egia-gpu-metrics`. It creates the index if needed. Fields include utilization, memory, temperature, power draw/limit, fan speed, and clock rates. Unsupported `nvidia-smi` values are stored as `null`.
 
 ## Persistent service setup
 

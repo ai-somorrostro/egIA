@@ -20,7 +20,7 @@ from requests.adapters import HTTPAdapter
 import urllib3
 
 INDEX_NAME = os.getenv("GPU_METRICS_INDEX", "egia-gpu-metrics")
-POLL_INTERVAL_SECONDS = 60
+POLL_INTERVAL_SECONDS = 30
 NVIDIA_SMI_QUERY = (
     "index,name,uuid,utilization.gpu,utilization.memory,memory.total,memory.used,"
     "memory.free,temperature.gpu,power.draw,power.limit,fan.speed,"
