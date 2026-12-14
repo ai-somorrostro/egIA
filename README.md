@@ -8,7 +8,7 @@
 
 1. **Ingesta automática (Prefect + Firecrawl + Kafka + Polars)**:
    - Recolecta noticias de **14 medios españoles** configurados (`20minutos`, `antena3`, `diario_publico`, `eitb`, `elcorreo`, `eldiario`, `elmundo`, `elpais`, `g24`, `lacuatro`, `larazon`, `okdiario`, `rtve`, `telecinco`) dos veces al día (**10:00** y **17:00** `Europe/Madrid`).
-   - Limpia y normaliza el Markdown para RAG, deduplica en Polars, persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**. Firecrawl se usa solo en esta fase de ingesta, orquestada por Prefect; el LLM no puede invocarlo.
+   - El flujo Prefect publica referencias a los Markdown capturados en Kafka y, a continuación, limpia directamente los ficheros pendientes como reconciliación antes de Polars. El consumer Kafka también limpia eventos en paralelo, pero el flujo programado no espera sus resultados ni depende de `cleaned.articles` para continuar. Polars consolida el corpus; el flujo persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**. Firecrawl se usa solo en esta fase de ingesta, orquestada por Prefect; el LLM no puede invocarlo.
 2. **Resolución de consultas (FastAPI + Nemotron 3.5 + Qwen3-8B + Google Fact Check)**:
    - Convierte la pregunta en lenguaje natural a un embedding con `nvidia/Nemotron-3.5-Embed-8B-BF16` (`vLLM`).
    - Busca por similitud coseno kNN en Elasticsearch (umbral por defecto del **70%** normalizado, `0.40` coseno, con filtro léxico para descartar falsos positivos fronterizos) y enriquece autores y metadatos desde PostgreSQL.
@@ -182,8 +182,9 @@ disponible en `/openapi.json` y ReDoc en `/redoc`.
 
 ## Pipeline de ingesta y sincronización
 
-- **Despliegue automático**: `pipeline-scheduler` ejecuta el flujo `egia-daily-10-17-madrid` a las **10:00** y **17:00** (`Europe/Madrid`).
-- **Consumer (`pipeline-consumer`)**: escucha el topic `raw.articles`, ejecuta [`pipeline/processing/clean_markdown.py`](pipeline/processing/clean_markdown.py), guarda los archivos limpios en `ingest/files/cleaned/` y publica en `cleaned.articles`.
+- **Despliegue automático**: `pipeline-scheduler` registra en Prefect el flujo `egia-daily-10-17-madrid`, programado a las **10:00** y **17:00** (`Europe/Madrid`).
+- **Flujo principal Prefect**: captura Markdown con Firecrawl, publica eventos en `raw.articles`, limpia directamente los Markdown pendientes como reconciliación, procesa el corpus limpio con Polars y sincroniza el Parquet resultante con PostgreSQL y Elasticsearch.
+- **Kafka paralelo**: `pipeline-consumer` escucha `raw.articles`, resuelve las rutas de Markdown compartidas, limpia los ficheros en `ingest/files/cleaned/` y emite eventos en `cleaned.articles`. Actualmente no hay un consumidor posterior de `cleaned.articles`; el scheduler no espera al consumer y continúa con la limpieza directa. Kafka es un broker KRaft de un solo nodo en Compose, no un clúster de alta disponibilidad.
 - **PostgreSQL (`egia-postgres`)**: inicializado desde [`storage/postgres/init/01_schema.sql`](storage/postgres/init/01_schema.sql) y [`storage/postgres/init/02_seed_catalogs.sql`](storage/postgres/init/02_seed_catalogs.sql) mediante [`docker/postgres/docker-compose.yml`](docker/postgres/docker-compose.yml).
 - **Ejecución manual inmediata del flujo de ingesta**:
 
@@ -201,6 +202,8 @@ docker compose exec pipeline-scheduler python -m storage.elastic.sync
 La sincronización necesita el Parquet generado por el pipeline, el servicio
 de embeddings y acceso a Elasticsearch. Consulta las
 [condiciones y permisos](docs/despliegue.md#4-primera-ingesta-y-datos).
+Para inspeccionar Kafka, sus topics y el consumer group, consulta la
+[guía de despliegue](docs/despliegue.md#kafka-y-consumer).
 
 ---
 
