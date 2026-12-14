@@ -19,10 +19,14 @@ Docker Compose usa esta cuantización para `vllm-llm`, con el tokenizador del
 modelo base, el complemento GGUF de vLLM y el razonamiento desactivado por
 defecto, como en el benchmark. La API se conecta por defecto a
 `http://vllm-llm:8000/v1`; el puerto del host se configura con `LLM_PORT`.
-`LLM_MODEL` cambia el nombre expuesto por el servicio y utilizado por la API,
-no los pesos cargados. Los valores existentes en `.env` prevalecen sobre los
-valores predeterminados de Compose: una configuración anterior debe actualizar
-`LLM_BASE_URL` y `LLM_MODEL` según `.env.example` para usar el nuevo servicio.
+En Compose, `LLM_MODEL` cambia el nombre expuesto por el servicio, no los pesos
+cargados por `docker/llm/serve.py`. La API recibe `DOCKER_LLM_MODEL` y
+`DOCKER_LLM_BASE_URL` a través de Compose, con valores predeterminados
+`Qwen/Qwen3-8B-GGUF` y `http://vllm-llm:8000/v1`. Si se modifica el nombre
+servido, `DOCKER_LLM_MODEL` debe coincidir. `LLM_MODEL` y `LLM_BASE_URL` en
+`.env` no sustituyen por sí solos esos valores de la API en Compose. Fuera de
+Compose, la API lee `LLM_MODEL` y `LLM_BASE_URL` directamente; sin `LLM_MODEL`
+usa `Qwen/Qwen2.5-1.5B-Instruct`.
 
 En el
 [benchmark de Qwen3 Q6_K](../benchmarks/llm-qwen3-q6-20261209.md) arrancó
