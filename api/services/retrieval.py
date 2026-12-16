@@ -170,30 +170,34 @@ def _select_diverse_articles(
     limit: int,
     prefer_media_diversity: bool,
 ) -> list[tuple[str, float, list[dict[str, Any]]]]:
+    """Select top-k articles using round-robin outlet diversification when enabled."""
     if len(ranked_groups) <= limit or not prefer_media_diversity:
         return ranked_groups[:limit]
 
+    buckets: dict[str, list[tuple[str, float, list[dict[str, Any]]]]] = defaultdict(list)
+    outlet_order: list[str] = []
+    for entry in ranked_groups:
+        media_slug = str(entry[2][0]["_source"].get("media") or "unknown").strip().lower() or "unknown"
+        if media_slug not in buckets:
+            outlet_order.append(media_slug)
+        buckets[media_slug].append(entry)
+
     selected: list[tuple[str, float, list[dict[str, Any]]]] = []
-    seen_articles: set[str] = set()
-    seen_media: set[str] = set()
+    idx_by_outlet: dict[str, int] = {m: 0 for m in outlet_order}
 
-    for entry in ranked_groups:
-        article_id, _, chunks = entry
-        media_slug = str(chunks[0]["_source"].get("media") or "").strip().lower()
-        if media_slug and media_slug not in seen_media:
-            selected.append(entry)
-            seen_articles.add(article_id)
-            seen_media.add(media_slug)
-            if len(selected) >= limit:
-                return selected
-
-    for entry in ranked_groups:
-        article_id = entry[0]
-        if article_id not in seen_articles:
-            selected.append(entry)
-            seen_articles.add(article_id)
-            if len(selected) >= limit:
-                break
+    while len(selected) < limit:
+        progressed = False
+        for media_slug in outlet_order:
+            pos = idx_by_outlet[media_slug]
+            items = buckets[media_slug]
+            if pos < len(items):
+                selected.append(items[pos])
+                idx_by_outlet[media_slug] = pos + 1
+                progressed = True
+                if len(selected) >= limit:
+                    break
+        if not progressed:
+            break
 
     return selected
 
