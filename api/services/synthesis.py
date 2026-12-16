@@ -11,6 +11,7 @@ import requests
 
 from api.config import LLMConfig
 from api.schemas import SourceArticle
+from api.services.privacy_security import sanitize_untrusted_context
 
 logger = logging.getLogger("egia.api.synthesis")
 
@@ -43,14 +44,21 @@ def build_consensus_messages(question: str, sources: list[SourceArticle]) -> lis
     for src in sources:
         authors_text = ", ".join(src.authors) if src.authors else "Autor no especificado"
         date_text = src.published_at or "Fecha desconocida"
-        excerpts = "\n\n".join(chunk.chunk_text for chunk in src.chunks if chunk.chunk_text)
+        excerpts = "\n\n".join(
+            sanitize_untrusted_context(chunk.chunk_text)
+            for chunk in src.chunks
+            if chunk.chunk_text
+        )
+        safe_title = sanitize_untrusted_context(src.title)
         block = (
+            f'<datos_noticia id="{src.citation_id}">\n'
             f"[{src.citation_id}] Medio: {src.media_display_name} ({src.media}) | "
             f"Similitud: {round(((1.0 + max(-1.0, min(1.0, src.score))) / 2.0) * 100.0, 1)}% | "
             f"Autores: {authors_text} | Fecha: {date_text}\n"
-            f"Titular: {src.title}\n"
+            f"Titular: {safe_title}\n"
             f"URL: {src.url}\n"
-            f"Contenido:\n{excerpts}"
+            f"Contenido:\n{excerpts}\n"
+            f"</datos_noticia>"
         )
         if passage_blocks and used_chars + len(block) > char_budget:
             break

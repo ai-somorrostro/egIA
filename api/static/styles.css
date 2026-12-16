@@ -1721,3 +1721,18 @@ select:focus {
     right: 0.45rem;
   }
 }
+
+.ai-disclosure-banner {
+  margin: 0.7rem auto 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  background: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  font-size: 0.82rem;
+  color: var(--blue-slate);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}

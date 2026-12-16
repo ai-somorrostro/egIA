@@ -1490,6 +1490,29 @@
 
   mediaRefreshBtn.addEventListener("click", loadMediaStatsView);
 
+  const privacyModal = document.getElementById("privacy-modal");
+  const privacyOpenBtn = document.getElementById("privacy-open-btn");
+  const privacyCloseBtn = document.getElementById("privacy-close-btn");
+
+  if (privacyOpenBtn && privacyModal) {
+    privacyOpenBtn.addEventListener("click", () => {
+      if (typeof privacyModal.showModal === "function") {
+        privacyModal.showModal();
+      } else {
+        privacyModal.setAttribute("open", "open");
+      }
+    });
+  }
+  if (privacyCloseBtn && privacyModal) {
+    privacyCloseBtn.addEventListener("click", () => {
+      if (typeof privacyModal.close === "function") {
+        privacyModal.close();
+      } else {
+        privacyModal.removeAttribute("open");
+      }
+    });
+  }
+
   updateCounter();
   updateThresholdUI();
   loadMediaCatalog();
