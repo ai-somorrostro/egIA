@@ -17,7 +17,10 @@ def _check_vllm_embeddings(container: AppContainer) -> HealthDependency:
     base = container.settings.embedding.base_url.rstrip("/")
     health_url = base[:-3] + "/health" if base.endswith("/v1") else f"{base}/health"
     try:
-        resp = requests.get(health_url, timeout=3)
+        headers = {}
+        if container.settings.embedding.api_key:
+            headers["Authorization"] = f"Bearer {container.settings.embedding.api_key}"
+        resp = requests.get(health_url, headers=headers, timeout=3)
         if resp.status_code == 200:
             return HealthDependency(
                 status="ok",

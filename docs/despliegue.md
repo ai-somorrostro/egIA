@@ -102,9 +102,25 @@ los contenedores de API y pipeline; protege los archivos locales y sus permisos.
 
 Arranca los servicios:
 
+- **Todo en un único host** (usa `docker-compose.yml` con `include` de los tres planos):
+
 ```bash
 docker compose up -d --build
 docker compose ps
+```
+
+- **Despliegue desacoplado por nodo** (recomendado para dedicar la GPU solo a inferencia):
+
+```bash
+# En el nodo GPU (solo inferencia vLLM: embeddings + LLM redactor)
+docker compose -p egia-gpu -f docker-compose.gpu.yml up -d --build
+
+# En el nodo de ingesta (Firecrawl + Kafka + Prefect + pipeline)
+# Si corre separado de gpu, configura GPU_HOST o INGEST_VLLM_BASE_URL en .env
+docker compose -p egia-ingest -f docker-compose.ingest.yml up -d --build
+
+# En el nodo API / web (p. ej. kibana; configura GPU_HOST=<IP_NODO_GPU> en .env)
+docker compose -p egia-api -f docker-compose.api.yml up -d --build
 ```
 
 El primer arranque descarga imágenes y modelos. `vllm-llm` espera a que

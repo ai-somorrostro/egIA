@@ -1,0 +1,47 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    # Host networking avoids LXD unprivileged netns sysctl errors (same as egia-postgres).
+    network_mode: host
+    command:
+      [
+        "uvicorn",
+        "api.main:app",
+        "--host",
+        "${API_BIND_HOST:-0.0.0.0}",
+        "--port",
+        "${API_PORT:-8080}",
+      ]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VLLM_BASE_URL: ${DOCKER_VLLM_BASE_URL:-http://${GPU_HOST:-127.0.0.1}:${VLLM_PORT:-8000}/v1}
+      LLM_BASE_URL: ${DOCKER_LLM_BASE_URL:-http://${GPU_HOST:-127.0.0.1}:${LLM_PORT:-8001}/v1}
+      LLM_MODEL: ${DOCKER_LLM_MODEL:-Qwen/Qwen3-8B-GGUF}
+      RAG_SIMILARITY_THRESHOLD: ${DOCKER_RAG_SIMILARITY_THRESHOLD:-0.40}
+      TZ: Europe/Madrid
+    mem_limit: ${API_MEM_LIMIT:-1G}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.getenv('API_PORT', '8080')}/health\", timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    logging: *default-logging
