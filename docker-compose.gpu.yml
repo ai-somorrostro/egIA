@@ -1,0 +1,120 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command:
+      - ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
+      - --served-model-name
+      - ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
+      - --runner
+      - pooling
+      - --pooler-config
+      - '{"pooling_type": "MEAN"}'
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "8192"
+      - --gpu-memory-utilization
+      - "0.5"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${GPU_BIND_HOST:-0.0.0.0}:${VLLM_PORT:-8000}:8000"
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 420s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+
+  vllm-llm:
+    build:
+      context: .
+      dockerfile: docker/llm/Dockerfile
+    command:
+      - --served-model-name
+      - ${LLM_MODEL:-Qwen/Qwen3-8B-GGUF}
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "8192"
+      - --gpu-memory-utilization
+      - "0.4"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${GPU_BIND_HOST:-0.0.0.0}:${LLM_PORT:-8001}:8000"
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    shm_size: 4gb
+    depends_on:
+      vllm:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 420s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+
+volumes:
+  huggingface-cache:
+    name: egia_huggingface-cache
+
+networks:
+  backend:
+    driver: bridge
