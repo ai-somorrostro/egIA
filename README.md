@@ -63,7 +63,10 @@ egIA/
 ├── rag/                # Chunking y cliente HTTP vLLM de embeddings
 ├── storage/            # Sincronización Elasticsearch y esquema/consultas PostgreSQL
 ├── tests/              # Suite de tests unitarios (API, pipeline, scraper, ES, PG, evaluación)
-├── docker-compose.yml  # Stack completo de servicios
+├── docker-compose.yml        # Stack unificado (include de gpu, ingest y api)
+├── docker-compose.gpu.yml    # Solo inferencia GPU (vllm embeddings + vllm-llm)
+├── docker-compose.ingest.yml # Ingesta, Firecrawl, Kafka, Prefect y sincronización
+├── docker-compose.api.yml    # Portal web y API REST FastAPI (desacoplado)
 ├── .env.example        # Plantilla de variables de entorno
 └── requirements.txt    # Dependencias Python
 ```
@@ -82,34 +85,43 @@ Edita `.env` con las credenciales y hosts necesarios de tu entorno (PostgreSQL d
 
 ### 2. Arrancar los servicios
 
+- **Despliegue desacoplado (producción actual)**:
+
 ```bash
-docker compose up -d
+# En el nodo GPU (solo vllm + vllm-llm)
+docker compose -p egia-gpu -f docker-compose.gpu.yml up -d
+
+# En el nodo de ingesta
+docker compose -p egia-ingest -f docker-compose.ingest.yml up -d
+
+# En el nodo API / kibana (192.168.136.210)
+docker compose -p egia-api -f docker-compose.api.yml up -d --build
 ```
 
-Para reconstruir únicamente la API y el portal web sin reiniciar los contenedores de modelos (`vllm` y `vllm-llm`):
+- **Todo en un único host (desarrollo local)**:
 
 ```bash
-docker compose up -d --build --no-deps api
+docker compose up -d
 ```
 
 ### 3. Servicios y puertos publicados
 
 | Servicio | Puerto en host | Enlace por defecto | Descripción |
 | --- | --- | --- | --- |
-| `api` | `${API_PORT:-8080}` | `${API_BIND_HOST:-0.0.0.0}` | Portal web (`/`) y API REST (`/api/v1/*`) |
-| `vllm` | `${VLLM_PORT:-8000}` | `${BIND_HOST:-127.0.0.1}` | Servidor de embeddings Nemotron 3.5 |
-| `vllm-llm` | `${LLM_PORT:-8001}` | `${BIND_HOST:-127.0.0.1}` | Servidor de redacción Qwen3-8B Q6_K |
+| `api` | `${API_PORT:-8080}` | `${API_BIND_HOST:-0.0.0.0}` | Portal web (`/`) y API REST (`/api/v1/*`) en `http://192.168.136.210:8080/` |
+| `vllm` | `${VLLM_PORT:-8000}` | `${GPU_BIND_HOST:-0.0.0.0}` | Servidor de embeddings Nemotron 3.5 |
+| `vllm-llm` | `${LLM_PORT:-8001}` | `${GPU_BIND_HOST:-0.0.0.0}` | Servidor de redacción Qwen3-8B Q6_K |
 | `firecrawl-api` | `${FIRECRAWL_PORT:-3002}` | `${BIND_HOST:-127.0.0.1}` | API local de scraping |
 | `prefect-server` | `${PREFECT_PORT:-4200}` | `${BIND_HOST:-127.0.0.1}` | Orquestador Prefect UI/API |
 | `kafka` | `${KAFKA_PORT:-9092}` | `${BIND_HOST:-127.0.0.1}` | Broker Kafka (KRaft) |
 
-> **Acceso desde otros equipos en red/VPN:** el servicio `api` escucha en `0.0.0.0:8080` por defecto para que otros usuarios puedan acceder vía `http://<IP-del-servidor>:8080/` (asegúrate de permitir el puerto TCP `8080` en el firewall del host). El resto de servicios internos permanecen ligados a `127.0.0.1`.
+> **Acceso desde otros equipos en red/VPN:** el portal web y la API están publicados en **`http://192.168.136.210:8080/`** (nodo `kibana`, documentación OpenAPI en `/docs`). Asegúrate de permitir el puerto TCP `8080` en el firewall del host de la API. Los puertos `8000` y `8001` del nodo GPU deben quedar restringidos por firewall/red privada a los nodos de `api` e `ingest`.
 
 ### 4. Comprobar estado
 
 ```bash
-docker compose ps
-curl -s http://127.0.0.1:8080/api/v1/health
+docker compose -p egia-api -f docker-compose.api.yml ps
+curl -s http://192.168.136.210:8080/api/v1/health
 ```
 
 ---
