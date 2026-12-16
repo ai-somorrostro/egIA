@@ -49,6 +49,10 @@ class QueryRequest(BaseModel):
         default=True,
         description="Si es true, consulta la API de Google Fact Check y compara los medios.",
     )
+    include_trace: bool = Field(
+        default=False,
+        description="Si es true, incluye en la traza el prompt completo enviado al modelo.",
+    )
 
 
 class SourceChunk(BaseModel):
@@ -75,6 +79,7 @@ class SourceArticle(BaseModel):
     section: str | None = None
     score: float
     similarity_percentage: float | None = Field(default=None, ge=0.0, le=100.0)
+    matched_terms: list[str] = Field(default_factory=list)
     snippet: str
     chunks: list[SourceChunk] = Field(default_factory=list)
 
@@ -177,20 +182,80 @@ class FactCheckSummary(BaseModel):
     detail: str | None = None
 
 
+class ClaimSupportItem(BaseModel):
+    """Links a sentence/claim in the consensus answer to supporting source fragments."""
+
+    claim_text: str
+    cited_ids: list[str] = Field(default_factory=list)
+    support_score: float = Field(..., ge=0.0, le=1.0)
+    supported: bool
+
+
+class ExplainabilitySummary(BaseModel):
+    """Relevance calibration, citation coverage, and answer groundedness metrics."""
+
+    groundedness_score: float = Field(..., ge=0.0, le=1.0)
+    citation_coverage_ratio: float = Field(..., ge=0.0, le=1.0)
+    mean_source_similarity_pct: float = Field(..., ge=0.0, le=100.0)
+    max_source_similarity_pct: float = Field(..., ge=0.0, le=100.0)
+    lexical_overlap_ratio: float = Field(..., ge=0.0, le=1.0)
+    relevance_metric_explanation: str
+    claim_supports: list[ClaimSupportItem] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+
+
+class RetrievalTraceFragment(BaseModel):
+    """Summary of one retrieved fragment inside the RAG knowledge-base trace."""
+
+    citation_id: str
+    article_id: str
+    media: str
+    title: str
+    cosine_score: float
+    similarity_pct: float
+    matched_terms: list[str] = Field(default_factory=list)
+    chunk_id: str
+
+
+class RetrievalTrace(BaseModel):
+    """Visible trace of how the assistant queried the knowledge base and built the prompt."""
+
+    query: str
+    extracted_stems: list[str] = Field(default_factory=list)
+    embedding_model: str
+    embedding_dims: int
+    es_index: str
+    filters_applied: dict[str, Any] = Field(default_factory=dict)
+    similarity_threshold_cosine: float
+    similarity_threshold_pct: float
+    es_total_hits: int
+    hits_above_threshold: int
+    hits_after_lexical_guard: int
+    selected_articles_count: int
+    synthesis_mode: str
+    abstained: bool
+    fragments: list[RetrievalTraceFragment] = Field(default_factory=list)
+    prompt_preview: str | None = None
+
+
 class QueryResponse(BaseModel):
     """Full response delivered to the web portal for a user question."""
 
     question: str
     found: bool
+    abstained: bool = False
+    abstention_reason: str | None = None
     answer: str
     consensus_summary: str
-    synthesis_mode: Literal["llm", "extractive_fallback", "no_results"]
+    synthesis_mode: Literal["llm", "extractive_fallback", "no_results", "abstained"]
     similarity_threshold_used: float = 0.40
     similarity_threshold_pct: float = 70.0
     media_count: int
     media_outlets: list[MediaOutletSummary] = Field(default_factory=list)
     sources: list[SourceArticle] = Field(default_factory=list)
     fact_check: FactCheckSummary
+    explainability: ExplainabilitySummary | None = None
+    retrieval_trace: RetrievalTrace | None = None
     timings_ms: dict[str, int] = Field(default_factory=dict)
 
 
