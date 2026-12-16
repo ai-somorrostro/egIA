@@ -8,23 +8,24 @@
 
 1. **Ingesta automática (Prefect + Firecrawl + Kafka + Polars)**:
    - Recolecta noticias de **14 medios españoles** configurados (`20minutos`, `antena3`, `diario_publico`, `eitb`, `elcorreo`, `eldiario`, `elmundo`, `elpais`, `g24`, `lacuatro`, `larazon`, `okdiario`, `rtve`, `telecinco`) dos veces al día (**10:00** y **17:00** `Europe/Madrid`).
-   - El flujo Prefect publica referencias a los Markdown capturados en Kafka y, a continuación, limpia directamente los ficheros pendientes como reconciliación antes de Polars. El consumer Kafka también limpia eventos en paralelo, pero el flujo programado no espera sus resultados ni depende de `cleaned.articles` para continuar. Polars consolida el corpus; el flujo persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**. Firecrawl se usa solo en esta fase de ingesta, orquestada por Prefect; el LLM no puede invocarlo.
+   - El flujo Prefect publica referencias a los Markdown capturados en `raw.articles` (productor idempotente con `url_hash` y esquema versionado), ejecuta el consumo acotado con commit manual **solo tras entrega confirmada** en `cleaned.articles` y Dead Letter Queue (`dlq.articles`), consume `cleaned.articles` antes de consolidar con Polars (incluyendo informe de calidad con umbrales), persiste metadatos y texto completo en **PostgreSQL** (`articles`, autores, etiquetas, fact-checks, `pipeline_runs`) e indexa chunks vectoriales (1024 dimensiones) en **Elasticsearch**. Firecrawl se usa solo en esta fase de ingesta, orquestada por Prefect; el LLM no puede invocarlo.
 2. **Resolución de consultas (FastAPI + Nemotron 3.5 + Qwen3-8B + Google Fact Check)**:
    - Convierte la pregunta en lenguaje natural a un embedding con `nvidia/Nemotron-3.5-Embed-8B-BF16` (`vLLM`).
-   - Busca por similitud coseno kNN en Elasticsearch (umbral por defecto del **70%** normalizado, `0.40` coseno, con filtro léxico para descartar falsos positivos fronterizos) y enriquece autores y metadatos desde PostgreSQL.
-   - Redacta el **consenso común entre los periódicos** con `Qwen/Qwen3-8B-GGUF` (`Q6_K`), con respaldo extractivo si el LLM no está disponible.
-   - Invoca la herramienta de agente `google_fact_check_search` ([agent/tools/google_fact_check.py](agent/tools/google_fact_check.py) y [agent/loop.py](agent/loop.py)), filtra semánticamente los *claims* devueltos frente a la pregunta, calcula el porcentaje de coincidencia del consenso, extrae el resumen y los enlaces de verificación, genera una **tabla porcentual de cercanía por medio** y persiste el resultado en PostgreSQL.
+   - Busca por similitud coseno kNN en Elasticsearch (umbral por defecto del **70%** normalizado, `0.40` coseno, con guardia léxica y diversificación round-robin por medio) y enriquece autores y metadatos desde PostgreSQL.
+   - Redacta el **consenso común entre los periódicos** con `Qwen/Qwen3-8B-GGUF` (`Q6_K`), con respaldo extractivo si el LLM no está disponible, abstención explícita cuando falta evidencia y neutralización de *prompt injection* sobre el contexto recuperado.
+   - Invoca la herramienta de agente `google_fact_check_search` ([agent/tools/google_fact_check.py](agent/tools/google_fact_check.py) y [agent/loop.py](agent/loop.py)), calcula métricas de explicabilidad (respaldo por afirmación `[P*]`, cobertura de citas y traza completa de acceso a la base de conocimiento) y persiste el resultado en PostgreSQL.
+   - Incluye aviso visible de interacción con IA, endpoint `GET /api/v1/privacy`, redacción automática de PII antes de enviar telemetría a Logstash, *rate limiting* y utilidad de purga por retención (`30 días`).
 3. **Portal web accesible**:
-   - Servido directamente desde FastAPI en `/` ([api/static/](api/static/)) con búsqueda en lenguaje natural, ajustes de similitud/volumen, filtros por medio/temática/fechas, veredicto visual, bloque de Fact Check desplegable (`<details>`), tarjetas de noticias consultadas y locución animada sincronizada con la escritura del consenso.
+   - Servido directamente desde FastAPI en `/` ([api/static/](api/static/)) con búsqueda en lenguaje natural, ajustes de similitud/volumen/traza, filtros por medio/temática/fechas, veredicto visual, panel desplegable de explicabilidad (`¿Por qué esta respuesta?`), bloque de Fact Check (`<details>`), aviso de IA + modal de privacidad, tarjetas de noticias consultadas y locución animada sincronizada con la escritura del consenso.
 
 ```mermaid
 flowchart LR
-    U["Usuario (Web /)"] --> API["FastAPI (:8080)"]
+    U["Usuario (Web /)"] --> API["FastAPI (:8080)<br/>PII Redact + Rate Limit"]
     API --> EMB["vLLM Embeddings<br/>Nemotron 3.5"]
-    EMB --> ES["Elasticsearch<br/>kNN + filtro léxico"]
-    API --> PG["PostgreSQL<br/>Autores y metadatos"]
+    EMB --> ES["Elasticsearch<br/>kNN + guardia léxica + diversificación"]
+    API --> PG["PostgreSQL<br/>Autores, metadatos y rol egia_reader"]
     ES --> LLM["vLLM LLM<br/>Qwen3-8B Q6_K"]
-    LLM --> CONS["Consenso entre medios"]
+    LLM --> CONS["Consenso / Abstención + Explicabilidad"]
     CONS --> TOOL["Tool LLM<br/>Google Fact Check"]
     TOOL --> RANK["Filtro semántico +<br/>Ranking de periódicos"]
     RANK --> PG
@@ -165,19 +166,31 @@ Para inspeccionar Kafka, sus topics y el consumer group, consulta la
 
 ---
 
-## Tests
+## Tests, benchmarks y validación reproducible
 
-Para ejecutar la suite de tests unitarios de la API y portal web:
+El `Makefile` centraliza los comandos principales:
 
 ```bash
-.venv/bin/python -m unittest tests/test_api.py -v
+make test        # Suite completa de tests unitarios
+make quality     # Validación de calidad en Polars (dry-run)
+make bench-pg    # Benchmark de escritura e índices en PostgreSQL
+make eval-e2e    # Evaluación integral E2E (BLEU, ROUGE, Tríada RAG, abstención)
+make eval-bias   # Pruebas de sesgo de género y representatividad de fuentes
+make purge-logs  # Purga de logs de consultas anteriores al plazo de retención
+make validate    # Validación E2E (añadir --offline sin servicios activos)
 ```
 
-Y para el resto de módulos unitarios:
+Para ejecutar la suite de tests unitarios manualmente:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+### Resolución de problemas frecuentes
+
+- **GPU con 0 GB de VRAM en el panel de recursos:** verifica `docker ps -a` en el nodo GPU; si `egia-gpu-vllm-1` y `egia-gpu-vllm-llm-1` aparecen como `Exited (0)`, levántalos con `docker compose -p egia-gpu -f docker-compose.gpu.yml up -d`.
+- **Mensajes en `dlq.articles` o retraso en Kafka:** inspecciona el consumer group y el topic DLQ; los offsets solo se confirman tras entrega verificada en `cleaned.articles` o `dlq.articles`.
+- **PostgreSQL sin permisos de escritura en la API:** el rol `egia_reader` es de solo lectura por diseño (`03_security_roles.sql`); usa el usuario propietario únicamente en ingesta y migraciones.
 
 ---
 
