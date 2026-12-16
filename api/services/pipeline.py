@@ -12,9 +12,14 @@ from api.schemas import (
     QueryResponse,
     SourceArticle,
 )
+from api.services.explainability import (
+    build_explainability_summary,
+    build_retrieval_trace,
+    is_abstention_answer,
+)
 from api.services.fact_check import FactCheckService
 from api.services.retrieval import SemanticRetriever
-from api.services.synthesis import NewsConsensusSynthesizer
+from api.services.synthesis import ABSTENTION_TEXT, NewsConsensusSynthesizer, build_consensus_messages
 
 NO_RESULTS_MESSAGE = (
     "No he encontrado ninguna noticia relacionada, podrías indicarme la fuente."
@@ -141,14 +146,44 @@ class QueryPipelineService:
 
         sources = retrieval.articles
         found = len(sources) > 0
+        raw_threshold = getattr(retrieval, "similarity_threshold", None)
+        threshold_used = (
+            float(raw_threshold)
+            if isinstance(raw_threshold, (int, float))
+            else (
+                request.similarity_threshold
+                if request.similarity_threshold is not None
+                else 0.40
+            )
+        )
+        threshold_pct = round(((1.0 + max(-1.0, min(1.0, threshold_used))) / 2.0) * 100.0, 1)
+
+        abstained = False
+        abstention_reason: str | None = None
+        prompt_messages: list[dict[str, str]] | None = None
 
         if found:
-            t1 = time.perf_counter()
-            synthesis = self.synthesizer.synthesize(request.question, sources)
-            timings["synthesis_ms"] = int((time.perf_counter() - t1) * 1000)
-            consensus_summary = synthesis.answer
-            synthesis_mode = synthesis.mode
+            best_score = max(float(s.score) for s in sources)
+            if best_score < threshold_used:
+                abstained = True
+                abstention_reason = "below_similarity_threshold"
+                consensus_summary = ABSTENTION_TEXT
+                synthesis_mode = "abstained"
+            else:
+                t1 = time.perf_counter()
+                synthesis = self.synthesizer.synthesize(request.question, sources)
+                timings["synthesis_ms"] = int((time.perf_counter() - t1) * 1000)
+                consensus_summary = synthesis.answer
+                synthesis_mode = synthesis.mode
+                prompt_messages = getattr(synthesis, "messages", None)
+                if not prompt_messages:
+                    prompt_messages = build_consensus_messages(request.question, sources)
+                if is_abstention_answer(consensus_summary):
+                    abstained = True
+                    abstention_reason = "insufficient_context"
         else:
+            abstained = True
+            abstention_reason = "no_matching_articles"
             consensus_summary = NO_RESULTS_MESSAGE
             synthesis_mode = "no_results"
 
@@ -157,7 +192,7 @@ class QueryPipelineService:
             fact_check = self.fact_checker.check_and_rank(
                 request.question,
                 sources,
-                consensus_summary=consensus_summary if found else None,
+                consensus_summary=consensus_summary if (found and not abstained) else None,
             )
             timings["fact_check_ms"] = int((time.perf_counter() - t2) * 1000)
         else:
@@ -177,21 +212,31 @@ class QueryPipelineService:
         timings["total_ms"] = int((time.perf_counter() - total_start) * 1000)
         media_outlets = _summarize_media_outlets(sources)
         media_count = len(media_outlets)
-        raw_threshold = getattr(retrieval, "similarity_threshold", None)
-        threshold_used = (
-            float(raw_threshold)
-            if isinstance(raw_threshold, (int, float))
-            else (
-                request.similarity_threshold
-                if request.similarity_threshold is not None
-                else 0.40
-            )
+
+        explainability = build_explainability_summary(
+            request.question,
+            consensus_summary,
+            sources,
+            abstained=abstained,
+            abstention_reason=abstention_reason,
+            threshold_used=threshold_used,
         )
-        threshold_pct = round(((1.0 + max(-1.0, min(1.0, threshold_used))) / 2.0) * 100.0, 1)
+        retrieval_trace = build_retrieval_trace(
+            question=request.question,
+            retrieval=retrieval,
+            sources=sources,
+            threshold_used=threshold_used,
+            abstained=abstained,
+            synthesis_mode=synthesis_mode,
+            include_prompt=request.include_trace,
+            prompt_messages=prompt_messages,
+        )
 
         return QueryResponse(
             question=request.question,
             found=found,
+            abstained=abstained,
+            abstention_reason=abstention_reason,
             answer="\n\n".join(sections),
             consensus_summary=consensus_summary,
             synthesis_mode=synthesis_mode,
@@ -201,5 +246,7 @@ class QueryPipelineService:
             media_outlets=media_outlets,
             sources=sources,
             fact_check=fact_check,
+            explainability=explainability,
+            retrieval_trace=retrieval_trace,
             timings_ms=timings,
         )

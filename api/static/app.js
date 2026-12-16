@@ -52,6 +52,7 @@
   const similarityOutput = document.getElementById("similarity-output");
   const topArticlesInput = document.getElementById("top-articles");
   const includeFactCheckInput = document.getElementById("include-fact-check");
+  const includeTraceToggle = document.getElementById("include-trace-toggle");
 
   const topicSelect = document.getElementById("topic-select");
   const dateFromInput = document.getElementById("date-from");
@@ -82,6 +83,14 @@
   const synthesisModeBadge = document.getElementById("synthesis-mode-badge");
   const consensusText = document.getElementById("consensus-text");
   const mediaOutletsList = document.getElementById("media-outlets-list");
+  const explainabilityDetails = document.getElementById("explainability-details");
+  const explainKpis = document.getElementById("explain-kpis");
+  const explainMetricNote = document.getElementById("explain-metric-note");
+  const explainClaimsWrap = document.getElementById("explain-claims-wrap");
+  const explainClaimsList = document.getElementById("explain-claims-list");
+  const explainLimitationsList = document.getElementById("explain-limitations-list");
+  const traceSummaryBox = document.getElementById("trace-summary-box");
+  const tracePromptPreview = document.getElementById("trace-prompt-preview");
 
   const rankingSection = document.getElementById("ranking-section");
   const rankingTableBody = document.getElementById("ranking-table-body");
@@ -696,7 +705,9 @@
 
   function renderConsensusBlock(data) {
     synthesisModeBadge.textContent =
-      data.synthesis_mode === "llm"
+      data.synthesis_mode === "abstained" || data.abstained
+        ? "Abstención (sin base suficiente)"
+        : data.synthesis_mode === "llm"
         ? "Redacción LLM"
         : data.synthesis_mode === "extractive_fallback"
         ? "Resumen extractivo"
@@ -712,6 +723,101 @@
       )}% (${outlet.articles_count})</span>`;
       mediaOutletsList.appendChild(li);
     });
+  }
+
+  function renderExplainabilityBlock(data) {
+    if (!explainabilityDetails) return;
+    const exp = data.explainability;
+    const trace = data.retrieval_trace;
+
+    if (!exp && !trace) {
+      explainabilityDetails.classList.add("hidden");
+      return;
+    }
+    explainabilityDetails.classList.remove("hidden");
+    explainabilityDetails.open = Boolean(data.abstained);
+
+    if (exp) {
+      explainKpis.innerHTML = `
+        <div class="explain-kpi"><span>Respaldo (Groundedness)</span><strong>${Math.round(
+          (exp.groundedness_score || 0) * 100
+        )}%</strong></div>
+        <div class="explain-kpi"><span>Cobertura de citas</span><strong>${Math.round(
+          (exp.citation_coverage_ratio || 0) * 100
+        )}%</strong></div>
+        <div class="explain-kpi"><span>Solapamiento léxico</span><strong>${Math.round(
+          (exp.lexical_overlap_ratio || 0) * 100
+        )}%</strong></div>
+        <div class="explain-kpi"><span>Similitud media / máx.</span><strong>${Number(
+          exp.mean_source_similarity_pct || 0
+        ).toFixed(1)}% / ${Number(exp.max_source_similarity_pct || 0).toFixed(1)}%</strong></div>
+      `;
+      explainMetricNote.textContent = exp.relevance_metric_explanation || "";
+
+      explainClaimsList.innerHTML = "";
+      const claims = Array.isArray(exp.claim_supports) ? exp.claim_supports : [];
+      if (claims.length) {
+        explainClaimsWrap.classList.remove("hidden");
+        claims.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = `explain-claim-row ${item.supported ? "supported" : "unsupported"}`;
+          const cites = (item.cited_ids || []).length
+            ? item.cited_ids.map((id) => `<span class="digest-cite">[${escapeHtml(id)}]</span>`).join(" ")
+            : '<span class="meta-pill">Sin cita explícita</span>';
+          const scorePct = Math.round((item.support_score || 0) * 100);
+          li.innerHTML = `
+            <div class="explain-claim-text">${escapeHtml(item.claim_text)}</div>
+            <div class="explain-claim-meta">
+              <span>${cites}</span>
+              <span class="verdict-tag ${item.supported ? "good" : "warn"}">Soporte ${scorePct}%</span>
+            </div>
+          `;
+          explainClaimsList.appendChild(li);
+        });
+      } else {
+        explainClaimsWrap.classList.add("hidden");
+      }
+
+      explainLimitationsList.innerHTML = "";
+      const limits = Array.isArray(exp.limitations) ? exp.limitations : [];
+      if (limits.length) {
+        explainLimitationsList.classList.remove("hidden");
+        limits.forEach((lim) => {
+          const li = document.createElement("li");
+          li.textContent = lim;
+          explainLimitationsList.appendChild(li);
+        });
+      } else {
+        explainLimitationsList.classList.add("hidden");
+      }
+    }
+
+    if (trace) {
+      traceSummaryBox.classList.remove("hidden");
+      const stemsText = (trace.extracted_stems || []).join(", ") || "—";
+      const filtersText =
+        trace.filters_applied && Object.keys(trace.filters_applied).length
+          ? JSON.stringify(trace.filters_applied)
+          : "Ninguno";
+      traceSummaryBox.innerHTML = `
+        <h3 class="subsection-title">Traza de acceso a la base de conocimiento</h3>
+        <ol class="trace-steps">
+          <li><strong>Embedding:</strong> ${escapeHtml(trace.embedding_model)} (${trace.embedding_dims}d) · stems: <code>${escapeHtml(stemsText)}</code></li>
+          <li><strong>Búsqueda kNN (${escapeHtml(trace.es_index)}):</strong> ${trace.es_total_hits} hits → ${trace.hits_above_threshold} ≥ ${Number(trace.similarity_threshold_pct || 70).toFixed(1)}% → ${trace.hits_after_lexical_guard} tras guardia léxica → ${trace.selected_articles_count} seleccionados (filtros: <code>${escapeHtml(filtersText)}</code>)</li>
+          <li><strong>Síntesis:</strong> modo <code>${escapeHtml(trace.synthesis_mode)}</code>${trace.abstained ? " · abstención activada" : ""}</li>
+        </ol>
+      `;
+      if (trace.prompt_preview) {
+        tracePromptPreview.classList.remove("hidden");
+        tracePromptPreview.textContent = trace.prompt_preview;
+      } else {
+        tracePromptPreview.classList.add("hidden");
+        tracePromptPreview.textContent = "";
+      }
+    } else {
+      traceSummaryBox.classList.add("hidden");
+      tracePromptPreview.classList.add("hidden");
+    }
   }
 
   function renderRankingTable(fc) {
@@ -802,6 +908,14 @@
           </h3>
         </div>
         <p class="news-snippet">${escapeHtml(shortSnippet)}</p>
+        ${
+          Array.isArray(src.matched_terms) && src.matched_terms.length
+            ? `<div class="matched-terms-row">${src.matched_terms
+                .slice(0, 5)
+                .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
+                .join("")}</div>`
+            : ""
+        }
         <div class="news-card-footer">
           <span>${escapeHtml(authors)} · ${escapeHtml(dateStr)}</span>
           <div class="news-card-actions">
@@ -856,6 +970,7 @@
       similarity_threshold: Math.round((2 * (thresholdPct / 100) - 1) * 1000) / 1000,
       top_articles: Math.round(rawTopArticles),
       include_fact_check: includeFactCheckInput.checked,
+      include_trace: includeTraceToggle ? includeTraceToggle.checked : true,
     };
 
     const selectedMedia = getSelectedMedia();
@@ -908,6 +1023,7 @@
       renderVerdictBlock(body);
       renderRealityBlock(body.fact_check || {});
       renderConsensusBlock(body);
+      renderExplainabilityBlock(body);
       renderRankingTable(body.fact_check || {});
       renderSources(body.sources || []);
       resultsSection.classList.remove("hidden");

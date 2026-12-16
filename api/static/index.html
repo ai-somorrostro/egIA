@@ -216,6 +216,15 @@
                     />
                     <span>Contrastar con la herramienta de Google Fact Check</span>
                   </label>
+                  <label class="check-line">
+                    <input
+                      id="include-trace-toggle"
+                      name="include_trace"
+                      type="checkbox"
+                      checked
+                    />
+                    <span>Mostrar traza completa de acceso a la base de conocimiento</span>
+                  </label>
                 </div>
               </div>
             </div>
@@ -297,6 +306,23 @@
                 <h3 class="subsection-title">Medios que cubren esta noticia</h3>
                 <ul id="media-outlets-list" class="outlets-inline-list"></ul>
               </div>
+
+              <details id="explainability-details" class="factcheck-details explainability-details">
+                <summary id="explainability-summary-btn">
+                  ¿Por qué esta respuesta? · Relevancia, citas y traza RAG
+                </summary>
+                <div class="explain-body">
+                  <div id="explain-kpis" class="explain-kpis"></div>
+                  <p id="explain-metric-note" class="prose-note"></p>
+                  <div id="explain-claims-wrap" class="explain-subblock hidden">
+                    <h3 class="subsection-title">Soporte por afirmación</h3>
+                    <ul id="explain-claims-list" class="explain-claims-list"></ul>
+                  </div>
+                  <ul id="explain-limitations-list" class="explain-limitations hidden"></ul>
+                  <div id="trace-summary-box" class="trace-box hidden"></div>
+                  <pre id="trace-prompt-preview" class="trace-prompt-pre hidden"></pre>
+                </div>
+              </details>
             </article>
 
             <div class="dossier-right-col">
