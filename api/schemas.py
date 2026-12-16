@@ -245,6 +245,10 @@ class QueryResponse(BaseModel):
     found: bool
     abstained: bool = False
     abstention_reason: str | None = None
+    ai_notice: str = (
+        "Estás hablando con un asistente de IA. Puede cometer errores. "
+        "Contrasta siempre la información con las fuentes originales."
+    )
     answer: str
     consensus_summary: str
     synthesis_mode: Literal["llm", "extractive_fallback", "no_results", "abstained"]

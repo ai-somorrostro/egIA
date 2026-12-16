@@ -279,6 +279,15 @@
               </fieldset>
             </div>
           </form>
+
+          <p id="ai-disclosure-banner" class="ai-disclosure-banner" role="note">
+            <span>
+              Estás hablando con un asistente de IA. Puede cometer errores. Contrasta siempre la información con las fuentes originales.
+            </span>
+            <button type="button" id="privacy-open-btn" class="text-btn">
+              Aviso de privacidad y fuentes
+            </button>
+          </p>
         </div>
 
         <section
@@ -449,6 +458,15 @@
               </button>
             </div>
           </form>
+
+          <p id="ai-disclosure-banner" class="ai-disclosure-banner" role="note">
+            <span>
+              Estás hablando con un asistente de IA. Puede cometer errores. Contrasta siempre la información con las fuentes originales.
+            </span>
+            <button type="button" id="privacy-open-btn" class="text-btn">
+              Aviso de privacidad y fuentes
+            </button>
+          </p>
         </div>
 
         <div id="daily-status" class="status-banner hidden" role="status" aria-live="polite"></div>
@@ -511,6 +529,15 @@
               </button>
             </div>
           </form>
+
+          <p id="ai-disclosure-banner" class="ai-disclosure-banner" role="note">
+            <span>
+              Estás hablando con un asistente de IA. Puede cometer errores. Contrasta siempre la información con las fuentes originales.
+            </span>
+            <button type="button" id="privacy-open-btn" class="text-btn">
+              Aviso de privacidad y fuentes
+            </button>
+          </p>
         </div>
 
         <div id="search-status" class="status-banner hidden" role="status" aria-live="polite"></div>
@@ -614,6 +641,39 @@
               Abrir en el medio original →
             </a>
           </footer>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="privacy-modal" class="article-modal" aria-labelledby="privacy-modal-title">
+      <div class="modal-shell">
+        <header class="modal-header">
+          <div class="modal-meta-badges">
+            <span class="mini-tag">RGPD y Transparencia IA</span>
+          </div>
+          <button
+            type="button"
+            id="privacy-close-btn"
+            class="icon-btn modal-close-btn"
+            aria-label="Cerrar aviso de privacidad"
+          >
+            Cerrar ✕
+          </button>
+        </header>
+        <div id="privacy-modal-body" class="modal-body">
+          <h2 id="privacy-modal-title" class="modal-title">Aviso de privacidad y uso de fuentes</h2>
+          <p class="prose-copy">
+            <strong>Transparencia de IA:</strong> Estás hablando con un asistente de IA. Puede cometer errores. Contrasta siempre la información con las fuentes originales.
+          </p>
+          <p class="prose-copy">
+            <strong>Qué datos tratamos:</strong> Las consultas enviadas se filtran automáticamente para eliminar datos personales (correos, teléfonos, DNI/NIE, IBAN e IP) antes de su registro técnico. No se almacenan direcciones IP en claro ni identificadores personales.
+          </p>
+          <p class="prose-copy">
+            <strong>Finalidad, plazo y responsable:</strong> Los registros técnicos anonimizados se conservan un máximo de <strong>30 días</strong> para depuración y mejora del servicio, tras lo cual se eliminan mediante purga automática. Responsable del tratamiento: Equipo egIA (Centro de Formación Somorrostro). Derechos de acceso, rectificación y supresión disponibles ante el responsable.
+          </p>
+          <p class="prose-copy">
+            <strong>Fuentes periodísticas:</strong> El asistente muestra únicamente extractos breves y enlaces directos al medio original, sin reproducir artículos completos en el chat.
+          </p>
         </div>
       </div>
     </dialog>
