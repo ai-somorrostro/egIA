@@ -20,6 +20,7 @@ from evaluation.benchmark.prompts import (
     HARRIER_QUERY_INSTRUCTION,
     format_text,
 )
+from evaluation.benchmark.production_baseline import evaluate, prepare_chunks
 from evaluation.benchmark.ranking import rank_candidates
 from evaluation.benchmark.retrieval import (
     CalibrationError,
@@ -89,6 +90,57 @@ class BenchmarkPromptTests(unittest.TestCase):
         )
         adapter.close()
         self.assertEqual(calls, [60])
+
+
+class ProductionBaselineTests(unittest.TestCase):
+    def test_prepares_contextualized_chunks_and_checks_snapshot_hash(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            raw = b'---\ntitle: "Titular"\n---\n\nTexto del articulo.\n'
+            (root / "data" / "article.md").write_bytes(raw)
+            article = {
+                "source_paths": ["article.md"],
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+            with patch("evaluation.benchmark.production_baseline.PROJECT_ROOT", root):
+                chunks = prepare_chunks({"article": article})
+                self.assertEqual(chunks[0]["article_id"], "article")
+                self.assertIn("Titular", chunks[0]["text"])
+                with self.assertRaisesRegex(ValueError, "differs from snapshot"):
+                    prepare_chunks({"article": {**article, "sha256": "wrong"}})
+
+    def test_scores_evaluation_partition_with_separate_query_and_passage_roles(self) -> None:
+        calls = []
+
+        class FakeClient:
+            config = SimpleNamespace(model="local", dims=1024, input_format="prefix")
+
+            def embed_texts(self, texts, *, role):
+                calls.append((role, list(texts)))
+                return [[1.0, 0.0] if text != "other" else [0.0, 1.0] for text in texts]
+
+        data = {
+            "snapshot_id": "snapshot",
+            "articles": {"a": {}, "b": {}},
+            "queries": [{"query_id": "q", "text": "query"}],
+            "query_partitions": {"q": "evaluation"},
+            "judgments": [
+                {"query_id": "q", "article_id": "a", "relevance": 1, "review_status": "ai_reviewed"},
+                {"query_id": "q", "article_id": "b", "relevance": 0, "review_status": "ai_reviewed"},
+            ],
+        }
+        chunks = [
+            {"article_id": "a", "chunk_id": "a:0", "text": "document"},
+            {"article_id": "b", "chunk_id": "b:0", "text": "other"},
+        ]
+        result = evaluate(data, chunks, FakeClient(), batch_size=1, pause_seconds=0)
+        self.assertEqual([call[0] for call in calls], ["passage", "passage", "query"])
+        self.assertEqual(result["rankings"]["q"][0]["article_id"], "a")
+        self.assertEqual(
+            result["metrics"]["ai_reviewed"]["macro_metrics_over_queries_with_relevant_judgments"]["ndcg_at_10"],
+            1.0,
+        )
 
 
 class AiOnlyMatrixTests(unittest.TestCase):
