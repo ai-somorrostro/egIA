@@ -31,6 +31,31 @@ y se detiene al terminar.
 Si el puerto ya está ocupado o un candidato falla, el informe registra el
 error, continúa con los otros candidatos y marca la comparación como parcial.
 
+### Similitud Nemotron a 1024 dimensiones
+
+Para evaluar el modelo ya servido en `127.0.0.1:8000`, sin cargar otro modelo
+ni escribir en Elasticsearch:
+
+```bash
+python3 -m evaluation.benchmark.production_baseline \
+  --output evaluation/results/production-1024.json
+```
+
+El comando usa el cliente de producción con prefijos `passage:`/`query:`,
+truncamiento y normalización a 1024 dimensiones, el limpiador y el chunker
+de producción, y similitud coseno exacta con máximo por artículo. Procesa los
+fragmentos en lotes pequeños y no sobrescribe resultados existentes. Requiere
+el servicio local de embeddings disponible; consulta su uso compartido antes
+de ejecutarlo.
+
+Esta es una aproximación offline, **no una evaluación integral de producción**:
+parte de los Markdown de la instantánea, no del Parquet de ingesta, y no
+reproduce la separación de directos ni las exclusiones de ingesta, Elasticsearch
+HNSW, el umbral, el filtro léxico o la diversidad de medios. Sus métricas
+utilizan la matriz AI-only y únicamente consultas de evaluación. Tampoco son
+directamente comparables con el benchmark histórico, que usa otro chunking,
+formato de entrada y 4096 dimensiones.
+
 Para ejecutar un ejemplo corto, limitado a la partición de calibración y a un
 subconjunto pequeño de artículos:
 
