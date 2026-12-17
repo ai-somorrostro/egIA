@@ -7,12 +7,13 @@ import re
 import unicodedata
 from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
 from api.config import RAGConfig
 from api.schemas import SourceArticle, SourceChunk
+from api.services.explainability import compute_matched_terms
 from rag.embeddings import VLLMEmbeddingClient
 from storage.elastic.sync import ElasticConfig
 from storage.postgres.db import PostgresConfig, get_connection
@@ -40,12 +41,19 @@ DEFAULT_MEDIA_DISPLAY_NAMES: dict[str, str] = {
 
 @dataclass(frozen=True, slots=True)
 class RetrievalResult:
-    """Retrieved news articles and query vector."""
+    """Retrieved news articles, query vector, and retrieval trace metadata."""
 
     query_vector: list[float]
     articles: list[SourceArticle]
     total_hits: int
     similarity_threshold: float = 0.80
+    extracted_stems: list[str] = field(default_factory=list)
+    hits_above_threshold: int = 0
+    hits_after_lexical_guard: int = 0
+    filters_applied: dict[str, Any] = field(default_factory=dict)
+    es_index: str = "egia-articles-chunks"
+    embedding_model: str = "vLLM embeddings"
+    embedding_dims: int = 1024
 
 
 _QUERY_TOKEN_RE = re.compile(r"[a-z0-9áéíóúüñ]{4,}", re.IGNORECASE)
@@ -162,30 +170,34 @@ def _select_diverse_articles(
     limit: int,
     prefer_media_diversity: bool,
 ) -> list[tuple[str, float, list[dict[str, Any]]]]:
+    """Select top-k articles using round-robin outlet diversification when enabled."""
     if len(ranked_groups) <= limit or not prefer_media_diversity:
         return ranked_groups[:limit]
 
+    buckets: dict[str, list[tuple[str, float, list[dict[str, Any]]]]] = defaultdict(list)
+    outlet_order: list[str] = []
+    for entry in ranked_groups:
+        media_slug = str(entry[2][0]["_source"].get("media") or "unknown").strip().lower() or "unknown"
+        if media_slug not in buckets:
+            outlet_order.append(media_slug)
+        buckets[media_slug].append(entry)
+
     selected: list[tuple[str, float, list[dict[str, Any]]]] = []
-    seen_articles: set[str] = set()
-    seen_media: set[str] = set()
+    idx_by_outlet: dict[str, int] = {m: 0 for m in outlet_order}
 
-    for entry in ranked_groups:
-        article_id, _, chunks = entry
-        media_slug = str(chunks[0]["_source"].get("media") or "").strip().lower()
-        if media_slug and media_slug not in seen_media:
-            selected.append(entry)
-            seen_articles.add(article_id)
-            seen_media.add(media_slug)
-            if len(selected) >= limit:
-                return selected
-
-    for entry in ranked_groups:
-        article_id = entry[0]
-        if article_id not in seen_articles:
-            selected.append(entry)
-            seen_articles.add(article_id)
-            if len(selected) >= limit:
-                break
+    while len(selected) < limit:
+        progressed = False
+        for media_slug in outlet_order:
+            pos = idx_by_outlet[media_slug]
+            items = buckets[media_slug]
+            if pos < len(items):
+                selected.append(items[pos])
+                idx_by_outlet[media_slug] = pos + 1
+                progressed = True
+                if len(selected) >= limit:
+                    break
+        if not progressed:
+            break
 
     return selected
 
@@ -268,12 +280,34 @@ class SemanticRetriever:
         if filters:
             knn_body["filter"] = filters[0] if len(filters) == 1 else {"bool": {"filter": filters}}
 
+        filters_applied: dict[str, Any] = {}
+        if media:
+            filters_applied["media"] = [m.strip().lower() for m in media if m and m.strip()]
+        if topic and topic.strip():
+            filters_applied["topic"] = topic.strip().lower()
+        if date_from:
+            filters_applied["date_from"] = date_from.isoformat()
+        if date_to:
+            filters_applied["date_to"] = date_to.isoformat()
+
+        emb_cfg = getattr(self.embedding_client, "config", None)
+        emb_model = str(getattr(emb_cfg, "model", None) or "vLLM embeddings")
+        emb_dims = int(getattr(emb_cfg, "dims", None) or len(query_vector) or 1024)
+        question_stems = _extract_query_stems(question)
+
         if not self.es_client.indices.exists(index=self.es_config.index_name):
             return RetrievalResult(
                 query_vector=query_vector,
                 articles=[],
                 total_hits=0,
                 similarity_threshold=threshold,
+                extracted_stems=question_stems,
+                hits_above_threshold=0,
+                hits_after_lexical_guard=0,
+                filters_applied=filters_applied,
+                es_index=self.es_config.index_name,
+                embedding_model=emb_model,
+                embedding_dims=emb_dims,
             )
 
         response = self.es_client.search(
@@ -286,6 +320,7 @@ class SemanticRetriever:
 
         chunks_by_article: dict[str, list[dict[str, Any]]] = defaultdict(list)
         seen_chunk_ids: set[str] = set()
+        hits_above_threshold = 0
         for hit in hits:
             src = hit.get("_source") or {}
             article_id = str(src.get("article_id") or "").strip()
@@ -296,6 +331,7 @@ class SemanticRetriever:
             cosine_score = _es_cosine_score(hit.get("_score"))
             if cosine_score < threshold:
                 continue
+            hits_above_threshold += 1
             chunks_by_article[article_id].append(
                 {
                     "_source": src,
@@ -312,9 +348,15 @@ class SemanticRetriever:
                 articles=[],
                 total_hits=len(hits),
                 similarity_threshold=threshold,
+                extracted_stems=question_stems,
+                hits_above_threshold=hits_above_threshold,
+                hits_after_lexical_guard=0,
+                filters_applied=filters_applied,
+                es_index=self.es_config.index_name,
+                embedding_model=emb_model,
+                embedding_dims=emb_dims,
             )
 
-        question_stems = _extract_query_stems(question)
         ranked_groups: list[tuple[str, float, list[dict[str, Any]]]] = []
         for article_id, article_chunks in chunks_by_article.items():
             ordered_chunks = sorted(
@@ -332,12 +374,20 @@ class SemanticRetriever:
                 continue
             ranked_groups.append((article_id, max_score, ordered_chunks))
 
+        hits_after_lexical = len(ranked_groups)
         if not ranked_groups:
             return RetrievalResult(
                 query_vector=query_vector,
                 articles=[],
                 total_hits=len(hits),
                 similarity_threshold=threshold,
+                extracted_stems=question_stems,
+                hits_above_threshold=hits_above_threshold,
+                hits_after_lexical_guard=0,
+                filters_applied=filters_applied,
+                es_index=self.es_config.index_name,
+                embedding_model=emb_model,
+                embedding_dims=emb_dims,
             )
 
         ranked_groups.sort(key=lambda item: (-item[1], item[0]))
@@ -380,6 +430,12 @@ class SemanticRetriever:
                 )
                 for chunk in ordered_chunks
             ]
+            resolved_title = str(meta.get("title") or lead_src.get("title") or "").strip()
+            matched_terms = compute_matched_terms(
+                question,
+                resolved_title,
+                [c.chunk_text for c in source_chunks],
+            )
             sources.append(
                 SourceArticle(
                     citation_id=f"P{idx}",
@@ -387,12 +443,13 @@ class SemanticRetriever:
                     media=media_slug,
                     media_display_name=media_display,
                     authors=authors,
-                    title=str(meta.get("title") or lead_src.get("title") or "").strip(),
+                    title=resolved_title,
                     url=str(meta.get("url") or lead_src.get("url") or "").strip(),
                     published_at=published_at,
                     topic=str(meta.get("topic") or lead_src.get("topic") or "").strip(),
                     section=meta.get("section") or lead_src.get("section"),
                     score=max_score,
+                    matched_terms=matched_terms,
                     snippet=_clean_snippet_markdown(source_chunks[0].chunk_text),
                     chunks=source_chunks,
                 )
@@ -403,4 +460,11 @@ class SemanticRetriever:
             articles=sources,
             total_hits=len(hits),
             similarity_threshold=threshold,
+            extracted_stems=question_stems,
+            hits_above_threshold=hits_above_threshold,
+            hits_after_lexical_guard=hits_after_lexical,
+            filters_applied=filters_applied,
+            es_index=self.es_config.index_name,
+            embedding_model=emb_model,
+            embedding_dims=emb_dims,
         )
