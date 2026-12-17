@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "reviewer": "Copilot, lectura de artículos locales",
+  "limitations": "Agrupación parcial; no demuestra que los demás artículos no compartan eventos.",
+  "groups": [
+    {
+      "event_id": "desalojo-acampada-plaza-catalunya-2026",
+      "article_ids": [
+        "sha256:0645c9c8f5a1936dad4fbd2fb4326e1ca7a7925a6823fd8a23e046c8e8e5c58f",
+        "sha256:af19ad14e61759cffd476c27e51f2747e175c0dee78202b75123fefea3d425e0"
+      ],
+      "evidence": "Ambos artículos informan del desalojo de la plaza de Catalunya el 16 de noviembre después de 47 días de acampada."
+    }
+  ]
+}

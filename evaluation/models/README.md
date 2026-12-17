@@ -60,6 +60,25 @@ Puede cambiarse el directorio con
 `--cache-dir /ruta/externa`. El comando falla explícitamente si falta un archivo
 o si no coincide el SHA-256. No añadas pesos, índices ni tokens al repositorio.
 
+## Preparación del ajuste
+
+`train_nemotron.py` contiene un entrenador para tripletes revisados y
+`train_nemotron_synthetic.py` permanece limitado a texto sintético. El
+entrenador real se puede validar sin cargar el checkpoint ni usar GPU; el
+comando y los artefactos de la muestra están documentados en el
+[README del dataset](../dataset/README.md#entrenador-real-todavía-bloqueado).
+El ajuste ordinario requiere tripletes marcados `human_approved`, autorización
+explícita de GPU, paridad de inferencia confirmada y una elección verificada de
+formato de entrada y activación de pooling. Existe una modalidad separada para
+un piloto autorizado con etiquetas de IA y paridad limitada al runtime local;
+conserva esa procedencia y no autoriza el despliegue. El checkpoint y las
+dependencias deben estar instalados localmente; el entrenador no descarga pesos.
+
+La muestra v6 actual continúa como candidata asistida por IA, la paridad con
+vLLM servido no está demostrada y no hay test prospectivo independiente. No
+presentar validation como evaluación de calidad ni desplegar el checkpoint del
+piloto sin resolver esas limitaciones.
+
 ## Entornos aislados y versiones verificadas
 
 Se usó Python 3.12.3, `uv` 0.13.10 y entornos separados bajo
