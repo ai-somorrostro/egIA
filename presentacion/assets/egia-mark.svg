@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 36" width="132" height="36" role="img" aria-label="egIA">
+  <circle cx="10" cy="18" r="5.5" fill="#084c61"/>
+  <circle cx="25" cy="18" r="5.5" fill="#e3b505"/>
+  <circle cx="40" cy="18" r="5.5" fill="#db504a"/>
+  <text x="56" y="25" font-family="'Space Grotesk', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.03em" fill="#072833">eg<tspan fill="#084c61">IA</tspan></text>
+</svg>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <title>egIA — Mejoras 16–17 diciembre 2026</title>
+    <link rel="icon" href="./assets/egia-mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+
+    <!-- Tipografías editoriales y monoespaciada con ligaduras -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- reveal.js 5.1.0 núcleo -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"
+    />
+
+    <!-- Tema alineado con api/static/styles.css -->
+    <link rel="stylesheet" href="./css/theme.css?v=20261217-4" />
+  </head>
+  <body>
+    <!-- Cinta de 5 colores oficial del portal web egIA -->
+    <div class="palette-ribbon" aria-hidden="true">
+      <span class="seg-dark-teal"></span>
+      <span class="seg-tropical-teal"></span>
+      <span class="seg-blue-slate"></span>
+      <span class="seg-saffron"></span>
+      <span class="seg-rosy-copper"></span>
+    </div>
+
+    <div class="reveal">
+      <div class="slides">
+        <!-- ================================================================
+             SLIDE 1 — PORTADA
+             ================================================================ -->
+        <section data-auto-animate>
+          <div class="slide-meta">
+            <img src="./assets/egia-mark.svg" alt="egIA" height="36" />
+            <span class="meta-tag">16–17 DIC 2026 · DEVELOP</span>
+          </div>
+
+          <div class="slide-body">
+            <span class="kicker">Factchecking AI powered</span>
+            <h1 data-id="hero-title">
+              Del prototipo al<br />sistema <span class="accent">verificable</span>.
+            </h1>
+            <div class="editorial-rule" data-id="hero-rule"></div>
+            <p class="lead">
+              Lo que ha cambiado en <strong>egIA</strong> en las últimas 48 horas.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span><span class="live-dot"></span>Rama: develop + PRs #74–#79</span>
+            <span>Pulsa S para notas de orador</span>
+          </div>
+
+          <aside class="notes">
+            Bienvenida rápida. En las últimas 48 horas hemos pasado de tener piezas sueltas que funcionaban a cerrar el ciclo completo de producción, observabilidad, seguridad, evaluación y experimentación de embeddings.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2 — GANCHO (CIFRA GIGANTE)
+             ================================================================ -->
+        <section data-auto-animate>
+          <div class="slide-meta">
+            <span class="kicker">01 · CONTEXTO</span>
+            <span class="meta-tag">ÚLTIMAS 48 HORAS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 data-id="hero-title">No bastaba con responder.</h2>
+            <div class="editorial-rule" data-id="hero-rule"></div>
+
+            <div class="stat-hero">
+              <div class="stat-number" data-count-to="13">0</div>
+              <div class="stat-unit">ramas de mejora<br />integradas</div>
+            </div>
+
+            <p class="lead fragment fade-up" data-fragment-index="1">
+              Había que <strong>medirlo</strong>, <strong>protegerlo</strong> y <strong>auditar sus límites</strong>.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span>Infraestructura · Datos · RAG · Embeddings · Legal</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Entre ayer y hoy se han integrado 13 ramas de mejora: arquitectura GPU, fiabilidad de streaming, benchmarks de escritura en Postgres, explicabilidad y guardrails del RAG, evaluación E2E y, hoy mismo, el piloto de fine-tuning de Nemotron, la prueba de Nomic en vLLM y el análisis legal de fuentes.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3 — ARQUITECTURA DESACOPLADA (DIAGRAMA SVG ANIMADO)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">02 · INFRAESTRUCTURA</span>
+            <span class="meta-tag">PR #74 · PR #75</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Tres nodos, cero acoplamiento</h2>
+
+            <svg
+              class="diagram-svg"
+              viewBox="0 0 1740 340"
+              role="img"
+              aria-label="Arquitectura desacoplada en nodos Ingesta, API y GPU"
+            >
+              <!-- Nodo Ingesta -->
+              <rect x="10" y="50" width="500" height="240" fill="#ffffff" stroke="#d0dfe4" stroke-width="2" />
+              <rect x="10" y="50" width="500" height="6" fill="#084c61" />
+              <text x="42" y="114" fill="#084c61" font-family="JetBrains Mono" font-size="17" font-weight="600">DOCKER-COMPOSE.INGEST</text>
+              <text x="42" y="176" fill="#072833" font-family="Space Grotesk" font-size="31" font-weight="700">Ingesta &amp; Datos</text>
+              <text x="42" y="228" fill="#4f6d7a" font-family="Plus Jakarta Sans" font-size="20">Kafka · Prefect · Polars</text>
+
+              <!-- Flecha 1 -> 2 -->
+              <line class="svg-line" x1="510" y1="170" x2="602" y2="170" stroke="#084c61" stroke-width="3" />
+              <polygon points="602,161 620,170 602,179" fill="#084c61" />
+
+              <!-- Nodo API -->
+              <rect x="620" y="50" width="500" height="240" fill="#ffffff" stroke="#d0dfe4" stroke-width="2" />
+              <rect x="620" y="50" width="500" height="6" fill="#56a3a6" />
+              <text x="652" y="114" fill="#084c61" font-family="JetBrains Mono" font-size="17" font-weight="600">DOCKER-COMPOSE.API</text>
+              <text x="652" y="176" fill="#072833" font-family="Space Grotesk" font-size="31" font-weight="700">API &amp; RAG</text>
+              <text x="652" y="228" fill="#4f6d7a" font-family="Plus Jakarta Sans" font-size="20">Retrieval · Guardrails · UI</text>
+
+              <!-- Flecha 2 -> 3 -->
+              <line class="svg-line" x1="1120" y1="170" x2="1212" y2="170" stroke="#084c61" stroke-width="3" />
+              <polygon points="1212,161 1230,170 1212,179" fill="#084c61" />
+
+              <!-- Nodo GPU -->
+              <rect x="1230" y="50" width="500" height="240" fill="#ffffff" stroke="#084c61" stroke-width="2.5" />
+              <rect x="1230" y="50" width="500" height="6" fill="#db504a" />
+              <text x="1262" y="114" fill="#db504a" font-family="JetBrains Mono" font-size="17" font-weight="600">DOCKER-COMPOSE.GPU</text>
+              <text x="1262" y="176" fill="#072833" font-family="Space Grotesk" font-size="31" font-weight="700">Inferencia GPU</text>
+              <text x="1262" y="228" fill="#4f6d7a" font-family="Plus Jakarta Sans" font-size="20">vLLM Embeddings + LLM</text>
+            </svg>
+
+            <p class="lead fragment fade-up" data-fragment-index="1">
+              Misma aplicación en <strong>un solo host</strong> o en <strong>máquinas separadas</strong>.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span>docker-compose.{ingest,api,gpu}.yml</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Antes teníamos un docker-compose monolítico de casi 400 líneas. Ahora está desacoplado en tres stacks independientes: ingestión, API y GPU. Permite correr los modelos en un servidor con A800 mientras API o ingesta corren en otra máquina.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 4 — CÓDIGO 1: RESALTADO POR PASOS (VRAM Y OFFLOADING)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">02 · INFRAESTRUCTURA</span>
+            <span class="meta-tag">CÓDIGO · RESALTADO POR PASOS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">VRAM bajo control dinámico</h2>
+
+            <div>
+              <div class="code-label">
+                <span>docker-compose.gpu.yml</span>
+                <span class="badge">offloading + límites por entorno</span>
+              </div>
+              <pre><code class="language-yaml" data-trim data-noescape data-line-numbers="1-5" data-highlight-steps="1-5|6-9|10-11">
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command:
+      - ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
+      - --max-num-seqs
+      - "${VLLM_MAX_NUM_SEQS:-32}"
+      - --cpu-offload-gb
+      - "${VLLM_CPU_OFFLOAD_GB:-6}"
+      - --gpu-memory-utilization
+      - "${VLLM_GPU_MEMORY_UTILIZATION:-0.33}"
+              </code></pre>
+              <span class="fragment" data-code-step aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
+              <span class="fragment" data-code-step aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Desacoplamiento sin reescribir servicios</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Paso 1: fijamos el modelo de embeddings por variable de entorno. Paso 2: limitamos secuencias concurrentes y activamos offloading a RAM CPU (6 GB por defecto) para evitar OOM al compartir GPU. Paso 3: ajustamos la reserva de VRAM al 33%.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 5 — PIPELINE DE DATOS (KAFKA · PREFECT · POLARS)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">03 · PIPELINE DE DATOS</span>
+            <span class="meta-tag">KAFKA · PREFECT · POLARS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Del caos al contrato</h2>
+
+            <div class="grid-asym">
+              <ul class="clean-list">
+                <li class="fragment fade-up" data-fragment-index="1">
+                  <span class="idx">01</span>
+                  <span><strong>Kafka fiable:</strong> entrega confirmada, Pydantic v1.0 y DLQ.</span>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="2">
+                  <span class="idx">02</span>
+                  <span><strong>Prefect acotado:</strong> etapas <span class="mono">raw → cleaned</span> con reintentos.</span>
+                </li>
+                <li class="fragment fade-up" data-fragment-index="3">
+                  <span class="idx">03</span>
+                  <span><strong>Polars Quality:</strong> umbrales automáticos por ejecución.</span>
+                </li>
+              </ul>
+
+              <svg
+                class="diagram-svg"
+                viewBox="0 0 880 390"
+                role="img"
+                aria-label="Flujo Kafka con DLQ hacia Prefect y Polars"
+              >
+                <!-- Caja Kafka -->
+                <rect x="10" y="24" width="400" height="130" fill="#ffffff" stroke="#d0dfe4" stroke-width="2" />
+                <rect x="10" y="24" width="400" height="5" fill="#084c61" />
+                <text x="34" y="68" fill="#084c61" font-family="JetBrains Mono" font-size="16" font-weight="600">RAW.ARTICLES</text>
+                <text x="34" y="112" fill="#072833" font-family="Space Grotesk" font-size="22" font-weight="700">Producer idempotente</text>
+
+                <!-- Flecha Kafka -> Prefect -->
+                <line class="svg-line" x1="410" y1="89" x2="454" y2="89" stroke="#084c61" stroke-width="3" />
+                <polygon points="454,81 470,89 454,97" fill="#084c61" />
+
+                <!-- Línea Kafka -> DLQ -->
+                <line class="svg-line" x1="210" y1="154" x2="210" y2="230" stroke="#db504a" stroke-width="2.5" stroke-dasharray="8 6" />
+                <polygon points="202,226 210,240 218,226" fill="#db504a" />
+
+                <!-- Caja Prefect + Polars -->
+                <rect x="470" y="24" width="400" height="130" fill="#ffffff" stroke="#d0dfe4" stroke-width="2" />
+                <rect x="470" y="24" width="400" height="5" fill="#56a3a6" />
+                <text x="494" y="68" fill="#084c61" font-family="JetBrains Mono" font-size="16" font-weight="600">PREFECT + POLARS</text>
+                <text x="494" y="112" fill="#072833" font-family="Space Grotesk" font-size="22" font-weight="700">Validación y limpieza</text>
+
+                <!-- Caja DLQ -->
+                <rect x="10" y="240" width="400" height="126" fill="#ffffff" stroke="#db504a" stroke-width="2" />
+                <text x="34" y="286" fill="#db504a" font-family="JetBrains Mono" font-size="16" font-weight="600">DEAD LETTER QUEUE</text>
+                <text x="34" y="326" fill="#4f6d7a" font-family="Plus Jakarta Sans" font-size="19">Payloads rotos aislados</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>pipeline/streaming/schemas.py · pipeline/processing/quality.py</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            La ingesta ya no falla en silencio. Cada evento lleva un esquema Pydantic versionado (1.0) con hash determinista de URL; si un mensaje viene roto, se desvía a Dead Letter Queue sin parar el flujo. Prefect orquesta etapas acotadas con reintentos y Polars valida calidad por run.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 6 — BENCHMARK REAL POSTGRES (BARRAS ANIMADAS)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">03 · RENDIMIENTO POSTGRESQL</span>
+            <span class="meta-tag">DATOS REALES · BENCHMARK 16 DIC</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">
+              <span class="accent" data-count-to="5.8" data-decimals="1" data-locale="es" data-suffix="×">0×</span> más rápido con COPY
+            </h2>
+
+            <div class="bench-list">
+              <div class="bench-row is-best">
+                <span class="bench-name">copy (1k)</span>
+                <div class="bench-track"><div class="bench-fill" style="--fill: 100%; --d: 0;"></div></div>
+                <span class="bench-val">26.983 filas/s</span>
+              </div>
+              <div class="bench-row is-best">
+                <span class="bench-name">copy_then_indexes (100k)</span>
+                <div class="bench-track"><div class="bench-fill" style="--fill: 92%; --d: 1;"></div></div>
+                <span class="bench-val">24.759 filas/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">executemany (1k)</span>
+                <div class="bench-track"><div class="bench-fill" style="--fill: 80%; --d: 2;"></div></div>
+                <span class="bench-val">21.496 filas/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">batch_values (1k)</span>
+                <div class="bench-track"><div class="bench-fill" style="--fill: 50%; --d: 3;"></div></div>
+                <span class="bench-val">13.625 filas/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">row_by_row (1k)</span>
+                <div class="bench-track"><div class="bench-fill" style="--fill: 17%; --d: 4;"></div></div>
+                <span class="bench-val">4.671 filas/s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>benchmarks/results/20261216T165709Z/bench_postgres_write.csv</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Medimos seis estrategias reales contra Postgres (hasta 100.000 filas con 3 repeticiones). Pasar de inserción fila a fila (4.671 filas/s) a COPY multiplica por 5,8 el rendimiento (26.983 filas/s). En cargas masivas de 100k filas, crear los índices después del COPY mantiene 24.759 filas/s.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 7 — CÓDIGO 2: EXPLICABILIDAD (RESALTADO POR PASOS)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">04 · RAG EXPLICABLE</span>
+            <span class="meta-tag">CÓDIGO · RESALTADO POR PASOS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Cada afirmación, su evidencia</h2>
+
+            <div>
+              <div class="code-label">
+                <span>api/services/explainability.py</span>
+                <span class="badge">groundedness + soporte por cita</span>
+              </div>
+              <pre><code class="language-python" data-trim data-noescape data-line-numbers="1-4" data-highlight-steps="1-4|6-9|11-14">
+supports = (
+    [] if abstained
+    else extract_claim_supports(summary, sources)
+)
+
+groundedness = round(
+    sum(1 for c in supports if c.supported)
+    / len(supports), 3
+)
+
+citation_cov = round(
+    sum(1 for c in supports if c.cited_ids)
+    / len(supports), 3
+)
+              </code></pre>
+              <span class="fragment" data-code-step aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
+              <span class="fragment" data-code-step aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Traza ES + cobertura léxica + ratio de citas</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            El chatbot ya no devuelve solo texto generado. Paso 1: si no hubo abstención, extraemos cada afirmación y comprobamos si está respaldada por los fragmentos citados. Paso 2: calculamos el score de groundedness real. Paso 3: medimos qué proporción de frases tiene cita explícita [P1], [P2]…
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 8 — RESPIRO VISUAL: ABSTENCIÓN + DEMO CLI
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">04 · VERIFICACIÓN Y DEMO</span>
+            <span class="meta-tag">DEMO_CHAT.PY</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Saber cuándo callar</h2>
+
+            <!-- [IMG: Captura real de la Web UI de egIA mostrando traza de recuperación, groundedness y abstención explícita] -->
+            <div class="capture-frame anim-delay-1">
+              <div class="term-head">
+                <span>$ python scripts/demo_chat.py</span>
+                <span class="term-accent">CASO 3 · SIN COBERTURA</span>
+              </div>
+              <div><strong>Pregunta:</strong> "¿Precio exacto del bitcoin en Tokio en diciembre de 2030?"</div>
+              <div><strong>Traza KB:</strong> es_hits=12 | &gt;umbral=2 | guardia_lex=0 | seleccionados=0</div>
+              <div><strong>Estado:</strong> <span class="term-accent">abstained=true</span> · groundedness=0.0</div>
+              <div><strong>Respuesta:</strong> "No dispongo de información suficiente en las noticias recopiladas."</div>
+            </div>
+
+            <p class="lead fragment fade-up" data-fragment-index="1">
+              Evaluado con <strong>RAG Triad</strong>, BLEU/ROUGE y <strong>acuerdo humano</strong>.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span>scripts/demo_chat.py · evaluation/e2e/</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Este es un caso real de nuestra demo reproducible. Aunque Elasticsearch devuelva vecinos próximos, si la guardia léxica filtra a cero artículos relevantes, el sistema activa abstención explícita en lugar de alucinar. Todo esto queda medido en la suite E2E con métricas automáticas y acuerdo humano.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 9 — CÓDIGO 3: ANTES / DESPUÉS (DIVERSIDAD Y SEGURIDAD)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">05 · JUSTICIA Y GUARDRAILS</span>
+            <span class="meta-tag">CÓDIGO · ANTES / DESPUÉS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Evitar el monopolio de un medio</h2>
+
+            <div class="grid-2 code-compare">
+              <div class="fragment fade-up" data-fragment-index="1">
+                <div class="code-label">
+                  <span>ANTES · Top-K puro</span>
+                  <span>sesgo de volumen</span>
+                </div>
+                <pre><code class="language-python" data-trim data-noescape>
+def select(ranked_groups, limit):
+    return ranked_groups[:limit]
+                </code></pre>
+              </div>
+
+              <div class="fragment fade-up" data-fragment-index="2">
+                <div class="code-label">
+                  <span>DESPUÉS · Round-robin por medio</span>
+                  <span class="badge">retrieval.py</span>
+                </div>
+                <pre><code class="language-python" data-trim data-noescape>
+while len(out) &lt; limit:
+  for m in outlet_order:
+    if buckets[m]:
+      out.append(buckets[m].pop(0))
+                </code></pre>
+              </div>
+            </div>
+
+            <p class="lead fragment fade-up" data-fragment-index="3">
+              + Redacción <strong>PII</strong>, defensa <strong>prompt injection</strong>, <strong>rate limit</strong> y suite de <strong>sesgo de género</strong>.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span>api/services/retrieval.py · privacy_security.py · bias_gender.py</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Si un único medio publica 5 noticias sobre un tema, antes ocupaba todo el contexto. Con el selector round-robin repartimos visibilidad entre medios respetando el orden de relevancia. En paralelo blindamos entrada y salida: redacción automática de PII, bloqueo de prompt injection, rate limit y suite de sesgo de género.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 10 — PILOTO FINE-TUNING NEMOTRON (HOY PR #78)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">06 · EMBEDDINGS · HOY PR #78</span>
+            <span class="meta-tag">NVIDIA A800 40 GB</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Piloto de fine-tuning en Nemotron</h2>
+
+            <div class="stat-pair anim-delay-1">
+              <div class="stat-box is-highlight">
+                <div class="stat-label">Pérdida contrastiva (validation)</div>
+                <div class="stat-val" data-count-to="0.2862" data-decimals="4" data-locale="es">0,0000</div>
+                <div class="stat-delta">↓ desde 0,3107 (26/28 tripletes)</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Recall@5 preliminar (15 consultas)</div>
+                <div class="stat-val" data-count-to="0.9111" data-decimals="4" data-locale="es">0,0000</div>
+                <div class="stat-delta">↑ desde 0,8889 (solo q_proj y v_proj)</div>
+              </div>
+            </div>
+
+            <div class="panel panel-accent fragment fade-up" data-fragment-index="1">
+              <strong>Criterio técnico:</strong> muestra pequeña (100 artículos) y etiquetas asistidas por IA → <strong>no autoriza despliegue</strong> todavía.
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>docs/benchmarks/embeddings-finetuning-piloto-20261217.md</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Lo más importante de hoy por parte de Ander: el pipeline completo de fine-tuning piloto sobre Nemotron 3.5 Embed 8B. Con 100 artículos, split temporal 60/20/20 y cuarentena de juicios dudosos, entrenando solo q_proj y v_proj de la última capa, la pérdida bajó de 0,3107 a 0,2862 y Recall@5 subió a 0,9111. Y dejamos documentado explícitamente que no autoriza despliegue todavía.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 11 — CÓDIGO 4 (1/2): CONSTRUCCIÓN AUTO-ANIMATE
+             ================================================================ -->
+        <section data-auto-animate>
+          <div class="slide-meta">
+            <span class="kicker">06 · EMBEDDINGS · HOY PR #78</span>
+            <span class="meta-tag">CÓDIGO · CONSTRUCCIÓN PASO 1/2</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 data-id="nemotron-title">Pérdida contrastiva por lotes</h2>
+
+            <div>
+              <div class="code-label" data-id="nemotron-label">
+                <span>evaluation/models/train_nemotron.py</span>
+                <span class="badge">queries + positivos</span>
+              </div>
+              <pre data-id="nemotron-loss"><code class="language-python" data-trim data-noescape data-line-numbers="1-6">
+q = _embed_batch(
+    model, tok, qs, role="query",
+)
+pos = _embed_batch(
+    model, tok, pos_texts, role="passage",
+)
+              </code></pre>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Capas 33 q_proj / v_proj · max 16.406 MiB VRAM</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Veamos cómo se construye el paso de entrenamiento en train_nemotron.py. Primero proyectamos las consultas con prefijo query y los pasajes positivos con prefijo passage. En la siguiente diapositiva añadimos los negativos y la entropía cruzada.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 12 — CÓDIGO 5 (2/2): CONSTRUCCIÓN AUTO-ANIMATE
+             ================================================================ -->
+        <section data-auto-animate>
+          <div class="slide-meta">
+            <span class="kicker">06 · EMBEDDINGS · HOY PR #78</span>
+            <span class="meta-tag">CÓDIGO · CONSTRUCCIÓN PASO 2/2</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 data-id="nemotron-title">Pérdida contrastiva por lotes</h2>
+
+            <div>
+              <div class="code-label" data-id="nemotron-label">
+                <span>evaluation/models/train_nemotron.py</span>
+                <span class="badge">+ negativos + cross_entropy (τ = 0,05)</span>
+              </div>
+              <pre data-id="nemotron-loss"><code class="language-python" data-trim data-noescape data-line-numbers="7-13">
+q = _embed_batch(
+    model, tok, qs, role="query",
+)
+pos = _embed_batch(
+    model, tok, pos_texts, role="passage",
+)
+neg = _embed_batch(
+    model, tok, neg_texts, role="passage",
+)
+logits = torch.stack((
+    (q * pos).sum(-1), (q * neg).sum(-1)
+), dim=1) / 0.05
+return functional.cross_entropy(logits, labels)
+              </code></pre>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Capas 33 q_proj / v_proj · max 16.406 MiB VRAM</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            Con auto-animate, las líneas de queries y positivos se mantienen arriba y entran los negativos, el cálculo de similitud coseno escalado por temperatura 0,05 y la entropía cruzada que fuerza al positivo a quedar en posición 0.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 13 — NOMIC V2 MOE EN VLLM (HOY PR #79)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">07 · MODELOS · HOY PR #79</span>
+            <span class="meta-tag">VLLM 0.35.0 · 768 DIMS</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Nomic v2 sí corre en vLLM</h2>
+
+            <div class="stat-hero anim-delay-1">
+              <div class="stat-number" data-count-to="0.999999" data-decimals="6" data-locale="es">0,000000</div>
+              <div class="stat-unit">similitud coseno<br />vs Transformers</div>
+            </div>
+
+            <p class="lead fragment fade-up" data-fragment-index="1">
+              Arquitectura <span class="mono">NomicBertModel</span> validada: queda abierta como alternativa ligera.
+            </p>
+          </div>
+
+          <div class="slide-foot">
+            <span>docs/models/prueba-nomic-vllm.md</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            En PR #79 se verificó empíricamente nomic-embed-text-v2-moe en vLLM 0.35.0 (768 dimensiones, usando solo el 7% de VRAM en la A800). La concordancia con Transformers en CPU superó 0,999999 de coseno, corrigiendo la suposición previa de incompatibilidad.
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 14 — INFORME LEGAL DE FUENTES (HOY PR #78)
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <span class="kicker">08 · GOBERNANZA · HOY</span>
+            <span class="meta-tag">14 MEDIOS + FACT CHECK</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="anim-title">Realidad legal de las fuentes</h2>
+
+            <div class="matrix-grid anim-delay-1">
+              <div class="matrix-row matrix-head">
+                <div class="matrix-cell">Fuente</div>
+                <div class="matrix-cell">Base identificada</div>
+                <div class="matrix-cell">Estado</div>
+              </div>
+              <div class="matrix-row fragment fade-up" data-fragment-index="1">
+                <div class="matrix-cell"><strong>elDiario.es</strong></div>
+                <div class="matrix-cell">CC BY-NC 4.0 (uso no comercial)</div>
+                <div class="matrix-cell"><span class="badge-tag is-accent">Condicionado</span></div>
+              </div>
+              <div class="matrix-row fragment fade-up" data-fragment-index="2">
+                <div class="matrix-cell"><strong>RTVE</strong></div>
+                <div class="matrix-cell">Licencia RSS limitada (título + sumario)</div>
+                <div class="matrix-cell"><span class="badge-tag">RSS / Revisar</span></div>
+              </div>
+              <div class="matrix-row fragment fade-up" data-fragment-index="3">
+                <div class="matrix-cell"><strong>Otros 12 medios</strong></div>
+                <div class="matrix-cell">Reservas TDM art. 67.3 / robots / indeterminado</div>
+                <div class="matrix-cell"><span class="badge-tag is-warn">Pedir licencia</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>docs/informe-limitaciones-legales-fuentes.md</span>
+            <span>egIA</span>
+          </div>
+
+          <aside class="notes">
+            También auditamos jurídicamente los 14 medios del scraper. Ser un proyecto educativo no comercial facilita vías como CC BY-NC 4.0 en elDiario.es o el RSS limitado de RTVE, pero no autoriza scrapear ni entrenar sobre medios con reserva expresa TDM (art. 67.3).
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 15 — CIERRE
+             ================================================================ -->
+        <section>
+          <div class="slide-meta">
+            <img src="./assets/egia-mark.svg" alt="egIA" height="36" />
+            <span class="meta-tag">CIERRE</span>
+          </div>
+
+          <div class="slide-body">
+            <span class="kicker anim-title">Una idea para recordar</span>
+            <h1 class="anim-delay-1">
+              Construir IA seria es<br /><span class="accent">medir sus límites</span>.
+            </h1>
+            <div class="editorial-rule"></div>
+
+            <div class="capture-frame anim-delay-2">
+              <strong>Verificación reproducible:</strong> ./scripts/validacion_e2e.sh
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Nicolás Pascual · Ibai Bonilla · Ander Arias</span>
+            <span>Centro de Formación Somorrostro</span>
+          </div>
+
+          <aside class="notes">
+            Cierre: todas las mejoras presentadas —arquitectura desacoplada, streaming fiable, Postgres con COPY, RAG con citas y abstención, guardrails de privacidad, piloto de Nemotron, prueba de Nomic y auditoría legal— responden a un mismo principio: medirlo y poder reproducirlo con un comando.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js?v=20261217-4"></script>
+  </body>
+</html>
