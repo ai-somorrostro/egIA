@@ -54,7 +54,7 @@ egIA/
 │   ├── routers/        # Endpoints /health, /api/v1/query y /api/v1/news/*
 │   ├── services/       # retrieval.py, synthesis.py, fact_check.py, pipeline.py
 │   └── static/         # Interfaz web HTML/CSS/JS
-├── docker/             # Dockerfiles de api, llm, pipeline, ingest, postgres, agent y evaluation
+├── docker/             # Dockerfiles de api, llm, pipeline y postgres
 ├── docs/               # Diseño (ES/PG), selección de modelos, benchmarks e informe
 ├── evaluation/         # Dataset y benchmarks reproducibles de embeddings y síntesis
 ├── img/                # Recursos gráficos del reportero animado servidos en /img
@@ -196,10 +196,10 @@ Para ejecutar la suite de tests unitarios manualmente:
 
 ## Documentación adicional
 
-- Documentación del envío de logs y monitorización: [docs/logs/README.md](docs/logs/README.md)
 - Bases funcionales originales: [docs/bases_del_proyecto.md](docs/bases_del_proyecto.md)
 - Diseño de Elasticsearch: [docs/design/elasticsearch_cluster.md](docs/design/elasticsearch_cluster.md)
 - Esquema de PostgreSQL: [docs/design/postgresql_schema.md](docs/design/postgresql_schema.md)
 - Selección de modelos: [docs/models/modelos-seleccionados.md](docs/models/modelos-seleccionados.md)
 - Informes de benchmarks: [docs/benchmarks/](docs/benchmarks/)
 - GPU monitoring: [docs/monitorizacion_gpu.md](docs/monitorizacion_gpu.md)
+- Documentación del envío de logs y monitorización: [docs/logs/README.md](docs/logs/README.md)
