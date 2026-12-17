@@ -69,7 +69,16 @@ services:
     cpus: 4.0
     mem_limit: 8G
     memswap_limit: 8G
-    logging: *default-logging
+    logging:
+      driver: syslog
+      options:
+        syslog-address: "tcp+tls://192.168.136.210:6514"
+        syslog-format: "rfc5424micro"
+        syslog-facility: "local0"
+        tag: "egia-firecrawl"
+        syslog-tls-ca-cert: ${FIRECRAWL_SYSLOG_CA_CERT_PATH:-/home/ibaig1/certs/firecrawl-syslog-ca.crt}
+        mode: "non-blocking"
+        max-buffer-size: "4m"
 
   redis:
     image: redis:alpine

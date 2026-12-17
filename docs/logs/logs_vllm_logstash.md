@@ -57,21 +57,20 @@ la conexión TLS desde el host GPU al puerto 5045 se verificó correctamente.
 Si se aplican reglas de red, limita ese puerto al host GPU
 `192.168.136.227`.
 
-La configuración activa se instaló inicialmente de forma manual. El árbol de
-trabajo contiene ahora [`services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf),
-[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml) y
-[`logstash.service`](../storage/elastic/systemd/logstash.service) para
-mantener esos ajustes en la estructura del proyecto. Esos archivos
-aún no se han instalado en el host; la unidad define las rutas de los
-certificados mediante variables de entorno. Al sincronizarlos, conserva los
-certificados y el keystore existentes fuera de Git.
+El repositorio mantiene la configuración en
+[`services-metrics.conf`](../../storage/elastic/logstash/services-metrics.conf),
+[`pipelines.yml`](../../storage/elastic/logstash/pipelines.yml) y la plantilla
+[`logstash.service`](../../storage/elastic/systemd/logstash.service). La
+configuración activa está en
+`/home/g1/servicios/logstash-9.5.5/config`; los certificados y el keystore
+permanecen fuera del repositorio.
 
 ## Configuración del host GPU
 
 Filebeat 9.5.5 se ejecuta como servicio del perfil Compose `log-shipping` en
 el proyecto `egia-gpu`. La configuración de Compose está en
-[`docker-compose.gpu.yml`](../docker-compose.gpu.yml) y la de Filebeat en
-[`storage/elastic/filebeat/filebeat.yml`](../storage/elastic/filebeat/filebeat.yml).
+[`docker-compose.gpu.yml`](../../docker-compose.gpu.yml) y la de Filebeat en
+[`storage/elastic/filebeat/filebeat.yml`](../../storage/elastic/filebeat/filebeat.yml).
 
 Filebeat descubre contenedores Docker y solo recopila los servicios `vllm` y
 `vllm-llm`, que llevan la etiqueta `egia_log_shipper=true`. Lee sus archivos

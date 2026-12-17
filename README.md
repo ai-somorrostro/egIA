@@ -196,7 +196,7 @@ Para ejecutar la suite de tests unitarios manualmente:
 
 ## Documentación adicional
 
-- Documentación del envío de logs de vLLM a Logstash: [docs/logs_vllm_logstash.md](docs/logs_vllm_logstash.md)
+- Documentación del envío de logs y monitorización: [docs/logs/README.md](docs/logs/README.md)
 - Bases funcionales originales: [docs/bases_del_proyecto.md](docs/bases_del_proyecto.md)
 - Diseño de Elasticsearch: [docs/design/elasticsearch_cluster.md](docs/design/elasticsearch_cluster.md)
 - Esquema de PostgreSQL: [docs/design/postgresql_schema.md](docs/design/postgresql_schema.md)
