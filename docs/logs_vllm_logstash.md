@@ -31,40 +31,40 @@ Beats sin TLS en el puerto 5044 y HTTP en el 5050, y añade Beats con TLS en
 el puerto 5045 para Filebeat. No se debe exponer el puerto 5044 ni el 5050 a
 redes no confiables.
 
-La configuración activa de Logstash se aplicó en la instalación del host
-`.210`. No se sincronizó automáticamente con el archivo versionado
-[`storage/elastic/logstash/services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf):
-la instancia usa el usuario `egia_logstash_writer`, rutas absolutas para sus
-certificados y `manage_template => false`, mientras que el archivo del
-repositorio conserva su propia configuración. Antes de reinstalar Logstash
-desde el repositorio, hay que reconciliar ambas versiones.
+En `kibana-logstash` se aplicaron manualmente estos cambios:
 
-El pipeline usa:
+- Se copió la CA HTTP de Elasticsearch desde `~/node3/config/certs/http_ca.crt`
+  a `/home/g1/servicios/logstash-9.5.5/config/certs/es_ca.crt`.
+- Se creó una CA dedicada para Beats y un certificado de servidor con
+  `192.168.136.210` como IP SAN. La clave y el certificado del servidor
+  (`logstash-beats.key` y `logstash-beats.crt`) permanecen en
+  `config/certs/`; solo el certificado público `logstash-beats-ca.crt` se
+  copió al host GPU.
+- Se configuró el listener Beats TLS en el puerto 5045, conservando los
+  listeners existentes en 5044 y 5050.
+- Se creó el usuario Elasticsearch `egia_logstash_writer` con permisos de
+  escritura para `egia-chatbot-logs-*` y `metricbeat-egia-*`. `ES_PASSWORD`
+  se guardó en el keystore de Logstash y no en el pipeline; el keystore no
+  tiene contraseña y el archivo está protegido con permisos `600`.
+- Se registró el pipeline `services-metrics`, se validó con
+  `--config.test_and_exit` (`Configuration OK`) y se habilitó el servicio
+  `logstash` de systemd.
 
-- La CA HTTP de Elasticsearch en
-  `/home/g1/servicios/logstash-9.5.5/config/certs/es_ca.crt`, copiada desde
-  `~/node3/config/certs/http_ca.crt`.
-- El usuario dedicado `egia_logstash_writer`, con privilegios para escribir
-  en `egia-chatbot-logs-*` y `metricbeat-egia-*`.
-- El keystore de Logstash para `ES_PASSWORD`; no se guarda la contraseña en
-  el pipeline.
-- `manage_template => false` en las salidas a Elasticsearch.
+El pipeline envía a Elasticsearch por HTTPS usando la CA indicada y
+`manage_template => false`. Los certificados, las claves privadas y el
+keystore no se guardan en el repositorio. UFW estaba inactivo y no se cambió;
+la conexión TLS desde el host GPU al puerto 5045 se verificó correctamente.
+Si se aplican reglas de red, limita ese puerto al host GPU
+`192.168.136.227`.
 
-El certificado del listener Beats está firmado por una CA local dedicada e
-incluye `192.168.136.210` como IP SAN. El certificado del servidor y su clave
-privada, `logstash-beats.crt` y `logstash-beats.key`, están en `config/certs/`
-del directorio de Logstash. Solo `logstash-beats-ca.crt`, el certificado
-público de esa CA, se copia al host GPU. Los certificados y las claves
-privadas no se añaden al repositorio.
-
-El keystore se creó sin cifrado. Su archivo tiene permisos `600`; esta
-configuración depende de los permisos del sistema de archivos y de la
-confianza en el usuario local que ejecuta Logstash.
-
-UFW está inactivo en el host Logstash. No se activó ni se modificó el
-cortafuegos del host. La conexión TLS desde el host GPU al puerto 5045 se
-verificó correctamente; cualquier política de red adicional debe limitar el
-acceso a ese puerto al host GPU `192.168.136.227`.
+La configuración activa se instaló inicialmente de forma manual. El árbol de
+trabajo contiene ahora [`services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf),
+[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml) y
+[`logstash.service`](../storage/elastic/systemd/logstash.service) para
+mantener esos ajustes en la estructura del proyecto. Esos archivos
+aún no se han instalado en el host; la unidad define las rutas de los
+certificados mediante variables de entorno. Al sincronizarlos, conserva los
+certificados y el keystore existentes fuera de Git.
 
 ## Configuración del host GPU
 
@@ -91,14 +91,57 @@ amplio a la API de Docker; ejecuta Filebeat solo en un host de confianza.
 Los logs de vLLM no se redactan y podrían contener datos sensibles. Revisa
 qué registran los servicios antes de habilitar el envío.
 
-Para comprobar y operar el perfil desde el checkout desplegado:
+## Arrancar, apagar y comprobar el envío
+
+Arranca primero Logstash en `kibana-logstash` y después Filebeat en el host GPU.
+Los comandos de Filebeat se ejecutan desde el checkout `/home/ibaig1/repo/egIA`;
+arrancarlo o apagarlo no detiene los servicios vLLM.
+
+### Arrancar
+
+En `kibana-logstash`:
 
 ```bash
-sudo docker compose -p egia-gpu --profile log-shipping \
-  -f docker-compose.gpu.yml ps
+sudo systemctl start logstash
+```
 
-sudo docker compose -p egia-gpu --profile log-shipping \
-  -f docker-compose.gpu.yml logs --tail=100 filebeat
+En el host GPU:
+
+```bash
+cd /home/ibaig1/repo/egIA
+sudo docker compose -p egia-gpu --profile log-shipping -f docker-compose.gpu.yml up -d filebeat
+```
+
+### Apagar
+
+En el host GPU, detén primero la recolección:
+
+```bash
+cd /home/ibaig1/repo/egIA
+sudo docker compose -p egia-gpu --profile log-shipping -f docker-compose.gpu.yml stop filebeat
+```
+
+Después, si también quieres apagar el receptor, ejecuta en `kibana-logstash`:
+
+```bash
+sudo systemctl stop logstash
+```
+
+### Comprobar
+
+En el host GPU:
+
+```bash
+cd /home/ibaig1/repo/egIA
+sudo docker compose -p egia-gpu --profile log-shipping -f docker-compose.gpu.yml ps filebeat
+sudo docker compose -p egia-gpu --profile log-shipping -f docker-compose.gpu.yml logs --tail=100 filebeat
+```
+
+En `kibana-logstash`:
+
+```bash
+sudo systemctl status logstash --no-pager
+sudo ss -ltnp | grep -E ':(5044|5045|5050)([[:space:]]|$)'
 ```
 
 El arranque con `--force-recreate vllm vllm-llm filebeat` aplica las etiquetas
@@ -125,9 +168,11 @@ Se comprobó lo siguiente durante el despliegue:
   eventos.
 - En la captura de estado, `vllm` estaba saludable y `vllm-llm` seguía en
   estado `health: starting`.
+- La consulta `_count` en Kibana Dev Tools se ejecutó correctamente y
+  confirmó documentos con `source=egia-vllm`. El recuento exacto no quedó
+  registrado aquí.
 
-La confirmación final de que los documentos están indexados debe hacerse en
-Kibana Dev Tools:
+Para repetir la comprobación en Kibana Dev Tools:
 
 ```http
 GET egia-chatbot-logs-*/_count
@@ -140,4 +185,5 @@ GET egia-chatbot-logs-*/_count
 }
 ```
 
-Un recuento mayor que cero confirma que hay logs de vLLM en Elasticsearch.
+La consulta filtra los documentos de vLLM dentro del índice diario compartido
+`egia-chatbot-logs-*`.

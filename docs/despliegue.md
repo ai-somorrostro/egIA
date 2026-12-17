@@ -93,6 +93,8 @@ existe ya. Edita el archivo localmente:
 | `DOCKER_RAG_SIMILARITY_THRESHOLD` | Umbral coseno que Compose pasa a la API; prevalece sobre `RAG_SIMILARITY_THRESHOLD` del archivo de entorno de ese servicio. |
 | `GOOGLE_FACT_CHECK_API_KEY` | Habilita las consultas a Google Fact Check. |
 | `LOGSTASH_URL` | Destino de los datos de las preguntas; revisa privacidad y conectividad antes de exponer la API. |
+| `LOGSTASH_BEATS_HOST`, `LOGSTASH_CA_CERT_PATH` | Destino Beats (puerto TLS 5045) y CA de Logstash para logs vLLM desde el host GPU. |
+| `FILEBEAT_VERSION` | Versión de Filebeat; mantenla en la misma versión mayor que Elasticsearch. |
 
 Conserva las contraseñas y claves fuera de Git. Limita la exposición de la API:
 por defecto escucha en `0.0.0.0`; `API_BIND_HOST` y `API_PORT` permiten
@@ -122,6 +124,51 @@ docker compose -p egia-ingest -f docker-compose.ingest.yml up -d --build
 # En el nodo API / web (p. ej. kibana; configura GPU_HOST=<IP_NODO_GPU> en .env)
 docker compose -p egia-api -f docker-compose.api.yml up -d --build
 ```
+
+### Enviar logs vLLM a Logstash
+
+En el host GPU, Filebeat recoge stdout/stderr solo de los servicios `vllm` y
+`vllm-llm`, y envía los eventos por Beats con validación TLS. Configura
+`LOGSTASH_BEATS_HOST` con el nombre DNS incluido en el certificado de Logstash,
+`LOGSTASH_CA_CERT_PATH` con la ruta local a la CA y permite en el firewall el
+puerto TLS 5045 solo desde el host GPU. El
+puerto Beats existente 5044 se conserva para no interrumpir clientes actuales;
+no lo expongas a redes no confiables. En el host Logstash,
+la unidad [`logstash.service`](../storage/elastic/systemd/logstash.service)
+configura las rutas de los certificados TLS y la CA de Elasticsearch. El
+secreto `ES_PASSWORD` se guarda en el keystore de Logstash, no en el pipeline.
+El registro del pipeline está en
+[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml) y su configuración
+en [`services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf).
+Adapta las rutas de instalación de la unidad si Logstash está instalado en
+otro directorio. Consulta la [guía del despliegue realizado](./logs_vllm_logstash.md)
+para los pasos de instalación y verificación por host.
+
+La configuración presupone que Docker guarda los logs bajo
+`/var/lib/docker/containers`; adapta el montaje y las rutas de Filebeat si el
+daemon utiliza otro `data-root`. Antes de activar el envío, comprueba que los
+logs del servidor no incluyan prompts, credenciales u otros datos sensibles:
+a diferencia del registro de consultas de la API, estos logs no se redactan.
+
+Activa el agente con:
+
+```bash
+docker compose -p egia-gpu -f docker-compose.gpu.yml --profile log-shipping up -d --force-recreate vllm vllm-llm filebeat
+docker compose -p egia-gpu -f docker-compose.gpu.yml --profile log-shipping logs --tail=100 filebeat
+```
+
+La recreación de los dos servicios vLLM puede interrumpir inferencia y volver
+a cargar los modelos. El agente usa el socket de Docker para descubrir los
+contenedores; aunque el montaje del socket es de solo lectura, la API del
+daemon concede acceso amplio a Docker. Ejecuta este agente solo en un host de
+confianza. El CA y los certificados del servidor Logstash deben existir en sus
+respectivos hosts y no deben añadirse al repositorio.
+
+Las preguntas del API (`source=egia-api`) y los logs de vLLM
+(`source=egia-vllm`) se escriben en el mismo índice diario
+`egia-chatbot-logs-*`; el campo `source` permite distinguirlos en Kibana. El
+agente conserva una cola local en el volumen `egia_filebeat-data` para tolerar
+interrupciones breves de Logstash.
 
 El primer arranque descarga imágenes y modelos. `vllm-llm` espera a que
 `vllm` esté sano y la API espera a ambos. Revisa los logs si un servicio no
