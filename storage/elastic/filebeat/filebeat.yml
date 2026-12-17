@@ -1,0 +1,34 @@
+filebeat.autodiscover:
+  providers:
+    - type: docker
+      host: unix:///var/run/docker.sock
+      templates:
+        - condition:
+            equals:
+              docker.container.labels.egia_log_shipper: "true"
+          config:
+            - type: filestream
+              id: egia-vllm-${data.docker.container.id}
+              paths:
+                - /var/lib/docker/containers/${data.docker.container.id}/*.log
+              parsers:
+                - container:
+                    stream: all
+                    format: docker
+
+processors:
+  - add_docker_metadata:
+      host: unix:///var/run/docker.sock
+      match_source: true
+  - add_fields:
+      target: ""
+      fields:
+        source: egia-vllm
+
+output.logstash:
+  hosts: ["${LOGSTASH_BEATS_HOST}:5045"]
+  ssl.certificate_authorities:
+    - /usr/share/filebeat/certs/logstash-ca.crt
+
+queue.disk:
+  max_size: 1GB

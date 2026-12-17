@@ -19,3 +19,8 @@ ingest/files/*
 !ingest/files/.gitkeep
 ingest/logs/*
 !ingest/logs/.gitkeep
+
+# Local Elasticsearch and Logstash certificates and secret stores
+/storage/elastic/certs/
+/storage/elastic/logstash/**/certs/
+/storage/elastic/logstash/**/logstash.keystore

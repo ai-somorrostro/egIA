@@ -60,6 +60,8 @@ services:
     networks:
       - backend
     logging: *default-logging
+    labels:
+      egia_log_shipper: "true"
 
   vllm-llm:
     build:
@@ -118,10 +120,37 @@ services:
     networks:
       - backend
     logging: *default-logging
+    labels:
+      egia_log_shipper: "true"
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:${FILEBEAT_VERSION:-9.5.5}
+    profiles:
+      - log-shipping
+    user: root
+    command: ["-e", "--strict.perms=false"]
+    restart: unless-stopped
+    environment:
+      LOGSTASH_BEATS_HOST: ${LOGSTASH_BEATS_HOST:-}
+    volumes:
+      - ./storage/elastic/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - filebeat-data:/usr/share/filebeat/data
+      - type: bind
+        source: ${LOGSTASH_CA_CERT_PATH:-./storage/elastic/certs/logstash-ca.crt}
+        target: /usr/share/filebeat/certs/logstash-ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - backend
 
 volumes:
   huggingface-cache:
     name: egia_huggingface-cache
+  filebeat-data:
+    name: egia_filebeat-data
 
 networks:
   backend:
