@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "judgments_sha256": "5373d7fbaa17c53762edd521ba418c6c4138223bdf84fcfe58b37d15c971a542",
+  "reviewer": "Copilot, revisión de texto local durante la preparación de fase 1",
+  "review_type": "automated_assistant_not_human",
+  "action": "withdraw_positive_pending_independent_review",
+  "limitations": "Selección dirigida, no exhaustiva. Ni las decisiones ni la matriz restante son gold humano.",
+  "articles": [
+    {
+      "article_id": "sha256:411c3e35d7b52d21d9bab6127248fa1492c153cb92a50c8120dba090520850ce",
+      "source_path": "antena3/Los incendios forestales en España acumulan más de 225.000 hectáreas quemadas con especial preocupación en Huelva y Huesca.md",
+      "reason": "La noticia describe incendios anteriores; el texto no menciona Formentor, Dana Leonte, Casas de Don Pedro ni Galicia.",
+      "query_ids": [
+        "incendio-formentor-noviembre-2026",
+        "incidencias-temporal-galicia-noviembre-2026",
+        "investigacion-incendios-casas-don-pedro-2026",
+        "veredicto-dana-leonte-noviembre-2026"
+      ]
+    },
+    {
+      "article_id": "sha256:ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
+      "source_path": "antena3/Los incendios en España dejan 12.600 hectáreas calcinadas en Orés, Zaragoza, y evacúan 11 municipios en Guadalajara.md",
+      "reason": "El directo describe incendios anteriores; el texto no menciona Formentor, Dana Leonte, Casas de Don Pedro ni Galicia.",
+      "query_ids": [
+        "incendio-formentor-noviembre-2026",
+        "incidencias-temporal-galicia-noviembre-2026",
+        "investigacion-incendios-casas-don-pedro-2026",
+        "veredicto-dana-leonte-noviembre-2026"
+      ]
+    },
+    {
+      "article_id": "sha256:6ecebe64b0331ec2fa9db2c9b578cac7fe04ba31cfbd75b1698b56610e67be0d",
+      "source_path": "g24/Aceptan entre un e dous anos de cárcere os tres acusados de causar varios incendios en Trives entre 2021 e 2022.md",
+      "reason": "Trata de una conformidad por incendios en Trives, no del caso de Dana Leonte ni de la investigación en Casas de Don Pedro.",
+      "query_ids": [
+        "investigacion-incendios-casas-don-pedro-2026",
+        "veredicto-dana-leonte-noviembre-2026"
+      ]
+    },
+    {
+      "article_id": "sha256:84c75b7fd352991795d43c174ef555731439ae4c143a584915d1229dd35aa153",
+      "source_path": "20minutos/Jubilación activa, revalorización, coeficientes reductores... ¿Qué propone cada partido sobre pensiones de cara a las elecciones del 29N_.md",
+      "reason": "Explica propuestas sobre pensiones; no describe el perfil sociodemográfico del votante de Vox según el CIS. La propia justificación original indica que no lo describe.",
+      "query_ids": [
+        "perfil-votante-vox-cis-29n"
+      ]
+    }
+  ]
+}

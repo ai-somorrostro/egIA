@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "purpose": "Coordinator-only audit key; do not provide this file to the blind reviewer.",
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "run_id": "20261202T112322Z",
+  "benchmark_systems": [
+    "f2llm",
+    "harrier",
+    "nemotron",
+    "nomic"
+  ],
+  "selection": {
+    "primary_pool": "union of each completed system's top 10 by cosine similarity_ranked_all",
+    "manual_audit_sample": "3 pairs per evaluation query: one AI-positive and one AI-negative from the primary pool, plus one AI-negative outside it",
+    "selection_order": "highest reciprocal-rank fusion across all four complete rankings within each stratum",
+    "existing_human_judgments": "excluded from sampling to avoid duplicate annotation",
+    "review_order": "deterministically shuffled per query using a SHA-256 sort; model ranks and AI labels are not included in the review file",
+    "ai_labels_are_not_gold": true,
+    "interpretation": "This sample audits the existing LLM judge; it is not a complete human gold set for ranking metrics."
+  },
+  "query_counts": [
+    {
+      "query_id": "desalojo-acampada-plaza-catalunya",
+      "primary_pool_union_top10_count": 13,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q01-C001",
+          "article_id": "sha256:794696b4669760caf64742d4f356c63e1242d4510a2d3d44b650bbe994489fd8",
+          "source_paths": [
+            "20minutos/Los comerciantes exigen que se levante la acampada de plaza Catalunya para poner las luces de Navidad.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 5,
+            "harrier": 7,
+            "nemotron": 5,
+            "nomic": 6
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q01-C002",
+          "article_id": "sha256:217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
+          "source_paths": [
+            "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 7,
+            "harrier": 9,
+            "nemotron": 10,
+            "nomic": 13
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q01-C003",
+          "article_id": "sha256:f8161e02275dccb64dad3acf4b512a084f59f5f6b73e54de5401b69c2977574e",
+          "source_paths": [
+            "antena3/Joaquim Bosch, sobre la acampada en Sol_ _Se están ejerciendo derechos fundamentales muy importantes en una democracia_.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 17,
+            "harrier": 16,
+            "nemotron": 15,
+            "nomic": 17
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "primary_pool_union_top10_count": 17,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q02-C001",
+          "article_id": "sha256:fdcdb624487e8c53f69a425a68e5fb57c0aab4c5abbb1c250b8e4d7f18fd4683",
+          "source_paths": [
+            "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q02-C002",
+          "article_id": "sha256:af19ad14e61759cffd476c27e51f2747e175c0dee78202b75123fefea3d425e0",
+          "source_paths": [
+            "antena3/La Guardia Urbana desaloja por sorpresa la acampada por el derecho a la vivienda en Barcelona.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 15,
+            "harrier": 12,
+            "nemotron": 12,
+            "nomic": 17
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q02-C003",
+          "article_id": "sha256:217f95e0a1a7f04a4991e2fb04515949359f90d5878fd33460a63fa100c032cb",
+          "source_paths": [
+            "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 5,
+            "harrier": 10,
+            "nemotron": 9,
+            "nomic": 9
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "incidencias-temporal-galicia-noviembre-2026",
+      "primary_pool_union_top10_count": 17,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q03-C001",
+          "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q03-C002",
+          "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+          "source_paths": [
+            "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 2,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 2
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q03-C003",
+          "article_id": "sha256:d2c8edc6af948aa940ebf1c8fd62caa8bb1e5faa3ef27a9069d83e141882b278",
+          "source_paths": [
+            "diario_publico/Las catástrofes naturales de 2025 causaron 64 muertes y más de 4.000 millones de gasto en España.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 16,
+            "harrier": 12,
+            "nemotron": 18,
+            "nomic": 19
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "tormentas-guarda-rosal-noviembre-2026",
+      "primary_pool_union_top10_count": 20,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q04-C001",
+          "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 2,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 2
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q04-C002",
+          "article_id": "sha256:47415aa1e9eda33f604fb2706113df6a5b22dee893236e93c0e5020a5c226f58",
+          "source_paths": [
+            "antena3/Roberto Brasero_ 'Dana', la palabra... y la tragedia del año.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 37,
+            "harrier": 12,
+            "nemotron": 16,
+            "nomic": 15
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q04-C003",
+          "article_id": "sha256:f6ba98a5920e16ccdbb25fc8d631fda8b069183443ae56e76638be51afe7404a",
+          "source_paths": [
+            "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        }
+      ]
+    },
+    {
+      "query_id": "inundacion-garaje-santiago-noviembre-2026",
+      "primary_pool_union_top10_count": 19,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q05-C001",
+          "article_id": "sha256:ecd6693a9421bebb9282e1d6aa3c8e463a78af903adfd5a490857a69658e6176",
+          "source_paths": [
+            "antena3/Los incendios en España dejan 12.600 hectáreas calcinadas en Orés, Zaragoza, y evacúan 11 municipios en Guadalajara.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 28,
+            "harrier": 22,
+            "nemotron": 15,
+            "nomic": 12
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q05-C002",
+          "article_id": "sha256:75f48bdfc03da186a040e0d2494f9ebf600d080a7eb6852b93815746d3ea6598",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 2,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 2
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q05-C003",
+          "article_id": "sha256:fa932cd2989124e40783098a2425d284935fe9d3a2d5e9a23436d13a7fe4ee82",
+          "source_paths": [
+            "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        }
+      ]
+    },
+    {
+      "query_id": "veredicto-dana-leonte-noviembre-2026",
+      "primary_pool_union_top10_count": 19,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q06-C001",
+          "article_id": "sha256:67f25e7e3d3651f42341f9916a5d8a4c89416f5342ce9076bf955d556f457e5c",
+          "source_paths": [
+            "20minutos/Casi la mitad de los afectados por la DANA tenía malestar psicológico un año y medio después de la catástrofe.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 13,
+            "harrier": 15,
+            "nemotron": 11,
+            "nomic": 17
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q06-C002",
+          "article_id": "sha256:43a52901ca5ac69aa19f89fef8786f21dd8f8dad0da371c8ad327c686437a254",
+          "source_paths": [
+            "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q06-C003",
+          "article_id": "sha256:b96327d6a7441a89d346b38931940f00b0fde3fb3336b5b29b4ad7bbe13a1867",
+          "source_paths": [
+            "20minutos/La jueza de la DANA estudia si incluye una nueva víctima mortal en la causa.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 2,
+            "harrier": 2,
+            "nemotron": 4,
+            "nomic": 3
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "incendio-vivienda-berriozar-noviembre-2026",
+      "primary_pool_union_top10_count": 15,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q07-C001",
+          "article_id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+          "source_paths": [
+            "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 7,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 6
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q07-C002",
+          "article_id": "sha256:f88251bdecbee4d613261f7d4398fb14abb48ee0573680995761c46e69a5a88e",
+          "source_paths": [
+            "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q07-C003",
+          "article_id": "sha256:aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
+          "source_paths": [
+            "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 12,
+            "harrier": 14,
+            "nemotron": 13,
+            "nomic": 14
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "incendio-formentor-noviembre-2026",
+      "primary_pool_union_top10_count": 16,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q08-C001",
+          "article_id": "sha256:c39c65ac4a34798fa32baec77efb889055baf56074204fc147cce35792114371",
+          "source_paths": [
+            "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        },
+        {
+          "candidate_id": "Q08-C002",
+          "article_id": "sha256:aa5dd414f28cdbb3ff8e0aa098471756cb515814f82b8383192949132418b2a5",
+          "source_paths": [
+            "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 8,
+            "harrier": 6,
+            "nemotron": 5,
+            "nomic": 3
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q08-C003",
+          "article_id": "sha256:22ef3646c5043965586a64377ba752bb38318c27c353f612371ea8a7464eadcc",
+          "source_paths": [
+            "antena3/Cronología de la DANA_ pasados dos meses la sensación de abandono se multiplica.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 18,
+            "harrier": 28,
+            "nemotron": 13,
+            "nomic": 14
+          },
+          "ai_relevance": 0
+        }
+      ]
+    },
+    {
+      "query_id": "investigacion-incendios-casas-don-pedro-2026",
+      "primary_pool_union_top10_count": 14,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q09-C001",
+          "article_id": "sha256:1f6963e5c0301a55e45cb6e74af317ffb77c5fc125327a98520ded4d6a23d1ac",
+          "source_paths": [
+            "20minutos/La temporada de incendios de 2025 dejó más de un millón de hectáreas quemadas en Europa_ la Península registró un récord.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 18,
+            "harrier": 12,
+            "nemotron": 11,
+            "nomic": 14
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q09-C002",
+          "article_id": "sha256:2a9134112f46ed132b4f9d7f0d1eeca95ed45c84f2dcf1b0d9c78496611e2bba",
+          "source_paths": [
+            "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 6,
+            "harrier": 8,
+            "nemotron": 8,
+            "nomic": 7
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q09-C003",
+          "article_id": "sha256:41e4617e87a200de8ddfebc686ca77a474001acd935faf5ad41f8d2bdf6898fd",
+          "source_paths": [
+            "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        }
+      ]
+    },
+    {
+      "query_id": "ataque-ruso-kiev-noviembre-2026",
+      "primary_pool_union_top10_count": 24,
+      "sampled_positive_in_pool": 1,
+      "sampled_negative_in_pool": 1,
+      "sampled_negative_outside_pool": 1,
+      "new_human_review_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "Q10-C001",
+          "article_id": "sha256:d9c8a3251187d045af2e6512c7bf079a5ec2eef4d405bda2e1547751d75b35ad",
+          "source_paths": [
+            "eitb/Miércoles de campaña en Euskadi_ los partidos adelantan los actos de la tarde, por las manifiestaciones del 25N.md"
+          ],
+          "sampling_stratum": "ai_negative_outside_pool",
+          "rank_by_model": {
+            "f2llm": 42,
+            "harrier": 28,
+            "nemotron": 17,
+            "nomic": 18
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q10-C002",
+          "article_id": "sha256:f159c81f1b7f2248febc13a25332f33f303df3cc34ab916dafac152a4ed8c9a9",
+          "source_paths": [
+            "eitb/Un centenar de heridos y trece detenidos en el nuevo desalojo de las acampadas de vivienda en Portugal.md"
+          ],
+          "sampling_stratum": "ai_negative_in_pool",
+          "rank_by_model": {
+            "f2llm": 2,
+            "harrier": 2,
+            "nemotron": 2,
+            "nomic": 6
+          },
+          "ai_relevance": 0
+        },
+        {
+          "candidate_id": "Q10-C003",
+          "article_id": "sha256:1423c76c804f3579ee207b69c9ad0dcbeb240fe01b93d8ed0c1cb198bec0b5db",
+          "source_paths": [
+            "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md"
+          ],
+          "sampling_stratum": "ai_positive_in_pool",
+          "rank_by_model": {
+            "f2llm": 1,
+            "harrier": 1,
+            "nemotron": 1,
+            "nomic": 1
+          },
+          "ai_relevance": 1
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "evaluation_queries": 10,
+    "full_primary_pool_pairs": 174,
+    "existing_human_pairs_in_full_pools_excluded_from_sampling": 6,
+    "new_human_review_pairs": 30,
+    "sample_strata": {
+      "ai_negative_in_pool": 10,
+      "ai_negative_outside_pool": 10,
+      "ai_positive_in_pool": 10
+    }
+  }
+}
