@@ -141,7 +141,7 @@ El registro del pipeline está en
 [`pipelines.yml`](../storage/elastic/logstash/pipelines.yml) y su configuración
 en [`services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf).
 Adapta las rutas de instalación de la unidad si Logstash está instalado en
-otro directorio. Consulta la [guía del despliegue realizado](./logs_vllm_logstash.md)
+otro directorio. Consulta la [guía del despliegue realizado](./logs/logs_vllm_logstash.md)
 para los pasos de instalación y verificación por host.
 
 La configuración presupone que Docker guarda los logs bajo
@@ -163,6 +163,18 @@ contenedores; aunque el montaje del socket es de solo lectura, la API del
 daemon concede acceso amplio a Docker. Ejecuta este agente solo en un host de
 confianza. El CA y los certificados del servidor Logstash deben existir en sus
 respectivos hosts y no deben añadirse al repositorio.
+
+### Enviar logs de Firecrawl a Logstash
+
+El servicio `firecrawl-api` envía sus logs por syslog/TLS al receptor rsyslog
+de `192.168.136.210`, que los guarda en `/var/log/egia/firecrawl.log`.
+El pipeline independiente `firecrawl-logs` lee ese archivo con un `sincedb`
+persistente y los envía al índice diario existente `egia-chatbot-logs-*`,
+marcados con `source=egia-firecrawl`. Su configuración y registro están en
+[`firecrawl-logs.conf`](../storage/elastic/logstash/firecrawl-logs.conf) y
+[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml). Consulta
+[`logs_firecrawl_logstash.md`](./logs/logs_firecrawl_logstash.md) para desplegar y
+verificar el pipeline sin modificar el pipeline `services-metrics`.
 
 Las preguntas del API (`source=egia-api`) y los logs de vLLM
 (`source=egia-vllm`) se escriben en el mismo índice diario
