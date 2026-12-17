@@ -1,26 +1,50 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-noshorthands]{babel}
 \addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=1.95cm, top=1.75cm, bottom=1.85cm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{soul}
+\usepackage{tcolorbox}
 
-\linespread{1.05}
-\setlength{\parskip}{0.35em}
+\definecolor{hlcolor}{HTML}{FEF08A}
+\sethlcolor{hlcolor}
+\soulregister\texttt7
+\soulregister\textbf7
+\soulregister\emph7
+\soulregister\ref7
+\soulregister\allowbreak0
+\newtcolorbox{nuevobloque}{
+    colback=hlcolor!65,
+    colframe=hlcolor!80!black,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=4pt,
+    right=4pt,
+    top=2.5pt,
+    bottom=2.5pt,
+    before skip=3pt,
+    after skip=3pt
+}
+
+\linespread{1.02}
+\setlength{\parskip}{0.24em}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.3em, itemsep=0.2em, topsep=0.25em, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.4em, itemsep=0.2em, topsep=0.25em, parsep=0pt}
+\setlist[itemize]{leftmargin=1.25em, itemsep=0.12em, topsep=0.15em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.35em, itemsep=0.12em, topsep=0.15em, parsep=0pt}
+\captionsetup{skip=3pt, font=small}
 
 \title{Egia: diseño, evaluación y responsabilidad de un asistente de noticias con RAG}
 \author{Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias}
-\date{\today}
+\date{17 de diciembre de 2026}
 
 \begin{document}
 
@@ -37,7 +61,7 @@
     \vspace{2cm}
     {\normalsize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias \par}
     \vfill
-    {\normalsize \today \par}
+    {\normalsize \hl{17 de diciembre de 2026 (actualizado)} \par}
 \end{titlepage}
 
 \tableofcontents
@@ -55,8 +79,8 @@ Desde el punto de vista técnico, Egia combina cuatro tareas de procesamiento de
 
 \begin{table}[htbp]
     \centering
-    \footnotesize
-    \renewcommand{\arraystretch}{1.28}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.15}
     \caption{Decisiones técnicas adoptadas y alternativas descartadas en Egia.}
     \label{tab:decisiones}
     \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X @{}}
@@ -70,6 +94,8 @@ Desde el punto de vista técnico, Egia combina cuatro tareas de procesamiento de
         Nemotron 3.5 8B (1024\,dim.) & Harrier 27B o 4096\,dim. & Mejor equilibrio entre calidad, latencia (18,5\,ms/consulta) y tamaño de índice. \\
         Qwen3 8B (Q6\_K) & Qwen3 BF16, Qwen 2.5 1.5B, Granite 8B o SmolLM2 & Mayor calidad en RAG (2,73/3,00/3,00) y encaje al 40\,\% de GPU (9,90\,GiB pesos; 5,19\,GiB KV). \\
         PostgreSQL + Elasticsearch & Base única para todo & Separa integridad relacional y \emph{fact-checks} de la búsqueda vectorial. \\
+        \rowcolor{hlcolor}
+        Umbral + guardia + \emph{round-robin} & Top-$k$ sin filtro ni reparto & Frena falsos positivos por similitud temática, fuerza abstención y diversifica medios. \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -79,20 +105,22 @@ Desde el punto de vista técnico, Egia combina cuatro tareas de procesamiento de
 La arquitectura de Egia separa la ingesta de noticias del bucle conversacional del asistente en cinco etapas desacopladas:
 
 \begin{enumerate}
-    \item \textbf{Ingesta programada:} Firecrawl autoalojado extrae los artículos de los 14 medios dos veces al día (10:00 y 17:00) mediante Prefect y los publica en Kafka.
-    \item \textbf{Limpieza y almacenamiento relacional:} Se elimina el ruido HTML y de navegación, se normalizan los metadatos y se descartan duplicados con Polars antes de guardar noticias, autores, etiquetas y verificaciones en PostgreSQL 16.
+    \item \textbf{Ingesta programada:} Firecrawl autoalojado extrae los artículos de los 14 medios dos veces al día (10:00 y 17:00) mediante Prefect \hl{y los publica en Kafka (\texttt{raw.articles} $\rightarrow$ \texttt{cleaned.articles}, con DLQ \texttt{dlq.articles}) antes de Polars (12.209 noticias en el corpus del 16/12).}
+    \item \textbf{Limpieza, calidad y almacenamiento relacional:} Se elimina el ruido HTML y de navegación, se normalizan metadatos, se descartan duplicados con Polars \hl{y se valida la calidad en cada lote (\texttt{quality.py})} antes de persistir en PostgreSQL 16.
     \item \textbf{Segmentación por secciones:} Cada artículo limpio se divide respetando cabeceras Markdown y párrafos en fragmentos de unas 300 palabras con un ligero solapamiento entre fragmentos consecutivos, incorporando el título y la sección en la versión vectorizada para no perder contexto.
     \item \textbf{Vectorización e indexación:} Los fragmentos se codifican con \textbf{Nemotron 3.5 8B} (recortados a 1024 dimensiones y normalizados) y se indexan en Elasticsearch 9.5.5 con enlace directo a su artículo, URL, medio y fecha editorial.
-    \item \textbf{Respuesta con Qwen3 8B Q6\_K y trazabilidad:} Ante una pregunta, el asistente busca primero en el índice local; si no halla cobertura, avisa al usuario (\emph{«Buscando en internet»}) y lanza la captura bajo demanda antes de reintentar. Con los fragmentos recuperados, \textbf{Qwen3 8B Q6\_K}, desplegado localmente en vLLM junto con el modelo de embeddings, redacta la respuesta en español ciñéndose a la evidencia, consulta la API de \emph{fact-checking} y cita medio, enlace y fecha editorial verificada (nunca la fecha de captura). Si sigue sin haber soporte, se abstiene explícitamente y pide fuente al usuario.
+    \item \textbf{Respuesta con Qwen3 8B Q6\_K, trazabilidad y abstención:} \hl{El asistente recupera en el índice local con umbral calibrado (coseno $\ge 0,40$, equivalente al 70\,\% ES), guardia léxica anti-falsos positivos y diversificación \emph{round-robin} por medio.} Con los fragmentos recuperados, \textbf{Qwen3 8B Q6\_K} en vLLM redacta la respuesta en español ciñéndose a la evidencia con citas \texttt{[P*]}, consulta Google Fact Check y enlaza medio y fecha editorial. \hl{Si ningún fragmento supera el filtro o el contexto no responde, activa abstención explícita (\texttt{abstained=true}) sin inventar hechos.}
 \end{enumerate}
 
-Esta estructura garantiza \textbf{explicabilidad por diseño}: cada respuesta puede auditarse hasta el fragmento literal, el artículo y la fecha editorial que la sustentan, o comprobar por qué el sistema decidió abstenerse, alineándose con los deberes de transparencia exigidos a los asistentes conversacionales.
+\begin{nuevobloque}
+\textbf{Explicabilidad y acceso a la base de conocimiento (M1/M2):} el módulo \texttt{explainability.py} expone en la API (\texttt{POST /api/v1/query}, \texttt{include\_trace=true}) y en el panel web \emph{«¿Por qué esta respuesta?»}: (a) puntuación coseno y porcentaje por fragmento más términos coincidentes (\texttt{matched\_terms}); (b) soporte por afirmación \texttt{[P*]} (\texttt{groundedness\_score} y \texttt{citation\_coverage\_ratio}); y (c) traza completa del acceso a ES (\emph{stems}, filtro, \emph{hits} totales/filtrados y \emph{prompt}). Limitaciones detectadas: cercanía vectorial sin respuesta directa cuando el solapamiento léxico es bajo (inferior al 40\,\%), cobertura desigual entre cabeceras y noticias solo en vídeo.
+\end{nuevobloque}
 
 Para mejorar la comprensión y evaluación del asistente resulta útil la colaboración entre lingüistas e informáticos. Una persona experta en lingüística puede definir criterios y ejemplos para revisar ambigüedades, ironía, atribuciones y variaciones del español y del gallego; el equipo informático los traduce en pruebas y ajustes del sistema. Esta colaboración combina conocimientos de semántica, pragmática y análisis del discurso con las técnicas computacionales de recuperación y generación.
 
 \section{Evaluación del sistema}
 
-La evaluación del proyecto cubre dos piezas clave: la \textbf{recuperación semántica (embeddings)} y la selección del \textbf{LLM generador local}, quedando pendiente la evaluación integral (\emph{end-to-end}) una vez completado el agente conversacional. Para evitar fugas de datos, se partió de una instantánea fija de \textbf{103 artículos únicos} y \textbf{15 consultas independientes} (5 para calibrar umbrales y 10 para evaluar), con juicios de relevancia revisados por IA (\texttt{Qwen3-8B}).
+La evaluación del proyecto cubre \hl{tres niveles: recuperación semántica (embeddings), selección del LLM generador local y evaluación integral \emph{end-to-end} del asistente (\texttt{evaluation/e2e/}).} Para los componentes aislados se partió de una instantánea fija de \textbf{103 artículos únicos} y \textbf{15 consultas independientes} (5 para calibrar umbrales y 10 para evaluar), con juicios revisados por IA (\texttt{Qwen3-8B}).
 
 \subsection*{Evaluación de embeddings}
 Se compararon cuatro modelos locales sobre la GPU A800 de 40\,GiB: \texttt{nomic-embed-text-v2-moe}, \texttt{F2LLM-v2-8B}, \texttt{Nemotron-3.5-Embed-8B} y \texttt{harrier-oss-v1-27b} (Q6\_K). La Tabla~\ref{tab:eval-emb} resume los resultados de la ejecución completa sobre las 10 consultas de evaluación.
@@ -159,31 +187,54 @@ A partir de este cribado, se decidió comparar las versiones cuantizadas y sin c
     \end{tabularx}
 \end{table}
 
-\textbf{Qwen3-8B Q6\_K GGUF} (\texttt{Qwen/Qwen3-8B-GGUF}, rev.\ \texttt{7c41481}) obtuvo la mejor puntuación en las tres dimensiones (\textbf{2,73 / 3,00 / 3,00}) y, a diferencia de su versión BF16, logró arrancar al 40\,\% de GPU dejando \textbf{5,19\,GiB} de caché KV (31\,744 tokens; 24,93\,GiB al 90\,\%), a costa de una mayor latencia (\textbf{7,36\,s} media y \textbf{12,41\,s} p95) frente a Qwen 2.5 1.5B. Qwen3-8B Q6\_K es el modelo generador seleccionado y se utiliza junto con Nemotron 3.5 8B en la configuración actual del sistema.
+\textbf{Qwen3-8B Q6\_K GGUF} (\texttt{Qwen/Qwen3-8B-GGUF}, rev.\ \texttt{7c41481}) obtuvo la mejor puntuación en las tres dimensiones (\textbf{2,73 / 3,00 / 3,00}) y arrancó al 40\,\% de GPU dejando \textbf{5,19\,GiB} de caché KV (31\,744 tokens), con una latencia de \textbf{7,36\,s} media y \textbf{12,41\,s} p95. Es el modelo generador seleccionado junto con Nemotron 3.5 8B.
+
+\subsection*{\hl{Evaluación integral end-to-end (M3)}}
+\begin{nuevobloque}
+Se ejecutó el conjunto dorado \texttt{gold\_e2e.jsonl} (\textbf{45 preguntas}: 36 respondibles y 9 sin respuesta) sobre la API completa (\texttt{e2e\_20261216T170446Z/summary.json}; Tabla~\ref{tab:eval-e2e}). En recuperación (19 ítems con IDs) alcanzó \textbf{Recall@5 = 0,9474} (\textbf{MRR = 0,8816}, \textbf{nDCG@5 = 0,8980}, \textbf{Hit@5 = 0,9474}). En fidelidad obtuvo \textbf{Faithfulness = 0,9804} y \textbf{100\,\%} de abstención correcta en preguntas imposibles (9/9), aunque la abstención conservadora elevó la falsa abstención al \textbf{33,3\,\%} (12/36; exactitud global 73,3\,\%). Taxonomía: 32 \texttt{ok}, 6 \texttt{retrieval\_miss} y 7 \texttt{false\_abstention}. Queda pendiente completar las 35 filas de \texttt{human\_eval.csv} por $\ge 2$ evaluadores para calcular $\kappa$ de Cohen.
+\end{nuevobloque}
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.05}
+    \caption{\hl{Resultados reales de la evaluación E2E sobre 45 preguntas (\texttt{gold\_e2e.jsonl}, 16/12/2026).}}
+    \label{tab:eval-e2e}
+    \begin{tabularx}{\textwidth}{@{} l c c c >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \rowcolor{hlcolor}
+        \textbf{Bloque} & \textbf{Métricas de generación / RAG} & \textbf{Recuperación} & \textbf{Abstención} & \textbf{Diagnóstico de errores} \\
+        \midrule
+        \rowcolor{hlcolor!75}
+        E2E (45 ítems) & BLEU 0,064 · ROUGE-1/2/L 0,185/0,105/0,157 & R@5 0,947 · MRR 0,882 & Correcta 100\,\% (9/9) & 32 \texttt{ok}, 6 \texttt{retrieval\_miss}, \\
+        \rowcolor{hlcolor!75}
+        Tríada RAG & Faithf. 0,980 · AnsRel 0,715 · CtxRel 0,711 & nDCG@5 0,898 (19 ítems) & Falsa 33,3\,\% (12/36) & 7 \texttt{false\_abstention}; $\kappa$ humano pendiente (0/35). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 \section{Riesgos, privacidad, aspectos legales y seguridad}
 
 \begin{itemize}
-    \item \textbf{Privacidad y protección de datos (RGPD y LOPDGDD):} Toda la ingesta, indexación e inferencia se ejecutan en infraestructura propia, aplicando privacidad desde el diseño (art.\,25 del Reglamento (UE) 2016/679) al evitar envíos a nubes externas. Dado que las noticias y los registros de consultas contienen datos personales, el despliegue requiere minimización y limitación del plazo de conservación, garantías de exactitud ante posibles errores de atribución y anonimización de peticiones si en el futuro se consulta una API externa de \emph{fact-checking}.
-    \item \textbf{Seguridad operativa:} En coherencia con las medidas técnicas del art.\,32 del RGPD, los servicios de Docker se enlazan a red local (\texttt{127.0.0.1}), las credenciales residen exclusivamente en variables de entorno (\texttt{.env}, excluido de Git) y Elasticsearch contempla TLS y autenticación. Los servidores de inferencia locales deben permanecer aislados tras red interna o un \emph{proxy} autenticado antes de exponerse a usuarios.
-    \item \textbf{Reglamento de IA de la UE (Reglamento (UE) 2024/1689):} Como asistente documental de consulta y apoyo al \emph{fact-checking} sin decisiones vinculantes sobre derechos, Egia no se clasifica como sistema de alto riesgo del Anexo III, pero queda sujeto a las obligaciones de transparencia del \textbf{art.\,50} (aplicables desde el 2 de agosto de 2026): informar claramente al usuario de que interactúa con una IA (art.\,50.1) y etiquetar los textos informativos de interés público salvo revisión humana con responsabilidad editorial (art.\,50.4). El uso de modelos abiertos sin riesgo sistémico (\textbf{Qwen3 8B} y \textbf{Nemotron 3.5}) se acoge a la exención del art.\,53.2 para proveedores de modelos base, sin eximir al desplegador de la transparencia ni de la alfabetización en IA (art.\,4).
-    \item \textbf{Medios digitales, propiedad intelectual y \emph{scraping} (Directiva (UE) 2019/790 y RDL 24/2021):} Los modelos cuentan con licencias abiertas compatibles: \textbf{Apache-2.0} en Qwen3 8B Q6\_K (y Qwen 2.5/Nomic/F2LLM), MIT en Harrier, y \textbf{OpenMDW-1.1} en Nemotron 3.5 8B (con atribución obligatoria). Respecto a los 14 medios digitales, la excepción de minería de textos y datos (art.\,4 de la Directiva; art.\,67 del RDL 24/2021) exige respetar las reservas expresas legibles por máquina (\texttt{robots.txt} o cabeceras \emph{opt-out}). Asimismo, el derecho afín de editores de prensa (art.\,15 de la Directiva; art.\,129\,bis del TRLPI, vigente dos años) excluye hipervínculos y extractos muy breves, por lo que Egia limita el almacenamiento a indexación interna y devuelve resúmenes propios con enlace al medio original sin republicar artículos completos.
-    \item \textbf{Riesgos técnicos:} Se identifican cuatro riesgos principales: (1) exceso de abstención si los umbrales de búsqueda se calibran con pocos ejemplos; (2) mayor latencia en Qwen3 8B Q6\_K (7,36\,s de media y 12,41\,s p95) y diferencias en los parámetros de muestreo de los ensayos, que limitan la comparación directa de calidad con Qwen 2.5; (3) desfases de cobertura entre las descargas programadas (10:00 y 17:00) o ante noticias solo en vídeo; y (4) errores temporales si se muestra la fecha de captura en lugar de la editorial.
+    \item \textbf{Privacidad y protección de datos (RGPD y LOPDGDD):} Toda la ingesta, indexación e inferencia se ejecutan en infraestructura propia (art.\,25 del RGPD). \hl{Como medidas implantadas (\texttt{privacy\_security.py} y \texttt{query.py}), la telemetría y auditoría de consultas redactan automáticamente PII (\emph{email}, IBAN, DNI/NIE, teléfono español e IPv4), sustituyen identificadores por hash SHA-256 con sal (\texttt{EGIA\_LOG\_SALT}) sin guardar IP ni datos personales, aplican un plazo cerrado de \textbf{30 días} (\texttt{QUERY\_LOG\_RETENTION\_DAYS=30}) con purga programable (\texttt{--purge}) y exponen el detalle en \texttt{GET /api/v1/privacy} y en el modal web.}
+    \item \textbf{Seguridad operativa:} \hl{Además del enlace local (\texttt{127.0.0.1}), secretos en \texttt{.env} y TLS/autenticación en ES, se implantó defensa frente a \emph{prompt injection} en consulta y noticias scrapeadas (\texttt{sanitize\_untrusted\_context}), limitación de tasa (\emph{rate limit} 60 req/60\,s), consultas SQL parametrizadas y el rol PostgreSQL de solo lectura \texttt{egia\_reader} (\texttt{03\_security\_roles.sql}).}
+    \item \textbf{Reglamento de IA de la UE (Reglamento (UE) 2024/1689):} Como asistente documental sin decisiones vinculantes, Egia cumple el \textbf{art.\,50.1} \hl{mostrando de forma permanente en la interfaz y en \texttt{ai\_notice} de la API el aviso de interacción con IA} (\emph{«Estás hablando con un asistente de IA. Puede cometer errores...»}). El uso de modelos abiertos sin riesgo sistémico (\textbf{Qwen3 8B} y \textbf{Nemotron 3.5}) se acoge al art.\,53.2 sin eximir al desplegador de la alfabetización en IA (art.\,4).
+    \item \textbf{Medios digitales, propiedad intelectual y \emph{scraping} (Directiva (UE) 2019/790 y RDL 24/2021):} Los modelos cuentan con licencias compatibles (\textbf{Apache-2.0} en Qwen3/Qwen 2.5/Nomic/F2LLM, MIT en Harrier, \textbf{OpenMDW-1.1} en Nemotron 3.5 con atribución). Para los 14 medios (art.\,4 y art.\,15), Egia indexa internamente y muestra extractos breves con enlace al medio original; \hl{la verificación de \texttt{robots.txt} (17/12/2026) detectó que 5 cabeceras bloquean \emph{crawlers} de IA (\emph{20minutos}, \emph{El Correo}, \emph{El Mundo}, \emph{El País}, \emph{La Razón}), 3 fijan \texttt{Crawl-delay} (\emph{Público} 5\,s; \emph{G24} y \emph{Cuatro} 10\,s), 5 no declaran bloqueos de IA (\emph{Antena 3}, \emph{EITB}, \emph{elDiario.es}, \emph{OKDIARIO}, \emph{RTVE}) y \emph{Telecinco} devolvió HTTP 403. Responsable del tratamiento: Equipo egIA (Nicolás Pascual de Lallana, Ibai Bonilla y Ander Arias -- Centro de Formación Somorrostro).}
+    \item \textbf{Riesgos técnicos:} (1) falsa abstención (33,3\,\%) si el umbral/guardia léxica es conservador; (2) latencia de Qwen3 8B Q6\_K (7,36\,s media); (3) cobertura de noticias solo en vídeo; y (4) riesgo residual si una inyección evade patrones heurísticos.
 \end{itemize}
 
 \section{Sesgos e IA responsable}
 
-El corpus actual se restringe a 14 medios digitales generalistas (excluyendo deportes o cultura), con foco en español y gallego y menor presencia de otras lenguas cooficiales. Además, la evaluación actual se apoya en juicios automáticos de LLM sin un estándar humano amplio, lo que puede trasladar sesgos del modelo evaluador.
+\hl{Sobre el corpus consolidado de \textbf{12.209 artículos} (\texttt{evaluation/bias\_gender.py}), la representatividad medida muestra concentración en prensa estatal (\textbf{10.194} estatal frente a \textbf{1.379} de Euskadi y \textbf{636} de Galicia), predominio del español (\textbf{11.537} frente a 636 en gallego, 22 en euskera y 14 en catalán) y una cuota del \textbf{34,80\,\%} entre los dos mayores medios (\emph{La Razón} 20,70\,\%, \emph{20minutos} 14,10\,\%, HHI = 0,1047). Esta distribución sesga los encuadres si no se diversifican las fuentes recuperadas.}
 
-Entre los posibles sesgos, las fuentes y los modelos pueden infrarrepresentar a las mujeres o asociar ocupaciones y responsabilidades con estereotipos de género. Para detectarlo se propone revisar la representación en las noticias y comparar respuestas a preguntas equivalentes que varíen el género, comprobando atribuciones, lenguaje y fuentes recuperadas. Si se detectan diferencias injustificadas, se revisarían las anotaciones, los ejemplos y las instrucciones, sin alterar los hechos de las fuentes, y se repetirían las pruebas. Esta evaluación específica aún no se ha realizado.
+\hl{En la prueba \emph{online} de sesgo de género (\texttt{bias\_gender.py}, 10 pares contrafactuales contra la API en vivo) se obtuvo \texttt{article\_jaccard} medio \textbf{0,7633}, \texttt{media\_jaccard} \textbf{0,8167}, $\Delta$ similitud \textbf{0,0414}, $\Delta$ sentimiento \textbf{0,1333}, simetría de longitud \textbf{0,8088} y abstención del \textbf{80\,\%} (masc.) frente al \textbf{60\,\%} (fem.). Se observaron divergencias en \emph{candidato/a} (\texttt{jaccard=0,0}, abstención solo masc.), \emph{empresario/a} ($\Delta$ sent.\,=1,0) y \emph{político/a} (\texttt{media\_jaccard=0,6667}), dependientes de la cobertura real y la muestra reducida.}
 
-\textbf{Medidas de IA responsable implantadas y previstas:}
+\textbf{\hl{Medidas de IA responsable implantadas (verificadas en código):}}
 \begin{itemize}
-    \item \textbf{Trazabilidad a fuente:} Cada respuesta se vincula al fragmento, medio, URL y fecha editorial de origen para que cualquier usuario pueda verificarla.
-    \item \textbf{Abstención explícita:} Ante falta de evidencia en el índice local, el diseño prioriza declarar que no dispone de datos antes que completar información de memoria.
-    \item \textbf{Separación experimental:} Calibración y evaluación se mantienen aisladas por acontecimiento, distinguiendo siempre entre etiquetas humanas y revisiones automáticas.
-    \item \textbf{Transparencia y respeto editorial:} Se prevé el aviso explícito de interacción con IA (art.\,50 del AI Act) y la verificación técnica de directivas \texttt{robots.txt} y reservas \emph{opt-out} en la captura de prensa.
-    \item \textbf{Supervisión humana (\emph{Human-in-the-Loop}):} Egia actúa como herramienta de apoyo documental y nunca como árbitro autónomo; dado que la evaluación de Qwen3 8B Q6\_K se apoya en un juez automático sin calibrar y falta validación integral (\emph{end-to-end}), las verificaciones críticas requieren revisión humana previa.
+    \item \textbf{Trazabilidad y diversificación \emph{round-robin}:} cada respuesta enlaza fragmentos, medio, URL y fecha editorial, \hl{y la recuperación alterna fuentes por medio (\texttt{\_select\_diverse\_articles}) para evitar que una única cabecera domine el top-$k$.}
+    \item \textbf{Abstención explícita y enfoque no absoluto:} ante falta de evidencia se declara insuficiencia de datos, \hl{y el contraste entre medios se formula como consistencia entre fuentes con grado de confianza, nunca como veredicto absoluto de veracidad.}
+    \item \textbf{Transparencia implantada:} \hl{aviso permanente de interacción con IA en interfaz y API (\texttt{ai\_notice}) y redacción de PII en registros.}
+    \item \textbf{Supervisión humana (\emph{Human-in-the-Loop}):} Egia actúa como apoyo documental; dado que falta completar la validación humana ($\kappa$), las verificaciones críticas requieren revisión humana previa.
 \end{itemize}
 
 \end{document}
