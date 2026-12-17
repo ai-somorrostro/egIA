@@ -152,9 +152,7 @@ docker compose exec pipeline-scheduler python -m pipeline.flows.ingest_and_clean
 El límite afecta a la extracción por medio, no garantiza un número de noticias:
 pueden influir la disponibilidad de fuentes, el filtrado y las noticias ya
 vistas. El flujo escribe Markdown local, publica referencias a esos ficheros
-en Kafka y después limpia directamente los ficheros pendientes antes de
-ejecutar Polars. El consumer Kafka funciona en paralelo: su resultado no es un
-requisito para que Prefect continúe. El flujo genera el Parquet y sincroniza
+en Kafka y después <mark>ejecuta de forma acotada y secuencial el consumo de `raw.articles` (limpieza hacia `cleaned.articles` / `dlq.articles`) y de `cleaned.articles` antes de lanzar Polars (con validación de calidad `quality.py`).</mark> El flujo genera el Parquet y sincroniza
 los resultados con PostgreSQL y Elasticsearch. Comprueba su salida y los logs
 antes de volver a ejecutarlo. Los archivos generados se guardan bajo
 `ingest/files/` y `ingest/logs/`, montados desde el host; no los borres sin
@@ -165,33 +163,16 @@ revisar su uso.
 Compose levanta un broker Kafka KRaft de un solo nodo, sin autenticación ni
 cifrado en la configuración incluida. El código crea los topics que faltan con
 una partición y factor de replicación 1; no cambia los que ya existen. Los
-nombres por defecto son `raw.articles` y
-`cleaned.articles`; se pueden cambiar con `KAFKA_RAW_TOPIC` y
-`KAFKA_CLEANED_TOPIC`. El consumer group por defecto es
+nombres por defecto son `raw.articles`,
+`cleaned.articles` <mark>y `dlq.articles`</mark>; se pueden cambiar con `KAFKA_RAW_TOPIC`,
+`KAFKA_CLEANED_TOPIC` <mark>y `KAFKA_DLQ_TOPIC`</mark>. El consumer group por defecto es
 `egia-markdown-cleaner` (`KAFKA_CLEANER_GROUP`).
 
 Los mensajes no transportan el Markdown completo: contienen metadatos y rutas
-al fichero del host (`raw_path` y `relative_path`). El productor y el consumer
-necesitan por tanto ver el mismo volumen de `ingest/files/`. `pipeline-consumer`
-limpia los ficheros y publica un evento en `cleaned.articles`, pero hoy no hay
-otro consumer de ese topic. El flujo Prefect usa además `run_cleaning`
-directamente y no espera confirmación del consumer. No hay transacción Kafka
-que vincule la limpieza, la publicación del evento limpio y el commit del
-offset; no se debe asumir procesamiento exactamente una vez ni alta
-disponibilidad.
-El consumer y la reconciliación de Prefect comparten el directorio limpio y
-pueden intentar procesar el mismo fichero en paralelo; no hay un bloqueo
-interproceso que los serialice.
+al fichero del host (`raw_path` y `relative_path`), <mark>con esquema versionado (`schema_version: "1.0"`) y clave determinista `url_hash`.</mark> El productor y el consumer
+necesitan por tanto ver el mismo volumen de `ingest/files/`. <mark>Dentro del flow Prefect, `consume-raw-and-clean-kafka` limpia en lote acotado y publica en `cleaned.articles`, y `consume-cleaned-articles-kafka` verifica `cleaned.articles` antes de Polars (la limpieza directa queda solo como respaldo explícito cuando `use_kafka=False`). El productor usa `acks=all` e `enable.idempotence=True`, y el consumer usa `enable.auto.commit=False`: confirma el *offset* manualmente solo tras entrega verificada por *callback* + `flush()` o tras enrutar a `dlq.articles` (*at-least-once* + idempotencia en PostgreSQL).</mark>
 
-El consumer confirma el offset después de encolar el evento limpio, sin esperar
-su confirmación de entrega; si se interrumpe antes del `flush`, ese evento puede
-no llegar al broker aunque el offset ya esté confirmado. Las excepciones al
-procesar no se confirman y el mensaje puede volver a leerse.
-
-Los errores de entrega detectados por el callback del productor se incluyen en
-el resumen de Kafka, pero la tarea devuelve ese resumen en vez de lanzar una
-excepción. Por ello, un error comunicado así no activa por sí mismo los
-reintentos de Prefect; el flujo prosigue con la reconciliación directa.
+<mark>Si falla una entrega o la proporción de mensajes a DLQ supera `max_dlq_ratio` (0,25 por defecto), la tarea lanza una excepción para activar reintentos y *hooks* de Prefect y detener las cargas posteriores.</mark>
 
 Para comprobar topics y actividad desde el contenedor del broker:
 
@@ -273,7 +254,7 @@ la ingesta, la generación y la verificación funcionen de extremo a extremo.
   verdadera o falsa.
 
 La API envía en segundo plano el contenido de cada petición de consulta a
-`LOGSTASH_URL`. Si no se configura, el código usa una dirección privada del
+`LOGSTASH_URL` <mark>tras aplicar redacción automática de PII (correo, IBAN, DNI/NIE, teléfono e IPv4) y hash seudonimizado con sal (`EGIA_LOG_SALT`), con retención cerrada de `QUERY_LOG_RETENTION_DAYS` (30 días por defecto) y purga mediante `make purge-logs` (`python -m api.services.privacy_security --purge`).</mark> Si `LOGSTASH_URL` no se configura, el código usa una dirección privada del
 entorno original. Configura un destino apropiado y revisa acceso, retención y
 tratamiento de datos antes de usar preguntas sensibles. Logstash, Kibana y
 Metricbeat requieren despliegue y configuración independientes; sus archivos

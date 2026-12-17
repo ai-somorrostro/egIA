@@ -9,6 +9,7 @@ Almacenamiento relacional persistente para los artículos ya normalizados, filtr
 - **Inicialización automática**: incluye en `/docker-entrypoint-initdb.d/`:
   - [`01_schema.sql`](../../storage/postgres/init/01_schema.sql): extensión `pg_trgm`, tablas, claves, restricciones, columna generada `search_vector`, trigger `set_updated_at` e índices.
   - [`02_seed_catalogs.sql`](../../storage/postgres/init/02_seed_catalogs.sql): catálogos iniciales de los 14 medios y 7 temáticas.
+  - <mark>[`03_security_roles.sql`](../../storage/postgres/init/03_security_roles.sql): rol de mínimo privilegio y solo lectura `egia_reader` (`SELECT` sobre las 9 tablas de corpus y *fact-checks*, sin permisos de escritura) para aislar las consultas de la API/chatbot.</mark>
 
 ## 2. Diagrama Entidad-Relación
 
@@ -173,3 +174,21 @@ Resultados observados tras cargar los **1.182 artículos** de `ingest/files/proc
 - `top_tags_inverted_idx`: `2.619 ms`.
 - `fulltext_search_gin` (forzando índice con `SET enable_seqscan = off` sobre el corpus de 1.182 filas): `9.782 ms` usando `Bitmap Index Scan on idx_articles_search_vector`.
 - `trigram_title_similarity` (forzando índice con `SET enable_seqscan = off`): `7.110 ms` usando `Bitmap Index Scan on idx_articles_title_trgm`.
+
+### <mark>6.1 Pruebas de rendimiento de escritura e impacto de índices</mark>
+
+<mark>Resultados medidos con [`benchmarks/bench_postgres_write.py`](../../benchmarks/bench_postgres_write.py) (3 repeticiones por volumen sobre esquema aislado `bench_egia_write` con índices B-tree y GIN español, 16/12/2026; evidencia en [`bench_postgres_write.csv`](../../benchmarks/results/20261216T165709Z/bench_postgres_write.csv)):</mark>
+
+| Estrategia | Filas | Mediana | Filas/s | MB/s | Tamaño total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| <mark>`row_by_row` (índices activos)</mark> | <mark>1.000</mark> | <mark>`0.2141 s`</mark> | <mark>4.671,2</mark> | <mark>2,096</mark> | <mark>1,33 MiB</mark> |
+| <mark>`batch_on_conflict` (500/lote)</mark> | <mark>10.000</mark> | <mark>`0.9691 s`</mark> | <mark>10.318,4</mark> | <mark>4,680</mark> | <mark>13,09 MiB</mark> |
+| <mark>`copy` (índices activos)</mark> | <mark>10.000</mark> | <mark>`0.4515 s`</mark> | <mark>22.149,2</mark> | <mark>10,046</mark> | <mark>13,09 MiB</mark> |
+| <mark>`copy_then_indexes`</mark> | <mark>10.000</mark> | <mark>`0.3824 s`</mark> | <mark>26.152,5</mark> | <mark>11,862</mark> | <mark>8,95 MiB</mark> |
+| <mark>`batch_on_conflict` (500/lote)</mark> | <mark>100.000</mark> | <mark>`9.4819 s`</mark> | <mark>10.546,5</mark> | <mark>4,834</mark> | <mark>90,85 MiB</mark> |
+| <mark>`batch_values` (500/lote)</mark> | <mark>100.000</mark> | <mark>`7.8294 s`</mark> | <mark>12.772,4</mark> | <mark>5,854</mark> | <mark>90,85 MiB</mark> |
+| <mark>`executemany`</mark> | <mark>100.000</mark> | <mark>`6.0949 s`</mark> | <mark>16.407,2</mark> | <mark>7,520</mark> | <mark>90,85 MiB</mark> |
+| <mark>`copy` (índices activos)</mark> | <mark>100.000</mark> | <mark>`4.7134 s`</mark> | <mark>21.216,2</mark> | <mark>9,724</mark> | <mark>91,12 MiB</mark> |
+| <mark>`copy_then_indexes`</mark> | <mark>100.000</mark> | <mark>`4.0389 s`</mark> | <mark>24.759,2</mark> | <mark>11,348</mark> | <mark>86,79 MiB</mark> |
+
+<mark>En lectura posterior sobre 100.000 filas (`EXPLAIN (ANALYZE, BUFFERS)`): `spanish_full_text_search` `0.230 ms`, `daily_report_by_date` `1.233 ms` y `recent_by_media` `5.925 ms`. Conclusión operativa: `copy_then_indexes` es la opción óptima para cargas masivas iniciales y `COPY` a tabla temporal + `INSERT ... ON CONFLICT DO UPDATE` ([`storage/postgres/db.py`](../../storage/postgres/db.py)) combina alto rendimiento e idempotencia en el flujo diario.</mark>

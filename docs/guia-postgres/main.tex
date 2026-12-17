@@ -11,11 +11,32 @@
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{float}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{soul}
+\usepackage{tcolorbox}
 \usepackage{listings}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.multipart}
 \usepackage[hidelinks]{hyperref}
+
+\definecolor{hlcolor}{HTML}{FEF08A}
+\sethlcolor{hlcolor}
+\soulregister\texttt7
+\soulregister\textbf7
+\soulregister\emph7
+\soulregister\ref7
+\newtcolorbox{nuevobloque}{
+    colback=hlcolor!65,
+    colframe=hlcolor!80!black,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=4pt,
+    right=4pt,
+    top=3pt,
+    bottom=3pt,
+    before skip=3pt,
+    after skip=3pt
+}
 
 \definecolor{codebg}{HTML}{F8FAFC}
 \definecolor{codeborder}{HTML}{CBD5E1}
@@ -59,7 +80,7 @@
     \vspace{0.28em}
     {\small Documento técnico del proyecto \emph{egIA} · Sistemas de Big Data\par}
     \vspace{0.15em}
-    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · 11 de diciembre de 2026\par}
+    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · \hl{17 de diciembre de 2026 (actualizado)}\par}
 \end{center}
 \vspace{0.2em}
 \hrule
@@ -71,7 +92,8 @@ Dentro de la arquitectura del proyecto \textbf{egIA}, \textbf{PostgreSQL 16} act
 
 \begin{itemize}
     \item \textbf{Estructura e inicialización:} la base de datos \texttt{egia} (desplegada sobre \texttt{postgres:16-alpine} en el nodo \texttt{kibana}, puerto \texttt{5432}, con almacenamiento persistente) incorpora la extensión \texttt{pg\_trgm} para búsquedas por similitud, \textbf{10 tablas relacionales}, catálogos iniciales de \textbf{14 medios de comunicación} y \textbf{7 áreas temáticas}, \textbf{11 índices explícitos}, una columna calculada de búsqueda en español y un disparador (\emph{trigger}) de actualización temporal.
-    \item \textbf{Carga transaccional sin duplicados:} las inserciones masivas se ejecutan dentro de transacciones atómicas mediante tablas temporales y sentencias \texttt{COPY} seguidas de \texttt{INSERT ... ON CONFLICT DO UPDATE}, evitando duplicados si una noticia reaparece en distintas portadas o ejecuciones.
+    \item \textbf{Carga transaccional sin duplicados:} las inserciones masivas se ejecutan dentro de transacciones atómicas mediante tablas temporales y sentencias \texttt{COPY} seguidas de \texttt{INSERT ... ON CONFLICT DO UPDATE}, evitando duplicados si una noticia reaparece en distintas portadas o ejecuciones. \hl{El campo \texttt{summary\_json} de \texttt{pipeline\_runs} almacena además las métricas de calidad de Polars.}
+    \item \hl{\textbf{Principio de mínimo privilegio (seguridad):} el script \texttt{03\_security\_roles.sql} define el rol de solo lectura \texttt{egia\_reader} (\texttt{GRANT} \texttt{SELECT} sobre las 9 tablas del corpus y \emph{fact-checks}, revocando \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE} y \texttt{TRUNCATE}), aislando al asistente/API frente a escrituras accidentales o inyección SQL.}
 \end{itemize}
 
 \section{Modelo Entidad--Relación, cardinalidades e integridad referencial}
@@ -342,5 +364,55 @@ La Tabla~\ref{tab:explain} recoge los tiempos medidos con \texttt{EXPLAIN (ANALY
         \bottomrule
     \end{tabularx}
 \end{table}
+
+\vspace{0.25em}
+\begin{nuevobloque}
+\textbf{Pruebas de rendimiento de escritura, impacto de índices y almacenamiento (\texttt{benchmarks/bench\_postgres\_write.py}):} sobre un esquema aislado (\texttt{bench\_egia\_write}) con índices B-tree y GIN español, se midieron 6 estrategias de escritura en 3 repeticiones por volumen (1.000, 10.000 y 100.000 artículos sintéticos realistas; Tabla~\ref{tab:bench-write}). En lectura posterior con \texttt{EXPLAIN (ANALYZE, BUFFERS)} sobre 100.000 filas, las consultas mantuvieron baja latencia: búsqueda \emph{full-text} \texttt{0,230\,ms}, informe diario \texttt{1,233\,ms} y recientes por medio \texttt{5,925\,ms}.
+\end{nuevobloque}
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.06}
+    \caption{\hl{Benchmark de escritura e impacto de índices en PostgreSQL (mediana de 3 repeticiones, 16/12/2026).}}
+    \label{tab:bench-write}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedleft\arraybackslash}p{0.08\textwidth} >{\raggedleft\arraybackslash}p{0.10\textwidth} >{\raggedleft\arraybackslash}p{0.11\textwidth} >{\raggedleft\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \rowcolor{hlcolor}
+        \textbf{Estrategia} & \textbf{Filas} & \textbf{Mediana} & \textbf{Filas/s} & \textbf{MB/s} & \textbf{Almacenamiento (tabla + índices = total)} \\
+        \midrule
+        \rowcolor{hlcolor!75}
+        \texttt{row\_by\_row} (con índices) & 1.000 & \texttt{0,2141\,s} & \texttt{4.671,2} & \texttt{2,096} & \texttt{0,55 + 0,77 = 1,33\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{batch\_on\_conflict} (500/lote) & 1.000 & \texttt{0,0951\,s} & \texttt{10.512,2} & \texttt{4,718} & \texttt{0,55 + 0,77 = 1,33\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{copy} (índices activos) & 1.000 & \texttt{0,0371\,s} & \texttt{26.983,2} & \texttt{12,110} & \texttt{0,57 + 0,77 = 1,34\,MiB} \\
+        \midrule
+        \rowcolor{hlcolor!75}
+        \texttt{batch\_on\_conflict} (500/lote) & 10.000 & \texttt{0,9691\,s} & \texttt{10.318,4} & \texttt{4,680} & \texttt{5,58 + 7,52 = 13,09\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{executemany} & 10.000 & \texttt{0,5465\,s} & \texttt{18.296,8} & \texttt{8,299} & \texttt{5,58 + 7,52 = 13,09\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{copy} (índices activos) & 10.000 & \texttt{0,4515\,s} & \texttt{22.149,2} & \texttt{10,046} & \texttt{5,57 + 7,52 = 13,09\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{copy\_then\_indexes} & 10.000 & \texttt{0,3824\,s} & \texttt{26.152,5} & \texttt{11,862} & \texttt{5,57 + 3,38 = 8,95\,MiB} \\
+        \midrule
+        \rowcolor{hlcolor!75}
+        \texttt{batch\_on\_conflict} (500/lote) & 100.000 & \texttt{9,4819\,s} & \texttt{10.546,5} & \texttt{4,834} & \texttt{55,81 + 35,04 = 90,85\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{batch\_values} (500/lote) & 100.000 & \texttt{7,8294\,s} & \texttt{12.772,4} & \texttt{5,854} & \texttt{55,81 + 35,04 = 90,85\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{executemany} & 100.000 & \texttt{6,0949\,s} & \texttt{16.407,2} & \texttt{7,520} & \texttt{55,81 + 35,04 = 90,85\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{copy} (índices activos) & 100.000 & \texttt{4,7134\,s} & \texttt{21.216,2} & \texttt{9,724} & \texttt{56,07 + 35,05 = 91,12\,MiB} \\
+        \rowcolor{hlcolor!75}
+        \texttt{copy\_then\_indexes} & 100.000 & \texttt{4,0389\,s} & \texttt{24.759,2} & \texttt{11,348} & \texttt{56,07 + 30,72 = 86,79\,MiB} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{nuevobloque}
+\textbf{Recomendación operativa:} para cargas masivas iniciales, \texttt{copy\_then\_indexes} es la opción más rápida (\textbf{24.759,2 filas/s}, 14\,\% más veloz que \texttt{copy} con índices activos y con índices más compactos: 30,72 frente a 35,05\,MiB en 100k filas). Para la ingesta diaria continua e idempotente (donde \texttt{batch\_on\_conflict} alcanza 10.546,5 filas/s), el patrón de \texttt{storage/postgres/db.py} (tabla temporal + \texttt{COPY} + \texttt{INSERT ... ON CONFLICT DO UPDATE}) combina el rendimiento binario de \texttt{COPY} con actualización sin duplicados.
+\end{nuevobloque}
 
 \end{document}

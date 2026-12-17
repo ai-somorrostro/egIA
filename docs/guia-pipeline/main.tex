@@ -14,6 +14,29 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning}
 \usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{soul}
+\usepackage{tcolorbox}
+
+\definecolor{hlcolor}{HTML}{FEF08A}
+\sethlcolor{hlcolor}
+\soulregister\texttt7
+\soulregister\textbf7
+\soulregister\emph7
+\soulregister\ref7
+\soulregister\allowbreak0
+\newtcolorbox{nuevobloque}{
+    colback=hlcolor!65,
+    colframe=hlcolor!80!black,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=4pt,
+    right=4pt,
+    top=3pt,
+    bottom=3pt,
+    before skip=4pt,
+    after skip=4pt
+}
 
 \linespread{1.03}
 \setlength{\parskip}{0.26em}
@@ -29,7 +52,7 @@
     \vspace{0.3em}
     {\small Documento técnico del proyecto \emph{egIA} · Sistemas de Big Data\par}
     \vspace{0.15em}
-    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · 10 de diciembre de 2026\par}
+    {\footnotesize Nicolás Pascual de Lallana, Ibai Bonilla, Ander Arias · \hl{17 de diciembre de 2026 (actualizado)}\par}
 \end{center}
 \vspace{0.25em}
 \hrule
@@ -37,9 +60,12 @@
 
 \section{Análisis de fuentes, formatos y flujo de datos}
 
-El \emph{pipeline} de datos de \textbf{egIA} automatiza la captura de noticias en prensa digital española y gallega y su transformación tabular antes de persistir el corpus en dos almacenes complementarios: \textbf{PostgreSQL 16} (para análisis SQL estructurado y auditoría) y \textbf{Elasticsearch 9.5.5} (para búsqueda semántica en el asistente conversacional). Kafka transporta eventos con metadatos y referencias a los ficheros; su consumer limpia en paralelo, pero el flujo Prefect también ejecuta una limpieza directa de reconciliación y no espera al consumer para continuar.
+El \emph{pipeline} de datos de \textbf{egIA} automatiza la captura de noticias en prensa digital española y gallega y su transformación tabular antes de persistir el corpus en dos almacenes complementarios: \textbf{PostgreSQL 16} (para análisis SQL estructurado y auditoría) y \textbf{Elasticsearch 9.5.5} (para búsqueda semántica en el asistente conversacional). \hl{Kafka transporta los eventos de forma secuencial y acotada en dos etapas (\texttt{raw.articles} $\rightarrow$ \texttt{cleaned.articles}, con cola de errores \texttt{dlq.articles}) integradas dentro del grafo de dependencias de Prefect 3.}
 
-En la última consolidación del sistema (10 de diciembre de 2026), el corpus reúne \textbf{7.903 artículos únicos} (\textbf{4.692.413 palabras}; media de \textbf{593,75 palabras por noticia}) procedentes de \textbf{14 medios digitales}: \emph{La Razón} (1.548), \emph{20minutos} (1.068), \emph{OKDIARIO} (765), \emph{Antena 3} (644), \emph{elDiario.es} (564), \emph{El Correo} (561), \emph{Público} (504), \emph{Telecinco} (446), \emph{El Mundo} (439), \emph{G24} (422), \emph{EITB} (332), \emph{El País} (313), \emph{RTVE} (272) y \emph{Cuatro} (25), clasificados en siete áreas temáticas (\emph{política nacional}: 3.853, \emph{sociedad}: 1.335, \emph{economía}: 1.147, \emph{internacional}: 499, \emph{actualidad}: 472, \emph{ciencia y tecnología}: 340 y \emph{opinión}: 257). La Tabla~\ref{tab:fuentes} sintetiza las etapas del flujo.
+\begin{nuevobloque}
+En la consolidación del 16 de diciembre de 2026 (\texttt{polars\_pipeline.py --dry-run}), el corpus reúne \textbf{12.209 artículos únicos} (\textbf{7.467.488 palabras}; media de \textbf{611,64 palabras por noticia}, procesados en \textbf{14.106\,ms}) procedentes de \textbf{14 medios digitales}: \emph{La Razón} (2.527), \emph{20minutos} (1.721), \emph{OKDIARIO} (1.239), \emph{El Correo} (915), \emph{elDiario.es} (914), \emph{Antena 3} (802), \emph{Telecinco} (679), \emph{Público} (668), \emph{El Mundo} (644), \emph{G24} (636), \emph{El País} (513), \emph{EITB} (464), \emph{RTVE} (453) y \emph{Cuatro} (34), clasificados en siete áreas temáticas (\emph{política nacional}: 5.486, \emph{sociedad}: 2.225, \emph{economía}: 1.916, \emph{internacional}: 884, \emph{actualidad}: 736, \emph{ciencia y tecnología}: 551 y \emph{opinión}: 411).
+\end{nuevobloque}
+La Tabla~\ref{tab:fuentes} sintetiza las etapas del flujo.
 
 \begin{table}[H]
     \centering
@@ -53,8 +79,10 @@ En la última consolidación del sistema (10 de diciembre de 2026), el corpus re
         \midrule
         Prensa digital (14 medios) & Páginas web $\rightarrow$ Markdown con metadatos & Dos veces al día (10:00 y 17:00) y bajo demanda & Extracción de 50 portadas y secciones editoriales hacia almacenamiento local. \\
         Archivos históricos locales & Markdown (solo lectura) & En cada consolidación tabular & Carga opcional de noticias previas sin modificar los ficheros originales. \\
-        Mensajería (Kafka) & Eventos JSON con metadatos y rutas a ficheros & Consumer continuo, publicación por ejecución & El consumer limpia eventos de \texttt{raw.articles} y publica en \texttt{cleaned.articles}; la reconciliación de Prefect limpia directamente los ficheros pendientes. \\
-        Capa analítica (Polars) & Parquet comprimido y resumen JSON & Tras cada ejecución programada & Dataset unificado, tipado y deduplicado listo para carga masiva. \\
+        \rowcolor{hlcolor}
+        Mensajería (Kafka) & Eventos JSON versionados (\texttt{schema\_version 1.0}) & Productor idempotente + consumo acotado en flujo & Publica \texttt{raw.articles}; limpia en lote acotado hacia \texttt{cleaned.articles} (o \texttt{dlq.articles}) y verifica \texttt{cleaned.articles} antes de Polars. \\
+        \rowcolor{hlcolor}
+        Capa analítica (Polars) & Parquet comprimido, resumen JSON e informe de calidad & Tras el consumo de \texttt{cleaned.articles} & Dataset tipado y deduplicado + validación de nulos, duplicados, consistencia y umbrales (\texttt{quality.py}). \\
         Destinos y verificación externa & Relacional (PostgreSQL) y vectorial (Elasticsearch) & Al cierre del flujo y durante consultas & PostgreSQL guarda noticias, autores, etiquetas y verificaciones externas; Elasticsearch indexa fragmentos vectorizados. \\
         \bottomrule
     \end{tabularx}
@@ -62,73 +90,75 @@ En la última consolidación del sistema (10 de diciembre de 2026), el corpus re
 
 \section{Arquitectura del \emph{pipeline} y flujo de datos}
 
-La Figura~\ref{fig:pipeline} distingue el recorrido principal de Prefect del recorrido de eventos Kafka. El flujo programado captura noticias, publica eventos y ejecuta directamente la limpieza de reconciliación antes de Polars. El servicio \texttt{pipeline-consumer} también consume \texttt{raw.articles} y escribe en el mismo directorio limpio; ambos procesos pueden intentar limpiar el mismo fichero y no hay un bloqueo interproceso que los serialice. Prefect no espera el resultado del consumer y el flujo no consume \texttt{cleaned.articles}. Prefect 3 orquesta las tareas y aplica los reintentos configurados, pero no existe una transacción distribuida entre Kafka, los ficheros y los almacenes.
+\begin{nuevobloque}
+\textbf{Actualización del flujo Kafka–Prefect (coherencia entre diseño y código):} anteriormente existía una ruta incoherente donde Prefect ejecutaba una limpieza directa paralela sin esperar al \emph{consumer} de Kafka ni leer \texttt{cleaned.articles}, y el \emph{consumer} confirmaba el \emph{offset} antes de asegurar la entrega. En la versión actual se eliminó esa duplicidad: Prefect 3 orquesta una cadena secuencial con dependencias explícitas (\texttt{wait\_for}) donde la captura publica en \texttt{raw.articles}, \texttt{consume-raw-and-clean-kafka} limpia en lote acotado y publica en \texttt{cleaned.articles} (o \texttt{dlq.articles}), y \texttt{consume-cleaned-articles-kafka} valida \texttt{cleaned.articles} antes de lanzar Polars. La limpieza directa queda únicamente como respaldo explícito cuando se ejecuta sin Kafka (\texttt{use\_kafka=False}).
+\end{nuevobloque}
 
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         font=\scriptsize,
-        node distance=0.45cm and 0.36cm,
+        node distance=0.40cm and 0.30cm,
         box/.style={
             draw=black!75, fill=gray!6, rounded corners=2.5pt,
-            text width=2.45cm, minimum height=1.50cm,
-            align=center, inner sep=4pt, line width=0.6pt
+            text width=2.25cm, minimum height=1.55cm,
+            align=center, inner sep=3.5pt, line width=0.6pt
+        },
+        hlbox/.style={
+            draw=black!80, fill=hlcolor!80, rounded corners=2.5pt,
+            text width=2.40cm, minimum height=1.55cm,
+            align=center, inner sep=3.5pt, line width=0.7pt
         },
         destbox/.style={
             draw=black!75, fill=gray!6, rounded corners=2.5pt,
-            text width=2.65cm, minimum height=1.18cm,
+            text width=2.55cm, minimum height=1.15cm,
             align=center, inner sep=4pt, line width=0.6pt
         },
         sidebox/.style={
             draw=black!65, fill=white, rounded corners=2.5pt,
-            text width=2.45cm, minimum height=0.88cm,
+            text width=2.25cm, minimum height=0.88cm,
             align=center, inner sep=3.5pt, line width=0.55pt
         },
         orch/.style={
-            draw=black!75, fill=gray!10, rounded corners=2.5pt,
-            text width=8.35cm, minimum height=0.92cm,
+            draw=black!80, fill=hlcolor!70, rounded corners=2.5pt,
+            text width=12.4cm, minimum height=0.95cm,
             align=center, inner sep=4.5pt, line width=0.65pt
         },
         arr/.style={-{Stealth[length=2mm]}, line width=0.65pt, color=black!85},
         darr/.style={-{Stealth[length=2mm]}, line width=0.55pt, dashed, color=black!65}
     ]
-        % Flujo principal horizontal (de izquierda a derecha)
+        % Flujo principal secuencial (de izquierda a derecha)
         \node[box] (src1) {\textbf{Fuentes Web}\\[2pt]14 medios digitales\\(50 secciones)\\[2pt]{\tiny Carga diaria}};
-        \node[box, right=of src1] (ing) {\textbf{1. Captura}\\[2pt]Firecrawl v2\\[2pt]Enlaces $\rightarrow$ Markdown\\con metadatos};
-        \node[box, right=of ing] (kaf) {\textbf{Eventos}\\[2pt]Kafka KRaft\\[2pt]\texttt{raw.articles}\\JSON con metadatos y rutas};
-        \node[box, right=of kaf] (pol) {\textbf{3. Reconciliación}\\[2pt]Limpieza directa + Polars\\[2pt]Fechas UTC, filtros,\\deduplicación y Parquet};
+        \node[box, right=of src1] (ing) {\textbf{1. Captura}\\[2pt]Firecrawl v2\\[2pt]Markdown +\\metadatos};
+        \node[hlbox, right=of ing] (kaf) {\textbf{2. Kafka Raw + Clean}\\[2pt]\texttt{raw.articles} $\rightarrow$ cleaner acotado $\rightarrow$ \texttt{cleaned.articles}};
+        \node[hlbox, right=of kaf] (pol) {\textbf{3. \texttt{cleaned} + Polars}\\[2pt]Verificación Kafka +\\validación calidad +\\Parquet};
 
-        % Destinos finales a la derecha con separación amplia
-        \node[destbox, right=0.52cm of pol, yshift=0.76cm] (pg) {\textbf{4a. PostgreSQL 16}\\[2pt]Modelo relacional,\\búsqueda SQL y auditoría};
-        \node[destbox, below=0.40cm of pg] (es) {\textbf{4b. Elasticsearch}\\[2pt]Fragmentos y vectores\\semánticos (1024 dim.)};
+        % Destinos finales a la derecha
+        \node[destbox, right=0.45cm of pol, yshift=0.72cm] (pg) {\textbf{4a. PostgreSQL 16}\\[2pt]Modelo relacional,\\búsqueda SQL y auditoría};
+        \node[destbox, below=0.38cm of pg] (es) {\textbf{4b. Elasticsearch}\\[2pt]Fragmentos y vectores\\semánticos (1024 dim.)};
 
-        % Entradas y servicios complementarios (en extremos izquierdo y derecho)
-        \node[sidebox, below=0.48cm of src1] (src2) {\textbf{Histórico local}\\[1pt]Lectura opcional\\sin alterar originales};
-        \node[sidebox, below=0.40cm of kaf] (consumer) {\textbf{pipeline-consumer}\\[1pt]Limpia en paralelo\\y publica \texttt{cleaned.articles}\\(sin consumidor posterior)};
-        \node[sidebox, below=0.40cm of es] (src3) {\textbf{Google Fact Check}\\[1pt]Verificación externa\\bajo consulta};
+        % Entradas y servicios complementarios
+        \node[sidebox, below=0.45cm of src1] (src2) {\textbf{Histórico local}\\[1pt]Lectura opcional\\sin alterar originales};
+        \node[sidebox, fill=hlcolor!65, below=0.62cm of kaf] (dlq) {\textbf{DLQ \texttt{dlq.articles}}\\[1pt]Mensajes malformados\\o fallo permanente};
+        \node[sidebox, below=0.35cm of es] (src3) {\textbf{Google Fact Check}\\[1pt]Verificación externa\\bajo consulta};
 
-        % Prefect como anotación de orquestación, separada del consumer Kafka paralelo
-        \node[orch, below=2.30cm of kaf] (pref) {
-            \textbf{Orquestación Prefect 3 · Ejecución programada (10:00 y 17:00)}\\[2pt]
-            Captura $\rightarrow$ Kafka $\rightarrow$ Reconciliación $\rightarrow$ Polars $\rightarrow$ PostgreSQL $\rightarrow$ Elasticsearch
+        % Prefect orquestando toda la cadena secuencial (debajo sin solapamientos)
+        \node[orch, below=1.95cm of dlq, xshift=-0.15cm] (pref) {
+            \textbf{Orquestación Prefect 3 · Dependencias estrictas (\texttt{wait\_for}), reintentos, \emph{hooks} y artefacto resumen}\\[2pt]
+            \texttt{scrape} $\rightarrow$ \texttt{publish raw} $\rightarrow$ \texttt{consume raw->cleaned} $\rightarrow$ \texttt{consume cleaned} $\rightarrow$ \texttt{Polars+Calidad} $\rightarrow$ \texttt{PG} + \texttt{ES}
         };
 
         % Flechas principales
         \draw[arr] (src1) -- (ing);
         \draw[arr] (ing) -- (kaf);
-        \draw[arr] (ing.north) -- ++(0,0.32) -| (pol.north);
-        \draw[darr] (kaf) -- (consumer);
-        \draw[darr] (consumer.east) -- ++(0.20,0) |- (pol.south);
-        \draw[arr] (pol.east) -- ++(0.24,0) |- (pg.west);
-        \draw[arr] (pol.east) -- ++(0.24,0) |- (es.west);
-
-        % Histórico local -> Polars por el canal horizontal limpio sobre Prefect
-        \draw[arr] (src2.east) -- ++(0.28,0) |- ([yshift=-0.32cm]pol.south west) -- (pol.south west);
-
-        % Google Fact Check -> PostgreSQL rodeando limpiamente por la derecha
-        \draw[darr] (src3.east) -- ++(0.28,0) |- (pg.east);
+        \draw[arr] (kaf) -- (pol);
+        \draw[darr] (kaf) -- (dlq);
+        \draw[arr] (pol.east) -- ++(0.22,0) |- (pg.west);
+        \draw[arr] (pol.east) -- ++(0.22,0) |- (es.west);
+        \draw[arr] (src2.east) -- ++(0.22,0) |- ([yshift=-0.22cm]pol.south west) -- (pol.south west);
+        \draw[darr] (src3.east) -- ++(0.22,0) |- (pg.east);
     \end{tikzpicture}
-    \caption{Flujo de ingesta: Prefect limpia directamente antes de Polars; Kafka transporta eventos para un consumer paralelo.}
+    \caption{\hl{Flujo unificado de ingesta: Prefect 3 orquesta de forma secuencial las etapas Kafka (\texttt{raw.articles} $\rightarrow$ \texttt{cleaned.articles} / \texttt{dlq.articles}), Polars con validación de calidad, PostgreSQL y Elasticsearch.}}
     \label{fig:pipeline}
 \end{figure}
 
@@ -140,7 +170,7 @@ Cada artículo atraviesa tres fases de transformación antes de quedar disponibl
 
 \begin{enumerate}
     \item \textbf{Limpieza editorial del texto:} un procesador específico de Markdown elimina avisos de privacidad y \emph{cookies}, menús de navegación, enlaces promocionales, botones de redes sociales, bloques de comentarios y páginas no informativas (errores 404, avisos legales o cámaras web). También descarta textos de menos de 25 palabras, separa entradas independientes en coberturas en directo y evita duplicados por identificador, titular y contenido.
-    \item \textbf{Normalización y deduplicación tabular con Polars:} los artículos limpios se cargan en un flujo perezoso con esquema tipado estricto. Se unifican las fechas heterogéneas de los distintos medios a tiempo universal (UTC), se calculan métricas derivadas (número de palabras, caracteres, párrafos, autores y etiquetas), se filtran restos no editoriales y se aplica una deduplicación determinista por identificador, enlace web y pareja medio--titular antes de generar el dataset analítico en formato Parquet comprimido.
+    \item \textbf{Normalización, deduplicación y validación de calidad con Polars:} los artículos limpios se cargan en un flujo perezoso (\texttt{LazyFrame}) con esquema tipado estricto. Se unifican las fechas heterogéneas de los distintos medios a tiempo universal (UTC), se calculan métricas derivadas (número de palabras, caracteres, párrafos, autores y etiquetas), se filtran restos no editoriales y se aplica una deduplicación determinista por identificador, enlace web y pareja medio--titular antes de generar el dataset analítico en formato Parquet comprimido. \hl{Además, el módulo \texttt{quality.py} calcula en cada ingesta un informe de calidad (nulos por columna, duplicados antes/después incluido \texttt{body\_hash}, fechas futuras o no parseables, coherencia dominio--medio, HTML residual y longitud) y evalúa umbrales de aviso y fallo. En la ejecución real sobre 12.209 artículos (\texttt{14.106\,ms}) obtuvo estado \texttt{ok}: 0\,\% nulos en título/cuerpo/URL, 0,05\,\% nulos en fecha (6/12.209), 0\,\% duplicados residuales, 0,02\,\% discordancia de dominio (3/12.209) y 0,11\,\% HTML residual (13/12.209).}
     \item \textbf{Segmentación jerárquica y vectorización:} para la búsqueda semántica, cada noticia se divide respetando sus cabeceras y párrafos en fragmentos de unas 300 palabras con un ligero solapamiento entre fragmentos consecutivos. Cada fragmento incorpora su título y sección para conservar contexto, se vectoriza localmente con \textbf{Nemotron 3.5 8B} (recortado a 1024 dimensiones y normalizado) y se indexa en Elasticsearch.
 \end{enumerate}
 
@@ -156,8 +186,10 @@ La Tabla~\ref{tab:garantias} resume los mecanismos de tolerancia a fallos e idem
         \toprule
         \textbf{Componente} & \textbf{Mecanismo de persistencia e idempotencia} & \textbf{Control de errores y tolerancia a fallos} \\
         \midrule
-        Prefect 3 & Flujo secuencial con tareas que tienen reintentos configurados, horario fijo diario y ejecución bajo demanda. & La limpieza directa de reconciliación precede a Polars; el arranque puede sincronizar el Parquet existente y registrar fallos de PostgreSQL o Elasticsearch sin impedir que se registre el horario. \\
-        Kafka KRaft & Productor publica referencias JSON a \texttt{raw.articles}; un consumer limpia ficheros y publica \texttt{cleaned.articles}. & El consumer confirma el offset tras encolar el evento limpio, sin esperar su entrega; una interrupción antes del \emph{flush} puede perder ese evento. Las excepciones dejan el offset sin confirmar. La reconciliación Prefect es una ruta paralela, no una espera del consumer. \\
+        \rowcolor{hlcolor}
+        Prefect 3 & Flujo secuencial con dependencias explícitas (\texttt{wait\_for}), horario fijo diario y artefacto Markdown resumen en cada ejecución. & Reintentos y \emph{timeouts} por tarea, \emph{hooks} \texttt{on\_failure}/\texttt{on\_completion} y parada controlada si hay errores de entrega o si la tasa a DLQ supera el 25\,\% (\texttt{max\_dlq\_ratio}). \\
+        \rowcolor{hlcolor}
+        Kafka KRaft & Productor idempotente (\texttt{acks=all}, \texttt{enable.idempotence=True}, clave \texttt{url\_hash}) y esquemas Pydantic versionados (\texttt{1.0}). & \texttt{enable.auto.commit=False}: el \emph{offset} solo se confirma manualmente tras verificar la entrega en \texttt{cleaned.articles} (\emph{callback} + \texttt{flush}) o enviar tras fallo permanente a \texttt{dlq.articles}; ante fallo de broker, no confirma y reprocesa (\emph{at-least-once} + idempotencia en PostgreSQL). \\
         PostgreSQL 16 & Carga masiva mediante tablas temporales y actualización sin duplicados sobre claves únicas. & Transacción atómica por lote completo, resolución de colisiones de URL o titular y registro de auditoría por ejecución. \\
         Elasticsearch 9.5.5 & Comprobación previa de artículos ya indexados e inserción en lotes con identificador determinista. & Conexión tolerante a fallos sobre el clúster de tres nodos; reintento automático si algún fragmento falla al indexar. \\
         \bottomrule
@@ -179,9 +211,10 @@ Las tecnologías seleccionadas responden directamente a la naturaleza de los dat
         \textbf{Característica de los datos} & \textbf{Decisión adoptada} & \textbf{Justificación técnica y alternativa descartada} \\
         \midrule
         Portales web heterogéneos con JavaScript y sin APIs uniformes. & Captura centralizada con Firecrawl v2 en dos fases. & Evita mantener catorce extractores HTML frágiles; el formato Markdown unificado conserva estructura para el RAG. \\
-        Publicación y limpieza desacopladas de los ficheros capturados. & Eventos Kafka KRaft con referencias a los Markdown. & El consumer puede procesar eventos en paralelo, mientras Prefect conserva una limpieza directa de reconciliación; el broker de un nodo no aporta alta disponibilidad. \\
-        Fechas dispares, listas anidadas y noticias duplicadas entre portadas. & Transformación con Polars y exportación a Parquet. & Plan de ejecución optimizado con tipado estricto, mucho más rápido y compacto en disco que CSV o \emph{pandas}. \\
-        Necesidad de ejecuciones periódicas resistentes a fallos puntuales. & Orquestación en Prefect 3 con reintentos por tarea. & Los reintentos ocurren dentro de la tarea que falla; al agotarse, el flujo no se reanuda automáticamente desde ese punto. La ejecución posterior vuelve a iniciar el flujo. \\
+        \rowcolor{hlcolor}
+        Desacoplar captura y limpieza sin perder mensajes ni duplicar rutas. & Kafka KRaft (\emph{at-least-once} + idempotencia) integrado en Prefect 3. & El productor idempotente, el commit manual tras \emph{flush} y la DLQ evitan pérdidas; se elige \emph{at-least-once} + \texttt{ON CONFLICT} en PostgreSQL frente a transacciones distribuidas EOS por menor latencia y simplicidad en un broker de un nodo. \\
+        Fechas dispares, listas anidadas y noticias duplicadas entre portadas. & Transformación con Polars\hl{, informe de calidad (\texttt{quality.py})} y exportación a Parquet. & Plan de ejecución optimizado con tipado estricto, mucho más rápido y compacto en disco que CSV o \emph{pandas}\hl{, y control automático de nulos, duplicados y consistencia en cada lote}. \\
+        Necesidad de ejecuciones periódicas resistentes a fallos puntuales. & Orquestación en Prefect 3 con reintentos\hl{, \emph{timeouts}, \emph{hooks} y dependencias \texttt{wait\_for}}. & \hl{Las tareas dependientes esperan a los consumidores acotados de Kafka (\texttt{max\_messages}, \texttt{idle\_exit\_seconds}); si una etapa crítica o el umbral de calidad fallan, se registra mediante \emph{hooks} y artefacto y se detienen las cargas posteriores.} \\
         Consultas SQL exactas frente a búsqueda por significado. & Arquitectura dual: PostgreSQL + Elasticsearch. & PostgreSQL aporta integridad referencial, auditoría y consultas relacionales; Elasticsearch escala la búsqueda vectorial. \\
         \bottomrule
     \end{tabularx}

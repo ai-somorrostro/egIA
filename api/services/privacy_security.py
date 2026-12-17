@@ -23,7 +23,7 @@ AI_INTERACTION_NOTICE = (
 DEFAULT_RETENTION_DAYS = int(os.getenv("QUERY_LOG_RETENTION_DAYS", "30"))
 DEFAULT_DATA_CONTROLLER = os.getenv(
     "PRIVACY_DATA_CONTROLLER",
-    "Equipo egIA (Centro de Formación Somorrostro — pendiente de designación nominal)",
+    "Equipo egIA (Nicolás Pascual de Lallana, Ibai Bonilla y Ander Arias — Centro de Formación Somorrostro)",
 )
 
 _PII_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
