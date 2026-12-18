@@ -16,7 +16,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import re
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,9 @@ from pipeline.processing.clean_markdown import (
     _split_frontmatter,
     clean_markdown_body,
 )
+from pipeline.processing.quality import QualityThresholds, build_quality_report
+
+logger = logging.getLogger("egia.polars")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SEED_DATA_DIR = PROJECT_ROOT / "data"
@@ -508,35 +513,75 @@ def run_polars_pipeline(
     min_words: int = 25,
     local_tz: str = "Europe/Madrid",
     dry_run: bool = False,
+    quality_thresholds: QualityThresholds | None = None,
+    fail_on_quality_error: bool = False,
 ) -> dict[str, Any]:
-    """Run the end-to-end Polars extraction, transformation, and Parquet export pipeline."""
+    """Run the end-to-end Polars extraction, quality validation, and Parquet export pipeline."""
+    started = time.perf_counter()
     raw_df = load_articles_dataframe(
         cleaned_dir,
         seed_data_dir=seed_data_dir,
         include_seed_data=include_seed_data,
         selected_media=selected_media,
     )
-    transformed_df, transform_metrics = transform_articles_df(
-        raw_df,
+    if raw_df.height == 0:
+        enriched_df = _normalize_and_enrich_lf(raw_df.lazy(), local_tz=local_tz).collect()
+        pre_dedup_df = _filter_editorial_lf(enriched_df.lazy(), min_words=min_words).collect()
+        transformed_df = _deduplicate_articles_lf(pre_dedup_df.lazy()).collect()
+    else:
+        enriched_df = _normalize_and_enrich_lf(raw_df.lazy(), local_tz=local_tz).collect()
+        pre_dedup_df = _filter_editorial_lf(enriched_df.lazy(), min_words=min_words).collect()
+        transformed_df = _deduplicate_articles_lf(pre_dedup_df.lazy()).collect()
+
+    transform_metrics = {
+        "input_rows": raw_df.height,
+        "filtered_non_editorial_or_short": max(0, raw_df.height - pre_dedup_df.height),
+        "deduplicated_rows": max(0, pre_dedup_df.height - transformed_df.height),
+        "output_rows": transformed_df.height,
+    }
+    quality_report = build_quality_report(
+        raw_df=raw_df,
+        enriched_pre_filter_df=enriched_df,
+        pre_dedup_df=pre_dedup_df,
+        transformed_df=transformed_df,
         min_words=min_words,
-        local_tz=local_tz,
+        thresholds=quality_thresholds,
     )
     aggregations = summarize_articles_df(transformed_df)
+    duration_ms = int((time.perf_counter() - started) * 1000)
 
+    ran_at = datetime.now(timezone.utc)
     parquet_path = output_dir / parquet_filename
     summary_path = output_dir / summary_filename
+    quality_run_path = output_dir / "quality_runs" / f"quality_{ran_at.strftime('%Y%m%dT%H%M%SZ')}.json"
 
     result: dict[str, Any] = {
-        "ran_at_utc": datetime.now(timezone.utc).isoformat(),
+        "ran_at_utc": ran_at.isoformat(),
         "dry_run": dry_run,
+        "processing_duration_ms": duration_ms,
         "cleaned_dir": str(cleaned_dir),
         "seed_data_dir": str(seed_data_dir) if include_seed_data and seed_data_dir else None,
         "output_parquet": str(parquet_path),
         "output_summary": str(summary_path),
+        "output_quality_run": str(quality_run_path) if not dry_run else None,
         "schema": {col: str(dtype) for col, dtype in transformed_df.schema.items()},
         **transform_metrics,
         **aggregations,
+        "quality_report": quality_report,
     }
+
+    if quality_report["status"] == "warning":
+        logger.warning("Polars quality warnings: %s", quality_report["warnings"])
+    elif quality_report["status"] == "fail":
+        logger.error("Polars quality check FAILED: %s", quality_report["failures"])
+    else:
+        logger.info(
+            "Polars quality OK: in=%d out=%d dup_removed=%d duration_ms=%d",
+            transform_metrics["input_rows"],
+            transform_metrics["output_rows"],
+            transform_metrics["deduplicated_rows"],
+            duration_ms,
+        )
 
     if not dry_run:
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -547,6 +592,25 @@ def run_polars_pipeline(
         tmp_summary = summary_path.with_suffix(".json.tmp")
         tmp_summary.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp_summary.replace(summary_path)
+
+        quality_run_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_quality = quality_run_path.with_suffix(".json.tmp")
+        tmp_quality.write_text(
+            json.dumps(
+                {
+                    "ran_at_utc": result["ran_at_utc"],
+                    "processing_duration_ms": duration_ms,
+                    **quality_report,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        tmp_quality.replace(quality_run_path)
+
+    if fail_on_quality_error and quality_report["status"] == "fail":
+        raise ValueError(f"Polars quality validation failed: {quality_report['failures']}")
 
     return result
 
@@ -566,6 +630,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--media", nargs="+", help="Optional media keys filter.")
     parser.add_argument("--min-words", type=int, default=25)
     parser.add_argument("--dry-run", action="store_true", help="Compute stats without writing files.")
+    parser.add_argument(
+        "--strict-quality",
+        action="store_true",
+        help="Exit non-zero if quality_report status is 'fail'.",
+    )
     return parser
 
 
@@ -579,6 +648,7 @@ def main(argv: list[str] | None = None) -> int:
         selected_media=set(args.media) if args.media else None,
         min_words=args.min_words,
         dry_run=args.dry_run,
+        fail_on_quality_error=args.strict_quality,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

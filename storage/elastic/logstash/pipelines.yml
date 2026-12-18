@@ -1,0 +1,4 @@
+- pipeline.id: services-metrics
+  path.config: /home/g1/servicios/logstash-9.5.5/config/services-metrics.conf
+- pipeline.id: firecrawl-logs
+  path.config: /home/g1/servicios/logstash-9.5.5/config/firecrawl-logs.conf

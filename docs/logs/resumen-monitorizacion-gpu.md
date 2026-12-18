@@ -1,4 +1,4 @@
-# Monitorizacion GPU
+# Monitorización GPU
 
 ## Como encender
 

@@ -1,0 +1,157 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command:
+      - ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
+      - --served-model-name
+      - ${EMBEDDING_MODEL:-nvidia/Nemotron-3.5-Embed-8B-BF16}
+      - --runner
+      - pooling
+      - --pooler-config
+      - '{"pooling_type": "MEAN"}'
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "8192"
+      - --max-num-seqs
+      - "${VLLM_MAX_NUM_SEQS:-32}"
+      - --cpu-offload-gb
+      - "${VLLM_CPU_OFFLOAD_GB:-6}"
+      - --gpu-memory-utilization
+      - "${VLLM_GPU_MEMORY_UTILIZATION:-0.33}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${GPU_BIND_HOST:-0.0.0.0}:${VLLM_PORT:-8000}:8000"
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 420s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+    labels:
+      egia_log_shipper: "true"
+
+  vllm-llm:
+    build:
+      context: .
+      dockerfile: docker/llm/Dockerfile
+    command:
+      - --served-model-name
+      - ${LLM_MODEL:-Qwen/Qwen3-8B-GGUF}
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "8192"
+      - --max-num-seqs
+      - "${LLM_MAX_NUM_SEQS:-8}"
+      - --cpu-offload-gb
+      - "${LLM_CPU_OFFLOAD_GB:-0}"
+      - --gpu-memory-utilization
+      - "${LLM_GPU_MEMORY_UTILIZATION:-0.32}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${GPU_BIND_HOST:-0.0.0.0}:${LLM_PORT:-8001}:8000"
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+    shm_size: 4gb
+    depends_on:
+      vllm:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 420s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+    logging: *default-logging
+    labels:
+      egia_log_shipper: "true"
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:${FILEBEAT_VERSION:-9.5.5}
+    profiles:
+      - log-shipping
+    user: root
+    command: ["-e", "--strict.perms=false"]
+    restart: unless-stopped
+    environment:
+      LOGSTASH_BEATS_HOST: ${LOGSTASH_BEATS_HOST:-}
+    volumes:
+      - ./storage/elastic/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - filebeat-data:/usr/share/filebeat/data
+      - type: bind
+        source: ${LOGSTASH_CA_CERT_PATH:-./storage/elastic/certs/logstash-ca.crt}
+        target: /usr/share/filebeat/certs/logstash-ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - backend
+
+volumes:
+  huggingface-cache:
+    name: egia_huggingface-cache
+  filebeat-data:
+    name: egia_filebeat-data
+
+networks:
+  backend:
+    driver: bridge

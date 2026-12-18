@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "title": "Blind human relevance review pilot",
+  "snapshot_id": "sha256:e6e081c80ff5881d8cc209cbe4fdf6bcd14d455296510ae9fad02ff6cffa3439",
+  "reviewer": "Ander01",
+  "human_review_template": {
+    "reviewer": "",
+    "relevance": null,
+    "approaches": [],
+    "evidence": [
+      {
+        "source_path": "same as candidate",
+        "excerpt": "exact supporting excerpt",
+        "rationale": "brief justification"
+      }
+    ],
+    "notes": ""
+  },
+  "instructions": [
+    "Read each full article at its source path, relative to data/, before judging.",
+    "Mark relevance=1 only when the article materially answers the exact question; a related topic or different event is not enough.",
+    "Mark relevance=0 when it does not answer the question. Do not infer corpus-wide absence from one article.",
+    "For relevant articles, select one or more matching approach_id values; for non-relevant articles, leave approaches empty.",
+    "Add a short exact evidence excerpt and optional note. Leave human_review null until the decision is complete.",
+    "Review only this file; do not consult benchmark rankings, model scores, AI judgments, or the separate audit manifest."
+  ],
+  "approaches": [
+    {
+      "approach_id": "perfil-sociodemografico-votante",
+      "label": "perfil sociodemográfico del votante"
+    },
+    {
+      "approach_id": "desalojo-y-planificacion-espacio-publico",
+      "label": "desalojo y planificación del espacio público"
+    },
+    {
+      "approach_id": "mudanza-acampada-26s-y-huelga-11n",
+      "label": "traslado de la Acampada 26-S y preparación de la huelga del 11N"
+    },
+    {
+      "approach_id": "cifras-y-balance",
+      "label": "cifras y balance del acontecimiento"
+    },
+    {
+      "approach_id": "impacto-y-afectados",
+      "label": "impacto y personas afectadas"
+    },
+    {
+      "approach_id": "respuesta-y-medidas",
+      "label": "respuesta institucional y medidas adoptadas"
+    },
+    {
+      "approach_id": "contexto-y-antecedentes",
+      "label": "contexto y antecedentes"
+    },
+    {
+      "approach_id": "investigacion-y-responsabilidades",
+      "label": "investigación y responsabilidades atribuidas"
+    },
+    {
+      "approach_id": "reacciones-y-perspectivas",
+      "label": "reacciones y perspectivas"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "desalojo-acampada-plaza-catalunya",
+      "text": "¿Cuántas personas y tiendas fueron desalojadas de la acampada por la vivienda en la plaza de Catalunya y qué uso se preveía para la plaza?",
+      "candidates": [
+        {
+          "candidate_id": "Q01-C001",
+          "source_paths": [
+            "20minutos/Los comerciantes exigen que se levante la acampada de plaza Catalunya para poner las luces de Navidad.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "desalojo-y-planificacion-espacio-publico"
+            ],
+            "evidence": [
+              {
+                "source_path": "20minutos/Los comerciantes exigen que se levante la acampada de plaza Catalunya para poner las luces de Navidad.md",
+                "excerpt": "por el momento, no podrá instalar el alumbrado navideño que acostumbra a decorar el centro de la ciudad por estas fechas. En concreto, en estos momentos **no pueden colocar las luces de autor con las que pensaban iluminar plaza Catalunya**,",
+                "rationale": "La cita aporta información sobre el uso previsto de la plaza."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q01-C002",
+          "source_paths": [
+            "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md",
+                "excerpt": "La acampada de la Puerta del Sol muestra una menor actividad visible",
+                "rationale": "El artículo trata de la acampada de Sol en Madrid, no del desalojo de plaza Catalunya."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q01-C003",
+          "source_paths": [
+            "antena3/Joaquim Bosch, sobre la acampada en Sol_ _Se están ejerciendo derechos fundamentales muy importantes en una democracia_.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Joaquim Bosch, sobre la acampada en Sol_ _Se están ejerciendo derechos fundamentales muy importantes en una democracia_.md",
+                "excerpt": "Ayuntamiento de Madrid y Comunidad de Madrid** se unen para enviar sendos requerimientos",
+                "rationale": "El artículo trata de peticiones para disolver la acampada de Sol en Madrid, no del desalojo de plaza Catalunya."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "acampada-26s-barrios-es-gl",
+      "text": "¿Para qué anunció la Acampada 26-S que trasladaría su actividad a los barrios?",
+      "candidates": [
+        {
+          "candidate_id": "Q02-C001",
+          "source_paths": [
+            "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "mudanza-acampada-26s-y-huelga-11n"
+            ],
+            "evidence": [
+              {
+                "source_path": "g24/A acampada de Sol comeza a mudarse aos barrios para preparar a folga xeral.md",
+                "excerpt": "As comisións organizadoras da acampada na Porta de Sol de Madrid en defensa do dereito á vivenda anunciaron a súa progresiva \"mudanza\" aos barrios para preparar a **folga xeral do 11 de novembro** e transformárense no ***Movemento 26-S.***",
+                "rationale": "Esta cita indica claramente que la Acampada 26-S anunció su traslado a los barrios para preparar la huelga general."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q02-C002",
+          "source_paths": [
+            "antena3/La Guardia Urbana desaloja por sorpresa la acampada por el derecho a la vivienda en Barcelona.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/La Guardia Urbana desaloja por sorpresa la acampada por el derecho a la vivienda en Barcelona.md",
+                "excerpt": "La Guardia Urbana y los Mossos han desalojado por sorpresa la acampada por el derecho a la vivienda de la plaza de Cataluña de Barcelona.",
+                "rationale": "El artículo trata del desalojo de Barcelona, no de la mudanza del movimiento de Sol a los barrios."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q02-C003",
+          "source_paths": [
+            "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/Menos movimiento y más tiendas vacías_ así se reorganiza la acampada de Sol 25 días después.md",
+                "excerpt": "La acampada de la Puerta del Sol muestra una menor actividad visible",
+                "rationale": "El artículo describe la reorganización de la acampada aún instalada en Sol, no el anuncio de su traslado a los barrios."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "incidencias-temporal-galicia-noviembre-2026",
+      "text": "¿Cuántas incidencias gestionó el 112 Galicia el martes 17 de noviembre y qué racha máxima de viento se registró?",
+      "candidates": [
+        {
+          "candidate_id": "Q03-C001",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "cifras-y-balance"
+            ],
+            "evidence": [
+              {
+                "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md",
+                "excerpt": "Do total de 568 incidencias, 220 correspóndense coa xornada deste martes",
+                "rationale": "La cita distingue las 220 incidencias del martes de las 568 acumuladas en los dos días."
+              },
+              {
+                "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md",
+                "excerpt": "día en que os refachos de vento chegaron os **149 quilómetros por hora no Xistral. En Viveiro superáronse os 138 e en Cedeira os 125.**",
+                "rationale": "La cita aporta informacion sobre la racha máxima de viento registrada el martes 17 de noviembre en Galicia."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q03-C002",
+          "source_paths": [
+            "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md",
+                "excerpt": "Xa esta noite, o paso de Bruna deixou unha acumulación de chuvia de **50 litros por metro cadrado no Xurés e ventos de ata 116 km/h en Vimianzo.**",
+                "rationale": "El artículo trata de las tormentas del 10 de noviembre, no del temporal del 16 y 17 de noviembre preguntado."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q03-C003",
+          "source_paths": [
+            "diario_publico/Las catástrofes naturales de 2025 causaron 64 muertes y más de 4.000 millones de gasto en España.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "diario_publico/Las catástrofes naturales de 2025 causaron 64 muertes y más de 4.000 millones de gasto en España.md",
+                "excerpt": "El 'Barómetro de las Catástrofes' sitúa las altas temperaturas como la primera causa de mortalidad",
+                "rationale": "El artículo resume catástrofes naturales de 2025, no el temporal gallego del 16 y 17 de noviembre de 2026."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "tormentas-guarda-rosal-noviembre-2026",
+      "text": "¿Cuántos rayos se registraron durante las tormentas de A Guarda y O Rosal y qué daños se notificaron en viviendas de O Rosal?",
+      "candidates": [
+        {
+          "candidate_id": "Q04-C001",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md",
+                "excerpt": "G24.gal 17/11/2026 19:19 Última actualización 17/11/2026 19:56",
+                "rationale": "El artículo se refiere al temporal del 17 de noviembre, no a las tormentas de A Guarda y O Rosal del 10 de noviembre."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q04-C002",
+          "source_paths": [
+            "antena3/Roberto Brasero_ 'Dana', la palabra... y la tragedia del año.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Roberto Brasero_ 'Dana', la palabra... y la tragedia del año.md",
+                "excerpt": "La FundéuRAE constata la popularización de un término que nació para sustituir al de gota fría.",
+                "rationale": "El artículo trata del término DANA y su uso, no de las tormentas de A Guarda y O Rosal."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q04-C003",
+          "source_paths": [
+            "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "cifras-y-balance",
+              "impacto-y-afectados"
+            ],
+            "evidence": [
+              {
+                "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md",
+                "excerpt": "Unha vez no lugar, os profesionais de emerxencias comprobaron que **se produciran danos nas instalacións eléctricas de ata tres vivendas.**",
+                "rationale": "La cita aporta informacion sobre los daños producidos en las instalaciones eléctricas de las viviendas afectadas."
+              },
+              {
+                "source_path": "g24/As treboadas provocan danos en varias casas da Guarda e O Rosal.md",
+                "excerpt": "Esta madrugada, boa parte do **oeste de Galicia rexistrou fortes tormentas, que deixaron uns 120 raios,** segundo datos de MeteoGalicia.",
+                "rationale": "La cita aporta informacion sobre el numero de rayos registrados durante las tormentas en el oeste de Galicia."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "inundacion-garaje-santiago-noviembre-2026",
+      "text": "¿Qué causó la inundación del garaje de Santiago de Compostela y cuántos coches resultaron afectados?",
+      "candidates": [
+        {
+          "candidate_id": "Q05-C001",
+          "source_paths": [
+            "antena3/Los incendios en España dejan 12.600 hectáreas calcinadas en Orés, Zaragoza, y evacúan 11 municipios en Guadalajara.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Los incendios en España dejan 12.600 hectáreas calcinadas en Orés, Zaragoza, y evacúan 11 municipios en Guadalajara.md",
+                "excerpt": "Se decreta la alerta extrema en España ante nuevos incendios",
+                "rationale": "El artículo trata de incendios forestales, no de la inundación de un garaje en Santiago."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q05-C002",
+          "source_paths": [
+            "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "g24/Galicia suma 220 novas incidencias polo temporal, que deixou refachos de vento de case 150 km_h.md",
+                "excerpt": "As intensas chuvias deixaron ademais **89,7 litros por metro cadrado en Forcarei, 57,6 en Ponte Caldelas e 53,5 en Fornelos de Montes**.",
+                "rationale": "El artículo trata del temporal del 17 de noviembre y no de la inundación del garaje en Santiago causada por una tubería rota."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q05-C003",
+          "source_paths": [
+            "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "impacto-y-afectados"
+            ],
+            "evidence": [
+              {
+                "source_path": "g24/A inundación dun garaxe dana 15 coches en Santiago de Compostela.md",
+                "excerpt": "Completamente anegado; así é como quedou a segunda planta deste garaxe da avenida de Vilagarcía en Santiago de Compostela. A causa foi a rotura dunha tubaxe durante a madrugada. A avaría non foi detectada ata primeira hora da mañá.",
+                "rationale": "La cita aporta informacion sobre la inundación del garaje y la causa de los daños en Santiago de Compostela."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "veredicto-dana-leonte-noviembre-2026",
+      "text": "¿Qué delitos consideró probados el jurado popular en el caso de Dana Leonte y qué medida se acordó tras el veredicto?",
+      "candidates": [
+        {
+          "candidate_id": "Q06-C001",
+          "source_paths": [
+            "20minutos/Casi la mitad de los afectados por la DANA tenía malestar psicológico un año y medio después de la catástrofe.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/Casi la mitad de los afectados por la DANA tenía malestar psicológico un año y medio después de la catástrofe.md",
+                "excerpt": "el 49% de la población adulta de estas zonas presentaba malestar psicológico",
+                "rationale": "El artículo trata de la salud mental tras la DANA de Valencia, no del veredicto del caso Dana Leonte."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q06-C002",
+          "source_paths": [
+            "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "investigacion-y-responsabilidades",
+              "respuesta-y-medidas"
+            ],
+            "evidence": [
+              {
+                "source_path": "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md",
+                "excerpt": "El jurado popular considera probado que el joven acabó con la vida de la Dana Leonte y luego hizo desaparecer el cuerpo.",
+                "rationale": "La cita aporta informacion sobre el hecho que considera probado el jurado popular en el caso de Dana Leonte."
+              },
+              {
+                "source_path": "20minutos/Declaran culpable de asesinato al novio de Dana Leonte y acuerdan su ingreso en prisión.md",
+                "excerpt": "Tras este veredicto, se ha acordado la detención e ingreso en prisión del procesado, que se encontraba en **libertad provisional**.",
+                "rationale": "La cita aporta informacion sobre la medida acordada tras el veredicto del jurado popular."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q06-C003",
+          "source_paths": [
+            "20minutos/La jueza de la DANA estudia si incluye una nueva víctima mortal en la causa.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/La jueza de la DANA estudia si incluye una nueva víctima mortal en la causa.md",
+                "excerpt": "La jueza de Catarroja que investiga la gestión de la",
+                "rationale": "El artículo trata de la investigación sobre las inundaciones de Valencia, no del veredicto del caso Dana Leonte."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "incendio-vivienda-berriozar-noviembre-2026",
+      "text": "¿Qué edades tenían las dos mujeres trasladadas al hospital tras el incendio de una vivienda en Berriozar y qué lesiones presentaban?",
+      "candidates": [
+        {
+          "candidate_id": "Q07-C001",
+          "source_paths": [
+            "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md",
+                "excerpt": "Vivir solo, tener más de 64 años y ser hombre. Son tres de las características que más se repiten entre las víctimas mortales de los [incendios en España](https://www.20minutos.es/tags/temas/incendios-espana.html \"Incendios en España\").",
+                "rationale": "La cita aporta informacion sobre el grupo mas vulnerable a los incendios en España, que son las personas que viven solas y los mayores de 64 años."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q07-C002",
+          "source_paths": [
+            "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "impacto-y-afectados"
+            ],
+            "evidence": [
+              {
+                "source_path": "eitb/Dos mujeres trasladadas al hospital tras un incendio en una vivienda en Berriozar.md",
+                "excerpt": "Se trata de **una mujer de 22 años**, que ha sido conducida en una ambulancia de soporte vital básico al hospital po **r inhalación de humo** y otra de **49 años** evacuada **con quemaduras** en una ambulancia de soporte vital avanzado, según informa el 112-SOS Navarra.",
+                "rationale": "La cita aporta informacion sobre las dos mujeres y sus heridas, trasladadas al hospital tras el incendio en Berriozar."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q07-C003",
+          "source_paths": [
+            "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md",
+                "excerpt": "la CV-25, mientras el fuego de Pinofranqueado está estabilizado y el de Riglos, controlado.",
+                "rationale": "El artículo aborda otros incendios, no el incendio de una vivienda en Berriozar."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "incendio-formentor-noviembre-2026",
+      "text": "¿Cuántas hectáreas había calcinado el incendio de Formentor y qué dificultad afectaba a la coordinación de los equipos?",
+      "candidates": [
+        {
+          "candidate_id": "Q08-C001",
+          "source_paths": [
+            "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "cifras-y-balance",
+              "respuesta-y-medidas"
+            ],
+            "evidence": [
+              {
+                "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md",
+                "excerpt": "El incendio forestal declarado este domingo en la península de Formentor, en Mallorca, **ha calcinado ya** **más de 200 hectáreas**, según han confirmado este lunes la presidenta del Govern balear, Marga Prohens y Simonet, desde el punto de mando avanzado.",
+                "rationale": "La cita aporta informacion sobre las hectáreas calcinadas."
+              },
+              {
+                "source_path": "diario_publico/¿Qué sabemos del incendio de Formentor que sigue activo en Mallorca_.md",
+                "excerpt": "**Uno de los principales obstáculos para extinguir el incendio de Formentor es la falta de cobertura en la zona**, que está complicando las comunicaciones entre los distintos equipos de emergencia desplazados hasta el lugar.",
+                "rationale": "La cita aporta informacion sobre la dificultad en la coordinación de los equipos debido a la falta de cobertura en la zona."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q08-C002",
+          "source_paths": [
+            "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Logran contener el avance del incendio de Segorbe, que mantiene su superficie aunque sigue activo.md",
+                "excerpt": "la CV-25, mientras el fuego de Pinofranqueado está estabilizado y el de Riglos, controlado.",
+                "rationale": "El artículo aborda otros incendios, no el incendio de Formentor."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q08-C003",
+          "source_paths": [
+            "antena3/Cronología de la DANA_ pasados dos meses la sensación de abandono se multiplica.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "antena3/Cronología de la DANA_ pasados dos meses la sensación de abandono se multiplica.md",
+                "excerpt": "Sigue quedando mucho trabajo por hacer en Valencia y los ciudadanos denuncian",
+                "rationale": "El artículo trata de las consecuencias de la DANA en Valencia, no del incendio de Formentor."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "investigacion-incendios-casas-don-pedro-2026",
+      "text": "¿Qué posible motivo atribuyó la Guardia Civil a los incendios investigados en Casas de Don Pedro?",
+      "candidates": [
+        {
+          "candidate_id": "Q09-C001",
+          "source_paths": [
+            "20minutos/La temporada de incendios de 2025 dejó más de un millón de hectáreas quemadas en Europa_ la Península registró un récord.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/La temporada de incendios de 2025 dejó más de un millón de hectáreas quemadas en Europa_ la Península registró un récord.md",
+                "excerpt": "La temporada de incendios forestales dejó en el año 2025 **más de un millón de hectáreas quemadas**",
+                "rationale": "El artículo presenta un balance europeo de incendios de 2025, no la investigación de Casas de Don Pedro."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q09-C002",
+          "source_paths": [
+            "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "20minutos/Los incendios en España se cobraron menos víctimas en 2025_ el riesgo se dispara entre quienes viven solos y los mayores de 64 años.md",
+                "excerpt": "Un estudio de la Fundación Mapfre y la APTB contabiliza 226 muertos por incendios",
+                "rationale": "El artículo trata de un estudio sobre víctimas de incendios, no de la investigación de Casas de Don Pedro."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q09-C003",
+          "source_paths": [
+            "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "investigacion-y-responsabilidades"
+            ],
+            "evidence": [
+              {
+                "source_path": "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md",
+                "excerpt": "Tras el análisis del **Informe Técnico de Causas**, se pudo confirmar de manera concluyente que todos los incendios compartían un mismo patrón de intencionalidad, con una franja horaria concreta, sobre las 22,00 horas, por lo que se descartó cualquier origen accidental o natural.",
+                "rationale": "La cita aporta informacion sobre la intencionalidad de los incendios y descarta cualquier origen accidental o natural."
+              },
+              {
+                "source_path": "20minutos/Investigado un vecino de Casas de Don Pedro (Badajoz) acusado de provocar cinco incendios forestales por rencillas vecinales.md",
+                "excerpt": "Con el informe e \" **investigación prolongada y exigente** \" llevada a cabo por la Guardia Civil, han permitido vincular e identificar de forma directa a un vecino del municipio, quien provocó de forma continuada los incendios, supuestamente por rencillas vecinales.",
+                "rationale": "La cita recoge la investigación de la Guardia Civil y el motivo atribuido de forma presunta."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "ataque-ruso-kiev-noviembre-2026",
+      "text": "¿Qué daños humanos y materiales se atribuyeron al ataque ruso contra Kyiv del 20 de noviembre de 2026?",
+      "candidates": [
+        {
+          "candidate_id": "Q10-C001",
+          "source_paths": [
+            "eitb/Miércoles de campaña en Euskadi_ los partidos adelantan los actos de la tarde, por las manifiestaciones del 25N.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "eitb/Miércoles de campaña en Euskadi_ los partidos adelantan los actos de la tarde, por las manifiestaciones del 25N.md",
+                "excerpt": "El 25N marca los actos de campaña de este miércoles en Euskadi",
+                "rationale": "El artículo trata de la campaña electoral en Euskadi, no del ataque a Kyiv."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q10-C002",
+          "source_paths": [
+            "eitb/Un centenar de heridos y trece detenidos en el nuevo desalojo de las acampadas de vivienda en Portugal.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 0,
+            "approaches": [],
+            "evidence": [
+              {
+                "source_path": "eitb/Un centenar de heridos y trece detenidos en el nuevo desalojo de las acampadas de vivienda en Portugal.md",
+                "excerpt": "Un centenar de personas han resultado heridas y trece han sido detenidas durante el nuevo desalojo policial de las acampadas por la vivienda de la pasada madrugada en Lisboa y Oporto.",
+                "rationale": "El artículo trata de desalojos en Portugal, no del ataque a Kyiv."
+              }
+            ],
+            "notes": ""
+          }
+        },
+        {
+          "candidate_id": "Q10-C003",
+          "source_paths": [
+            "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md"
+          ],
+          "human_review": {
+            "reviewer": "Ander01",
+            "relevance": 1,
+            "approaches": [
+              "impacto-y-afectados"
+            ],
+            "evidence": [
+              {
+                "source_path": "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md",
+                "excerpt": "este viernes Rusia ha lanzado un ataque masivo contra territorio ucraniano, que ha dejado al menos tres muertos en Kiev y ha dañado tres puentes de la ciudad.",
+                "rationale": "Esta cita indica que el ataque ruso contra Kyiv del 20 de noviembre de 2026 causó al menos tres muertos y daños materiales en tres puentes de la ciudad."
+              },
+              {
+                "source_path": "20minutos/Putin cumple su amenaza a Ucrania_ al menos tres muertos en un _ataque masivo_ contra Kiev que daña tres puentes.md",
+                "excerpt": "el bombardeo **ha dejado sin suministro eléctrico** a parte de los residentes de los distritos de Pechersk, Solomianski, Holosivski, Dniprovski y Darnitski,",
+                "rationale": "Esta cita refuerza la información sobre los efectos del ataque ruso en Kiev, mostrando que además de las víctimas y los daños materiales, también hubo interrupciones en el suministro eléctrico."
+              }
+            ],
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "normalization": {
+    "performed_by": "Copilot SDK in VS Code",
+    "scope": "Asignación de enfoques existentes, incorporación de evidencias literales y corrección de citas y explicaciones; las etiquetas humanas de relevancia se conservaron.",
+    "reviewer_confirmation": "Las categorías y evidencias incorporadas por el asistente no son nuevas anotaciones independientes del revisor.",
+    "changes_by_candidate": {
+      "Q01-C001": [
+        "approaches"
+      ],
+      "Q01-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q01-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q02-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q02-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q02-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q03-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q03-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q04-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q04-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q04-C003": [
+        "approaches"
+      ],
+      "Q05-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q05-C003": [
+        "approaches"
+      ],
+      "Q06-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q06-C002": [
+        "approaches"
+      ],
+      "Q06-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q07-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q07-C002": [
+        "approaches"
+      ],
+      "Q07-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q08-C001": [
+        "approaches"
+      ],
+      "Q08-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q08-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q09-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q09-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q09-C003": [
+        "approaches",
+        "evidence"
+      ],
+      "Q10-C001": [
+        "approaches",
+        "evidence"
+      ],
+      "Q10-C002": [
+        "approaches",
+        "evidence"
+      ],
+      "Q10-C003": [
+        "approaches"
+      ]
+    }
+  }
+}

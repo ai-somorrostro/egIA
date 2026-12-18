@@ -1,0 +1,24 @@
+[Unit]
+Description=egIA Logstash pipeline
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=g1
+Group=g1
+WorkingDirectory=/home/g1/servicios/logstash-9.5.5
+Environment=ES_CA_CERT_PATH=/home/g1/servicios/logstash-9.5.5/config/certs/es_ca.crt
+Environment=LOGSTASH_BEATS_TLS_CERTIFICATE=/home/g1/servicios/logstash-9.5.5/config/certs/logstash-beats.crt
+Environment=LOGSTASH_BEATS_TLS_KEY=/home/g1/servicios/logstash-9.5.5/config/certs/logstash-beats.key
+ExecStart=/home/g1/servicios/logstash-9.5.5/bin/logstash --path.settings /home/g1/servicios/logstash-9.5.5/config
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+UMask=0027
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

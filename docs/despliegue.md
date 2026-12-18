@@ -93,6 +93,8 @@ existe ya. Edita el archivo localmente:
 | `DOCKER_RAG_SIMILARITY_THRESHOLD` | Umbral coseno que Compose pasa a la API; prevalece sobre `RAG_SIMILARITY_THRESHOLD` del archivo de entorno de ese servicio. |
 | `GOOGLE_FACT_CHECK_API_KEY` | Habilita las consultas a Google Fact Check. |
 | `LOGSTASH_URL` | Destino de los datos de las preguntas; revisa privacidad y conectividad antes de exponer la API. |
+| `LOGSTASH_BEATS_HOST`, `LOGSTASH_CA_CERT_PATH` | Destino Beats (puerto TLS 5045) y CA de Logstash para logs vLLM desde el host GPU. |
+| `FILEBEAT_VERSION` | Versión de Filebeat; mantenla en la misma versión mayor que Elasticsearch. |
 
 Conserva las contraseñas y claves fuera de Git. Limita la exposición de la API:
 por defecto escucha en `0.0.0.0`; `API_BIND_HOST` y `API_PORT` permiten
@@ -102,10 +104,83 @@ los contenedores de API y pipeline; protege los archivos locales y sus permisos.
 
 Arranca los servicios:
 
+- **Todo en un único host** (usa `docker-compose.yml` con `include` de los tres planos):
+
 ```bash
 docker compose up -d --build
 docker compose ps
 ```
+
+- **Despliegue desacoplado por nodo** (recomendado para dedicar la GPU solo a inferencia):
+
+```bash
+# En el nodo GPU (solo inferencia vLLM: embeddings + LLM redactor)
+docker compose -p egia-gpu -f docker-compose.gpu.yml up -d --build
+
+# En el nodo de ingesta (Firecrawl + Kafka + Prefect + pipeline)
+# Si corre separado de gpu, configura GPU_HOST o INGEST_VLLM_BASE_URL en .env
+docker compose -p egia-ingest -f docker-compose.ingest.yml up -d --build
+
+# En el nodo API / web (p. ej. kibana; configura GPU_HOST=<IP_NODO_GPU> en .env)
+docker compose -p egia-api -f docker-compose.api.yml up -d --build
+```
+
+### Enviar logs vLLM a Logstash
+
+En el host GPU, Filebeat recoge stdout/stderr solo de los servicios `vllm` y
+`vllm-llm`, y envía los eventos por Beats con validación TLS. Configura
+`LOGSTASH_BEATS_HOST` con el nombre DNS incluido en el certificado de Logstash,
+`LOGSTASH_CA_CERT_PATH` con la ruta local a la CA y permite en el firewall el
+puerto TLS 5045 solo desde el host GPU. El
+puerto Beats existente 5044 se conserva para no interrumpir clientes actuales;
+no lo expongas a redes no confiables. En el host Logstash,
+la unidad [`logstash.service`](../storage/elastic/systemd/logstash.service)
+configura las rutas de los certificados TLS y la CA de Elasticsearch. El
+secreto `ES_PASSWORD` se guarda en el keystore de Logstash, no en el pipeline.
+El registro del pipeline está en
+[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml) y su configuración
+en [`services-metrics.conf`](../storage/elastic/logstash/services-metrics.conf).
+Adapta las rutas de instalación de la unidad si Logstash está instalado en
+otro directorio. Consulta la [guía del despliegue realizado](./logs/logs_vllm_logstash.md)
+para los pasos de instalación y verificación por host.
+
+La configuración presupone que Docker guarda los logs bajo
+`/var/lib/docker/containers`; adapta el montaje y las rutas de Filebeat si el
+daemon utiliza otro `data-root`. Antes de activar el envío, comprueba que los
+logs del servidor no incluyan prompts, credenciales u otros datos sensibles:
+a diferencia del registro de consultas de la API, estos logs no se redactan.
+
+Activa el agente con:
+
+```bash
+docker compose -p egia-gpu -f docker-compose.gpu.yml --profile log-shipping up -d --force-recreate vllm vllm-llm filebeat
+docker compose -p egia-gpu -f docker-compose.gpu.yml --profile log-shipping logs --tail=100 filebeat
+```
+
+La recreación de los dos servicios vLLM puede interrumpir inferencia y volver
+a cargar los modelos. El agente usa el socket de Docker para descubrir los
+contenedores; aunque el montaje del socket es de solo lectura, la API del
+daemon concede acceso amplio a Docker. Ejecuta este agente solo en un host de
+confianza. El CA y los certificados del servidor Logstash deben existir en sus
+respectivos hosts y no deben añadirse al repositorio.
+
+### Enviar logs de Firecrawl a Logstash
+
+El servicio `firecrawl-api` envía sus logs por syslog/TLS al receptor rsyslog
+de `192.168.136.210`, que los guarda en `/var/log/egia/firecrawl.log`.
+El pipeline independiente `firecrawl-logs` lee ese archivo con un `sincedb`
+persistente y los envía al índice diario existente `egia-chatbot-logs-*`,
+marcados con `source=egia-firecrawl`. Su configuración y registro están en
+[`firecrawl-logs.conf`](../storage/elastic/logstash/firecrawl-logs.conf) y
+[`pipelines.yml`](../storage/elastic/logstash/pipelines.yml). Consulta
+[`logs_firecrawl_logstash.md`](./logs/logs_firecrawl_logstash.md) para desplegar y
+verificar el pipeline sin modificar el pipeline `services-metrics`.
+
+Las preguntas del API (`source=egia-api`) y los logs de vLLM
+(`source=egia-vllm`) se escriben en el mismo índice diario
+`egia-chatbot-logs-*`; el campo `source` permite distinguirlos en Kibana. El
+agente conserva una cola local en el volumen `egia_filebeat-data` para tolerar
+interrupciones breves de Logstash.
 
 El primer arranque descarga imágenes y modelos. `vllm-llm` espera a que
 `vllm` esté sano y la API espera a ambos. Revisa los logs si un servicio no
@@ -136,9 +211,7 @@ docker compose exec pipeline-scheduler python -m pipeline.flows.ingest_and_clean
 El límite afecta a la extracción por medio, no garantiza un número de noticias:
 pueden influir la disponibilidad de fuentes, el filtrado y las noticias ya
 vistas. El flujo escribe Markdown local, publica referencias a esos ficheros
-en Kafka y después limpia directamente los ficheros pendientes antes de
-ejecutar Polars. El consumer Kafka funciona en paralelo: su resultado no es un
-requisito para que Prefect continúe. El flujo genera el Parquet y sincroniza
+en Kafka y después <mark>ejecuta de forma acotada y secuencial el consumo de `raw.articles` (limpieza hacia `cleaned.articles` / `dlq.articles`) y de `cleaned.articles` antes de lanzar Polars (con validación de calidad `quality.py`).</mark> El flujo genera el Parquet y sincroniza
 los resultados con PostgreSQL y Elasticsearch. Comprueba su salida y los logs
 antes de volver a ejecutarlo. Los archivos generados se guardan bajo
 `ingest/files/` y `ingest/logs/`, montados desde el host; no los borres sin
@@ -149,33 +222,16 @@ revisar su uso.
 Compose levanta un broker Kafka KRaft de un solo nodo, sin autenticación ni
 cifrado en la configuración incluida. El código crea los topics que faltan con
 una partición y factor de replicación 1; no cambia los que ya existen. Los
-nombres por defecto son `raw.articles` y
-`cleaned.articles`; se pueden cambiar con `KAFKA_RAW_TOPIC` y
-`KAFKA_CLEANED_TOPIC`. El consumer group por defecto es
+nombres por defecto son `raw.articles`,
+`cleaned.articles` <mark>y `dlq.articles`</mark>; se pueden cambiar con `KAFKA_RAW_TOPIC`,
+`KAFKA_CLEANED_TOPIC` <mark>y `KAFKA_DLQ_TOPIC`</mark>. El consumer group por defecto es
 `egia-markdown-cleaner` (`KAFKA_CLEANER_GROUP`).
 
 Los mensajes no transportan el Markdown completo: contienen metadatos y rutas
-al fichero del host (`raw_path` y `relative_path`). El productor y el consumer
-necesitan por tanto ver el mismo volumen de `ingest/files/`. `pipeline-consumer`
-limpia los ficheros y publica un evento en `cleaned.articles`, pero hoy no hay
-otro consumer de ese topic. El flujo Prefect usa además `run_cleaning`
-directamente y no espera confirmación del consumer. No hay transacción Kafka
-que vincule la limpieza, la publicación del evento limpio y el commit del
-offset; no se debe asumir procesamiento exactamente una vez ni alta
-disponibilidad.
-El consumer y la reconciliación de Prefect comparten el directorio limpio y
-pueden intentar procesar el mismo fichero en paralelo; no hay un bloqueo
-interproceso que los serialice.
+al fichero del host (`raw_path` y `relative_path`), <mark>con esquema versionado (`schema_version: "1.0"`) y clave determinista `url_hash`.</mark> El productor y el consumer
+necesitan por tanto ver el mismo volumen de `ingest/files/`. <mark>Dentro del flow Prefect, `consume-raw-and-clean-kafka` limpia en lote acotado y publica en `cleaned.articles`, y `consume-cleaned-articles-kafka` verifica `cleaned.articles` antes de Polars (la limpieza directa queda solo como respaldo explícito cuando `use_kafka=False`). El productor usa `acks=all` e `enable.idempotence=True`, y el consumer usa `enable.auto.commit=False`: confirma el *offset* manualmente solo tras entrega verificada por *callback* + `flush()` o tras enrutar a `dlq.articles` (*at-least-once* + idempotencia en PostgreSQL).</mark>
 
-El consumer confirma el offset después de encolar el evento limpio, sin esperar
-su confirmación de entrega; si se interrumpe antes del `flush`, ese evento puede
-no llegar al broker aunque el offset ya esté confirmado. Las excepciones al
-procesar no se confirman y el mensaje puede volver a leerse.
-
-Los errores de entrega detectados por el callback del productor se incluyen en
-el resumen de Kafka, pero la tarea devuelve ese resumen en vez de lanzar una
-excepción. Por ello, un error comunicado así no activa por sí mismo los
-reintentos de Prefect; el flujo prosigue con la reconciliación directa.
+<mark>Si falla una entrega o la proporción de mensajes a DLQ supera `max_dlq_ratio` (0,25 por defecto), la tarea lanza una excepción para activar reintentos y *hooks* de Prefect y detener las cargas posteriores.</mark>
 
 Para comprobar topics y actividad desde el contenedor del broker:
 
@@ -257,7 +313,7 @@ la ingesta, la generación y la verificación funcionen de extremo a extremo.
   verdadera o falsa.
 
 La API envía en segundo plano el contenido de cada petición de consulta a
-`LOGSTASH_URL`. Si no se configura, el código usa una dirección privada del
+`LOGSTASH_URL` <mark>tras aplicar redacción automática de PII (correo, IBAN, DNI/NIE, teléfono e IPv4) y hash seudonimizado con sal (`EGIA_LOG_SALT`), con retención cerrada de `QUERY_LOG_RETENTION_DAYS` (30 días por defecto) y purga mediante `make purge-logs` (`python -m api.services.privacy_security --purge`).</mark> Si `LOGSTASH_URL` no se configura, el código usa una dirección privada del
 entorno original. Configura un destino apropiado y revisa acceso, retención y
 tratamiento de datos antes de usar preguntas sensibles. Logstash, Kibana y
 Metricbeat requieren despliegue y configuración independientes; sus archivos
